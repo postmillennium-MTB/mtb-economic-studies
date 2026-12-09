@@ -1883,8 +1883,11 @@ function encodeState(){
     if(curTheme!=='ore')p.set('theme',curTheme);
     const hid=Object.keys(beVis).filter(k=>!beVis[k]);
     if(hid.length)p.set('hide',hid.join(','));
+    if(beScale==='linear')p.set('scale','linear');
     Object.entries(v).forEach(([k,val])=>p.set(k,val));
-    history.replaceState(null,'','?'+p.toString());
+    // Keep a shared link on the Partnerships view when that panel is open.
+    const onWhy=document.getElementById('why-panel')?.classList.contains('show');
+    history.replaceState(null,'','?'+p.toString()+(onWhy?'#partnerships':''));
   }catch(e){}
 }
 
@@ -2033,7 +2036,7 @@ function drawBE(v,m){
     // Y-scale only considers currently-visible series, same as Chart.js's
     // default — hiding "Economic Impact" rescales the chart to zoom in
     // on what's left, rather than leaving dead space at the top.
-    const maxVal=Math.max(1,...vis.flatMap(s=>s.data),m.municipalCap);
+    const maxVal=Math.max(1,...vis.flatMap(s=>s.data),...(beVis.cost?[m.municipalCap]:[]));
     const xPos=i=>plot.left+(labs.length<=1?plot.w/2:plot.w*i/(labs.length-1));
     let yPos;
     if(beScale==='log'){
@@ -2533,7 +2536,7 @@ function whyLedgerRows(v,m){
     {label:'Public grant',note:`${v.grant}% — both options eligible`,a:-m.grant1,b:-m.grant2},
     {label:'Non-profit private capital',note:'Donations, sponsorship, foundation grants',a:'—',b:-m.privateUsed},
     {label:'Municipal capital outlay',note:'',a:m.mun1,b:m.mun2,cls:'sum'},
-    {label:'Annual maintenance',note:`${v.miles} mi &times; ${whyCash(v.maint)}/mi/yr${v.adopt>0?`; volunteers cover ${v.adopt}%`:''}`,a:m.annualMaint1,b:m.annualMaint1*(1-v.adopt/100)},
+    {label:v.inflation>0?'Annual maintenance (Year 1)':'Annual maintenance',note:`${v.miles} mi &times; ${whyCash(v.maint)}/mi/yr${v.adopt>0?`; volunteers cover ${v.adopt}%`:''}`,a:m.annualMaint1,b:m.annualMaint1*(1-v.adopt/100)},
     {label:'Annual partnership coordination',note:'Staff time, training, insurance, tools — not inflated',a:'—',b:v.coord},
     {label:`Operating cost, ${yrsLabel}`,note:v.inflation>0?`Includes ${v.inflation}%/yr maintenance inflation`:'No maintenance inflation',a:m.opex1,b:m.opex2,cls:'sum'},
     {label:`Total municipal cost, ${yrsLabel}`,note:'',a:m.total1,b:m.total2,cls:'total'},
@@ -3263,6 +3266,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
   setTheme(th&&THEMES[th]?th:'ore',false);
   // hidden breakeven series from shared link
   if(p.has('hide'))p.get('hide').split(',').forEach(k=>{if(k in beVis)beVis[k]=false});
+  if(p.get('scale')==='linear')setBEScale('linear');
   syncBELegend();
   restoreCards();
   restoreHwyScale();
