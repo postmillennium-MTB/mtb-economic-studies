@@ -674,7 +674,7 @@ When analyzing in constant (real) dollars — as is common in academic economic 
 
 ### 7.8 Local vs. Out-of-Town Visitor Split
 
-**Default: 40% out-of-town (conservative), 40% (moderate), 75% (optimistic).** These are judgment picks.
+**Default: 40% out-of-town (conservative), 40% (moderate), 75% (optimistic).** These are judgment picks; the evidence for 40% is in 7.10.
 
 This is arguably the single most important variable in the model. It directly determines how much of the visitor activity represents genuine new economic activity versus recirculation of existing local spending.
 
@@ -698,6 +698,25 @@ The lodging tax revenue line needs to know what share of an overnight visitor's 
 **Why 27%:** Duluth is the closest match (overnight visitors only, the same group the tool applies the share to, and the same study that supplies the $103 conservative spend figure). The other two land within two points of it.
 
 **Limits:** none of these studies is in Colorado. Hotel prices on the Front Range may be higher, which could raise the share. The Duluth figure rests on one town's survey of 81 overnight riders. If a town has local data on room rates and nights stayed, use it and change the constant. We did not find a verified lodging share in the Colorado and Pikes Peak studies in our files.
+
+### 7.10 Evidence for the 40% Out-of-Town Default
+
+The Moderate scenario and the slider start at **40%** out-of-town visitors. This section records what the published studies in our files show, so the starting point can be checked. Percentages in the table are the studies' own figures, or our arithmetic where noted. None of these studies measured Castle Rock, and each defines "out-of-town" in its own way (county, zip code or state).
+
+| Place | Out-of-town share | Basis | Source |
+|---|---|---|---|
+| **Chattanooga, TN** (85.5 miles of trail, Hamilton County) | **38%** | 16,910 of 44,089 annual visits (our arithmetic). The SORBA report separately finds 65% of surveyed riders were county residents, so about 35% were not | TPL/IMBA 2025 report (2022 UT Chattanooga study); SORBA Chattanooga impact report |
+| Virginia Creeper Trail, VA (rail-trail destination) | 53% | Share of annual trips, 2002–03 sample | Virginia Department of Conservation (2004), as cited in the Coldwater, MI trail study. **Secondhand** |
+| Wyoming study | 60.4% | Share of visitors | Kaliszewski (2011), as cited in the Coldwater, MI trail study. **Secondhand** |
+| Forks Area Trail System, SC | about 20% | "About 80 percent of its users are local" | As cited in the Coldwater, MI trail study. **Secondhand**; no year given |
+| IMBA planning assumption | about 5% | "95 percent of trail users will be local" | As cited in the Coldwater, MI trail study. **Secondhand** |
+| Kingdom Trails, VT (international destination) | 84% | Riders from out of state | TPL/IMBA 2025 report |
+
+**Chattanooga is the best match:** a regional system in a mid-size metro, at 38%. For a Castle Rock, CO network that mostly serves residents, 40% is defensible but not conservative, and several sources point lower. (That the network mostly serves residents is our reading, not a measured figure.)
+
+**One definitional consideration:** riders from nearby or adjacent towns (Parker or Highlands Ranch) are "out-of-town" under a town-limits definition but might count as local in county-based studies. Which definition the user intends changes the right number.
+
+**Limits:** the table mixes visits, riders and users, and mixes county, state and zip-code definitions, so the rows are not strictly comparable. Four of the six rows are secondhand citations we have not checked against the original sources. The range (about 5% to 84%) is wide, which is why this is the single most influential input (7.8). The strongest improvement is local data: a trailhead zip-code survey, a trail counter, or Trailforks or Strava Metro data for the Town's own trails. If you have one, enter it and treat 40% as a placeholder.
 
 ---
 
@@ -762,6 +781,7 @@ These are choices a reviewer could reasonably question. Each is stated here so n
 | Lodging is 27% of overnight spending | Derived from three studies, none in Colorado (7.9) |
 | 40% first-year visitors | **Judgment pick**; no published source located |
 | Economic multiplier 1.2× / 1.5× / 1.8× | **Judgment pick**; no published source located |
+| 40% out-of-town visitors (Moderate) | **Judgment pick, supported by Chattanooga** (38% of visits); published range is about 5% to 84%, none measured in Castle Rock (7.10) |
 | Visitor growth, ramp-up, inflation rates | **Judgment picks** |
 | Property premium 3–5% typical | Published (Crompton & Nicholls, 2019); the 8% optimistic value is a judgment pick |
 | Homes, home values, property tax rates, miles, visitors per mile | **Illustrative picks** by scenario |
