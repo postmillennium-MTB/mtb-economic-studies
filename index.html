@@ -141,6 +141,12 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .pill{padding:3px 9px;border:1px solid var(--bd);border-radius:12px;background:#fff;color:var(--ts);cursor:pointer;font-size:11px;font-family:'DM Sans',sans-serif;transition:all .12s}
 .pill:hover{border-color:var(--fern);color:var(--fern)}
 .pill.active{background:var(--fern);color:#fff;border-color:var(--fern);font-weight:500}
+.vmix{margin-top:10px;padding:9px 11px;border:1px solid var(--bd);border-left:4px solid var(--fern);border-radius:6px;background:var(--sbg);font-size:11px;line-height:1.5;color:var(--ts)}
+.vmix .vm-t{font-weight:600;color:var(--tp);margin-bottom:4px}
+.vmix ul{list-style:none;margin:0;padding:0}
+.vmix li{margin:2px 0}
+.vmix li strong{color:var(--tp);display:inline-block;min-width:2.1em;text-align:right;margin-right:4px}
+.vmix .vm-n{margin-top:6px;font-size:10px;color:var(--tm)}
 .nl-note{font-size:10px;color:var(--tm);margin-top:3px;padding:4px 7px;background:#F5F2EC;border-radius:4px;line-height:1.4}
 /* Log/Linear scale toggle on the breakeven chart */
 .scale-toggle{display:flex;flex-shrink:0;border:1px solid var(--bd);border-radius:7px;overflow:hidden}
@@ -708,6 +714,7 @@ body{position:relative;isolation:isolate}   /* isolation makes the body a stacki
   <div class="tab-pane" id="tab-visitors">
     <p class="sec-ttl"><span class="dot" style="background:#2A5F8A"></span>Visitor activity</p>
     <div id="sliders-visitors"></div>
+    <div class="vmix" id="visitor-mix" aria-live="polite"></div>
   </div>
 
   <!-- TAB: REAL ESTATE -->
@@ -747,7 +754,7 @@ body{position:relative;isolation:isolate}   /* isolation makes the body a stacki
     <span class="at" id="ab-inflation">Inflation: 3%</span>
     <span class="at" id="ab-growth">Growth: 3%/yr</span>
     <span class="at" id="ab-rampup">Ramp-up: 2 yrs</span>
-    <span class="at" id="ab-nonlocal">60% out-of-town</span>
+    <span class="at" id="ab-nonlocal">40% out-of-town</span>
     <span class="at" id="ab-salestax">Sales tax: 4.25% · Lodging: 6.00%</span>
     <span class="at" id="ab-grant" style="display:none;background:#FFF8EC;border-color:#E8D4A0;color:#8A5C00"></span>
     <span class="at-custom" id="ab-custom">● Modified</span>
@@ -1020,7 +1027,7 @@ function rateSentence(){
 /* ══ SCENARIOS ══ */
 const SCENARIOS={
   conservative:{miles:15,buildcost:35000,maint:1500,visitors:500,spend:103,overnight:15,nonlocal:40,salestax:4.25,lodgingtax:6,homes:50,homeval:280000,propprem:3,proptax:1.0,multiplier:1.2,years:20,visitorgrowth:1,rampup:3,inflation:2,grant:0},
-  moderate:{miles:10,buildcost:50000,maint:2500,visitors:1000,spend:175,overnight:30,nonlocal:60,salestax:4.25,lodgingtax:6,homes:100,homeval:350000,propprem:5,proptax:1.2,multiplier:1.5,years:20,visitorgrowth:3,rampup:2,inflation:3,grant:0},
+  moderate:{miles:10,buildcost:50000,maint:2500,visitors:1000,spend:175,overnight:30,nonlocal:40,salestax:4.25,lodgingtax:6,homes:100,homeval:350000,propprem:5,proptax:1.2,multiplier:1.5,years:20,visitorgrowth:3,rampup:2,inflation:3,grant:0},
   optimistic:{miles:20,buildcost:60000,maint:3000,visitors:2000,spend:416,overnight:50,nonlocal:75,salestax:4.25,lodgingtax:6,homes:200,homeval:420000,propprem:8,proptax:1.4,multiplier:1.8,years:20,visitorgrowth:6,rampup:1,inflation:4,grant:0}
 };
 
@@ -1107,7 +1114,7 @@ const INPUTS=[
     hint:'Research range: $103–$416/trip (TPL/IMBA 2025)'},
   {key:'overnight',tab:'visitors',label:'Overnight visitors',min:0,max:80,step:5,value:30,
     hint:'Overnight visitors spend ~2× more than day-trippers'},
-  {key:'nonlocal',tab:'visitors',label:'Out-of-town visitors',min:0,max:100,step:5,value:60,extra:'nl-note'},
+  {key:'nonlocal',tab:'visitors',label:'Out-of-town visitors',min:0,max:100,step:5,value:40,extra:'nl-note'},
   {key:'salestax',tab:'visitors',label:'City sales tax rate (city share)',min:0.25,max:8.0,step:0.25,value:4.25},
   {key:'lodgingtax',tab:'visitors',label:'Lodging tax rate (city share)',min:0,max:11,step:0.25,value:6,
     hint:'Castle Rock, CO: 6% (voter-approved Nov 2021, in effect Jan 1, 2022) · Denver: 10.75% + 1% district surcharge at hotels with 50+ rooms. Enter the rate your town keeps. 0% if it has none.'},
@@ -1131,7 +1138,7 @@ const INPUT_KEYS=INPUTS.map(i=>i.key);
 // slider so it isn't a separate thing to remember to add.
 const INPUT_EXTRA_HTML={
   'grant-derived':'<div class="grant-derived" id="grant-derived" style="display:none"></div>',
-  'nl-note':'<div class="nl-note" id="nl-note">60% out-of-town → full multiplier. 40% local → 1.0×.</div>'
+  'nl-note':'<div class="nl-note" id="nl-note">40% out-of-town → full multiplier. 60% local → 1.0×.</div>'
 };
 
 function sliderHTML(inp){
@@ -1890,12 +1897,33 @@ function copyLink(){
   }else{doFallback();}
 }
 
+/* ══ VISITOR MIX EXAMPLE (Visitors tab) ══
+   Spells out, per 100 visitors, who pays which tax. Same rule as buildData():
+   locals are 100 - nonlocal; overnight out-of-town visitors are min(overnight, nonlocal)
+   (locals are assumed not to rent rooms); the remaining out-of-town visitors are day-trippers. */
+function drawVisitorMix(v){
+  const el=document.getElementById('visitor-mix');if(!el)return;
+  const local=100-v.nonlocal;
+  const overnightOut=Math.min(v.overnight,v.nonlocal);
+  const dayOut=v.nonlocal-overnightOut;
+  const capped=v.overnight>v.nonlocal;
+  const li=(n,txt)=>`<li><strong>${n}</strong>${txt}</li>`;
+  el.innerHTML=`<div class="vm-t">What your settings mean for every 100 visitors</div><ul>`
+    +li(local,'are local residents (sales tax only, no lodging tax)')
+    +li(dayOut,'are out-of-town day-trippers, for example someone who drives 45 minutes and goes home (sales tax, no lodging tax)')
+    +li(overnightOut,'are out-of-town overnight visitors (sales tax and lodging tax)')
+    +`</ul>`
+    +(capped?`<div class="vm-n">Overnight (${v.overnight}%) is set higher than out-of-town (${v.nonlocal}%). The model assumes locals do not rent rooms, so only ${overnightOut} of every 100 count toward lodging tax.</div>`:'')
+    +`<div class="vm-n">Lodging tax is figured on the overnight group only. The overnight spending boost uses the Overnight slider across all visitors (README 6.3).</div>`;
+}
+
 /* ══ MAIN RECALC ══ */
 function recalc(){
   const v=getV(),m=buildData(v);
   checkCustomState();
   encodeState();
   updateIntlDisclaimer();
+  drawVisitorMix(v);
 
   // grant display
   const gd=document.getElementById('grant-derived');
