@@ -1026,9 +1026,9 @@ function rateSentence(){
 
 /* ══ SCENARIOS ══ */
 const SCENARIOS={
-  conservative:{miles:10,buildcost:35000,maint:1500,visitors:1000,spend:103,overnight:15,nonlocal:40,salestax:4.25,lodgingtax:6,homes:50,homeval:280000,propprem:3,proptax:1.0,multiplier:1.2,years:20,visitorgrowth:1,rampup:3,inflation:2,grant:0},
-  moderate:{miles:20,buildcost:45000,maint:2500,visitors:2000,spend:175,overnight:30,nonlocal:40,salestax:4.25,lodgingtax:6,homes:100,homeval:350000,propprem:5,proptax:1.2,multiplier:1.5,years:20,visitorgrowth:3,rampup:2,inflation:3,grant:0},
-  optimistic:{miles:30,buildcost:55000,maint:3000,visitors:2500,spend:416,overnight:50,nonlocal:75,salestax:4.25,lodgingtax:6,homes:200,homeval:420000,propprem:8,proptax:1.4,multiplier:1.8,years:20,visitorgrowth:6,rampup:1,inflation:4,grant:0}
+  conservative:{miles:10,buildcost:35000,maint:1500,visitors:550,spend:103,overnight:15,nonlocal:40,salestax:4.25,lodgingtax:6,homes:50,homeval:280000,propprem:3,proptax:1.0,multiplier:1.2,years:20,visitorgrowth:1,rampup:3,inflation:2,grant:0},
+  moderate:{miles:20,buildcost:45000,maint:2500,visitors:1000,spend:175,overnight:30,nonlocal:40,salestax:4.25,lodgingtax:6,homes:100,homeval:350000,propprem:5,proptax:1.2,multiplier:1.5,years:20,visitorgrowth:3,rampup:2,inflation:3,grant:0},
+  optimistic:{miles:30,buildcost:55000,maint:3000,visitors:1750,spend:416,overnight:50,nonlocal:75,salestax:4.25,lodgingtax:6,homes:200,homeval:420000,propprem:8,proptax:1.4,multiplier:1.8,years:20,visitorgrowth:6,rampup:1,inflation:4,grant:0}
 };
 
 /* ══ CURRENCY / UNIT FORMATTERS ══ */
@@ -1109,7 +1109,7 @@ const INPUTS=[
     hint:'Published: $1,200–$2,525 paved/mixed; ~$3,000–$4,000 singletrack (5% rule) · escalates with inflation (Modeling tab)'},
   {key:'grant',tab:'trail',label:'Grant funding',min:0,max:80,step:5,value:0,extra:'grant-derived',
     hint:'RTP grants cover up to 80% · RAISE, CMAQ &amp; state programs also available'},
-  {key:'visitors',tab:'visitors',label:'Annual visitors / mile (at full capacity)',min:100,max:5000,step:50,value:2000},
+  {key:'visitors',tab:'visitors',label:'Annual visitors / mile (at full capacity)',min:100,max:5000,step:50,value:1000},
   {key:'spend',tab:'visitors',label:'Avg spending / visit',min:50,max:600,step:1,value:175,
     hint:'Average across ALL visitors (day and overnight), like the published figures. Research range: $103–$416/trip (TPL/IMBA 2025)'},
   {key:'overnight',tab:'visitors',label:'Overnight visitors',min:0,max:80,step:5,value:30,
