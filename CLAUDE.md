@@ -13,6 +13,10 @@ Jon has no coding background and edits through GitHub's web UI. Deliver complete
 - **Breakeven and 10-year net return use cumulative cost (capital share plus maintenance), the same series the chart's Total Cost line draws.** The headline and the chart must never use different definitions. Dollars are nominal and not discounted; say so wherever a result is described.
 - **Known open items:** (1) the tool applies the entered average spend, which comes from studies of out-of-town riders, to all visitors including locals (README Section 9, item 8); (2) the tool counts the full property tax rate entered as municipal revenue, so users must enter the town's own share; (3) the lodging share (27%) is from non-Colorado studies.
 
+## Print report budget
+
+The report is 3 pages (6 with Partnerships open) and each must fit one sheet on Letter and A4. Measured December 2026 with headless Chrome at the print width (698 px): page 1 content ends at about 790 px by default and about 910 px in the worst case (30 years, 50% grant, AUD, both units); on Letter, content ending at about 930 px still fit and about 950 px spilled the footer onto a fourth sheet (A4 is taller), so keep page 1 under about 930 px. Page 3 ends at about 840 px. Before changing anything on page 1, re-test the worst case on both papers. The Active assumptions grid is the main lever: a long label or value that wraps adds about 17 px to a whole row of three.
+
 ## Sourcing
 
 Never invent a figure or a URL. A gap beats a guess. Every benchmark traces to a named source (README sections 7 and 12). Say plainly when a figure is an estimate or a judgment pick.

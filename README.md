@@ -64,7 +64,7 @@ The tool is a single self-contained HTML file. Open it in any modern web browser
 
 **Step 5 — Adjust for international presentation (optional).** Click the **€** button next to the PDF (printer icon) button to open the International Settings panel. Choose **Metric** or **Both** to display distances in kilometres, and select a currency for local context. A disclaimer will appear reminding you that all benchmarks are from US research — adjust the visitor spending and construction cost sliders with locally sourced data before presenting formally outside the United States. See Section 4 for full details.
 
-**Step 6 — Print or save as PDF (optional).** Click the **PDF** button (printer icon) (or use your browser's normal Print command — Ctrl/Cmd+P) and choose **Save as PDF** as the destination, or print to paper. The report is 3 pages — key outcomes, assumptions and the breakeven chart; benefit and visitor charts; the year-by-year table with methodology and a QR code. If the Partnerships panel is open when you print, the full Partnerships section is added as 3 more pages: who pays (with the funding bars), the cost over time and the line-by-line ledger, and the notes, sources and limits. It prints identically whatever size your window or screen is, uses the paper size your browser selects (Letter or A4), and is designed to stay legible in black and white. In the print dialog, leave **Background graphics** on, and switch **Headers and footers** off for the cleanest result (the report carries its own footer and page numbers). The saved PDF is named after the scenario and date.
+**Step 6 — Print or save as PDF (optional).** Click the **PDF** button (printer icon) (or use your browser's normal Print command — Ctrl/Cmd+P) and choose **Save as PDF** as the destination, or print to paper. The report is 3 pages — key outcomes, assumptions and the breakeven chart; benefit and visitor charts; the year-by-year table with methodology and a QR code. The table shows the first 15 years and, when the projection is longer, a gap marker and the final year, so its last row matches the end of the charts. Page 3 also carries a "How results are calculated" paragraph (breakeven and net return definitions, nominal undiscounted dollars, the lodging assumption) and the Active assumptions list on page 1 shows every input used. If the Partnerships panel is open when you print, the full Partnerships section is added as 3 more pages: who pays (with the funding bars), the cost over time and the line-by-line ledger, and the notes, sources and limits. It prints identically whatever size your window or screen is, uses the paper size your browser selects (Letter or A4), and is designed to stay legible in black and white. In the print dialog, leave **Background graphics** on, and switch **Headers and footers** off for the cleanest result (the report carries its own footer and page numbers). The saved PDF is named after the scenario and date.
 
 The **QR code** on page 3 opens this calculator with the same assumptions, so a printed or PDF report can always be traced back to the exact inputs that produced it. It appears only when the calculator is opened from its web address (not from a downloaded file). It restores the main calculator's inputs, units, currency and theme; the Partnerships panel's own sliders are not part of any shareable link (the same is true of **Copy Link**), so a Partnerships section has to be re-adjusted by hand.
 
@@ -178,10 +178,10 @@ This is a free, no-registration currency feed published as an npm package and se
 
 | Currency | Fallback rate (1 USD =) | As of |
 |---|---|---|
-| AUD | 1.546 | June 2026 |
-| CAD | 1.362 | June 2026 |
-| EUR | 0.918 | June 2026 |
-| GBP | 0.783 | June 2026 |
+| AUD | 1.4259 | 21 October 2026 |
+| CAD | 1.4062 | 21 October 2026 |
+| EUR | 0.8906 | 21 October 2026 |
+| GBP | 0.7476 | 21 October 2026 |
 
 **Long-term reliability note:** The exchange rate feed is a personal open-source project. It is well-maintained as of mid-2026, but its continued availability is not guaranteed — the developer could abandon it, restructure the URL format, or the CDN could change its terms. For institutional or long-term deployments, the European Central Bank publishes a free exchange rate API that has been publicly available since the late 1990s and is maintained by a permanent institution. To change the source, update the `fetchRates()` function and the hardcoded `exRates` fallback object in the JavaScript section of the HTML file. The hardcoded fallback rates should also be refreshed whenever the tool is forked or re-deployed.
 
@@ -385,7 +385,7 @@ else:
 
 This produces a linear interpolation from 40% capacity in the first ramp-up year to 100% in the final ramp-up year. The 40% starting point (`RAMP_START_FRACTION`) is a judgment pick. We have not located a published figure for it, and the case studies named in 7.5 describe growth in words, not as a 40% starting share. Change the ramp-up slider if you have local evidence.
 
-**Growth factor** (compounds from end of ramp-up):
+**Growth factor** (compounds from the year after ramp-up ends):
 
 ```
 growthYrs = max(0,  yr - rampup)       if rampup > 0
@@ -399,6 +399,8 @@ growthFactor = (1 + visitorgrowth) ^ growthYrs
 ```
 visitorsYr = baseVisitors × rampFactor × growthFactor
 ```
+
+**What a 1-year ramp-up does.** With `rampup = 1`, Year 1 runs at 40% and never reaches 100% inside the ramp year. Year 2 is the first year after the ramp, so it is at 100% and also carries one year of growth. With the Moderate scenario (20,000 visitors at full capacity, 3% growth) the first years are 8,000 / 20,600 / 21,218 for `rampup = 1`, 8,000 / 20,000 / 20,600 for `rampup = 2`, and 8,000 / 14,000 / 20,000 / 20,600 for `rampup = 3`. This is intentional: growth always starts the year after the ramp ends.
 
 *Example (Moderate scenario, Year 5 with 2-year ramp-up and 3% annual growth):*
 - `rampFactor = 1.0` (ramp-up ended after Year 2)
@@ -522,7 +524,7 @@ jobs = round(econYr[matureYear] / 87,500)
 
 Sites in the calculation: Grand Junction, Crested Butte, West Slope, Ouray, Duluth, Mt. Ascension/Mt. Helena, Bozeman/Big Sky, Livingston, Red Lodge, Sioux and Ashland ranger districts, West Yellowstone, Grandfather, Appalachian, Pisgah, Cheoah, Tusquitee, Nantahala (study region), Chattanooga, Manti-La Sal and Chequamegon. Several are small rural study areas supporting a handful of jobs, which is why the ratios vary.
 
-**Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (when the divisor changed, the Moderate scenario dropped from about 68 to about 35 jobs at maturity; at today's defaults, with 20,000 visitors a year at full capacity, the tool shows about 52 jobs; see 7.11 for how the visitor count compares with a measured benchmark).
+**Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (when the divisor changed, the Moderate scenario dropped from about 68 to about 35 jobs at maturity; at today's defaults, the tool shows about 52 jobs. That figure is for the first full-capacity year, Year 3 in the Moderate scenario: 20,600 visitors (20,000 at full capacity plus one year of 3% growth), economic impact of $4,575,577, and $4,575,577 ÷ $87,500 = 52.29, rounded to 52. See 7.11 for how the visitor count compares with a measured benchmark).
 
 **Limits.** The ratio mixes study years (2014 to 2022), regions and methods (IMPLAN and others), in nominal dollars. Rural sites with few jobs swing the range. Treat the job count as an estimate, not a forecast.
 ### 6.13 Mature Year (for Donut Chart)
@@ -1101,6 +1103,6 @@ The following studies, reports, and data sources directly informed the assumptio
 
 ---
 
-*This README was written to accompany version 2.2 of the Trail Investment ROI Calculator (June 2026). Version 2.2 removes the tool's last external JavaScript dependency: all four charts (breakeven line chart, benefit-breakdown donut, milestone bars, visitor bars) are now drawn with hand-written canvas code instead of loading Chart.js from a CDN, so the tool runs correctly fully offline with zero network access, including chart rendering, animation, and the printed PDF report. This version also adds a sequential reveal animation to the breakeven chart (Total Cost, then Municipal Revenue, then Economic Impact draw in order on load and on every assumption change) and makes the infrastructure cost comparison card collapsible. Version 2.1 added the International Settings panel: metric/imperial/both unit toggle, and currency display conversion (USD, AUD, CAD, EUR, GBP) with daily-updated exchange rates via CDN. The calculator remains a single-file HTML tool requiring no installation. It is intended for use by trail advocates, municipal planners, parks directors, and community decision-makers. All dollar figures reflect nominal USD as of the cited study dates; users should apply their own inflation adjustments when comparing studies from different years.*
+*This README accompanies **version 2.3 (December 2026)** of the Trail Investment ROI Calculator. Version history: **2.3 (December 2026)** made breakeven and the 10-year net return count maintenance (6.10, 6.11); split the entered average spend into day and overnight amounts without raising the total (6.3); added a lodging tax input and its sourced 27% share (6.6, 7.9); added the live "every 100 visitors" box and the evidence for the 40% out-of-town default (7.10); updated the scenario defaults (Section 5, 7.11); documented the Partnerships cost model (6.14); added the Section 9 simplifications and published-versus-judgment-pick tables; fixed the Partnerships chart so it no longer converts currency while the rest of the panel stays in USD; and tightened the printed report (final-year table row, a calculation paragraph, and a page-1 layout that fits one Letter sheet in the worst case). **2.2 (June 2026)** removed the tool's last external JavaScript dependency: all four charts are drawn with hand-written canvas code instead of Chart.js, so the tool runs fully offline, and added the sequential breakeven-line animation and the collapsible infrastructure cost card. **2.1** added the International Settings panel (metric/imperial/both units and USD, AUD, CAD, EUR, GBP display conversion with exchange rates from a CDN). The calculator is a single-file HTML tool requiring no installation, intended for trail advocates, municipal planners, parks directors and community decision-makers. All dollar figures reflect nominal USD as of the cited study dates; users should apply their own inflation adjustments when comparing studies from different years.*
 
 *Prepared with research support from the TPL/IMBA Economic Benefits of Mountain Biking report (2025), the IMBA Investing in Trails study collection, and additional peer-reviewed and practitioner literature as cited above.*
