@@ -741,7 +741,7 @@ body{position:relative;isolation:isolate}   /* isolation makes the body a stacki
     <span class="at" id="ab-growth">Growth: 3%/yr</span>
     <span class="at" id="ab-rampup">Ramp-up: 2 yrs</span>
     <span class="at" id="ab-nonlocal">60% out-of-town</span>
-    <span class="at" id="ab-salestax">Sales tax: 4.25%</span>
+    <span class="at" id="ab-salestax">Sales tax: 4.25% · Lodging: 6.00%</span>
     <span class="at" id="ab-grant" style="display:none;background:#FFF8EC;border-color:#E8D4A0;color:#8A5C00"></span>
     <span class="at-custom" id="ab-custom">● Modified</span>
     <span class="at" id="ab-unit" style="display:none;background:#EBF3FB;border-color:#A8C8E8;color:#1A4F7A"></span>
@@ -755,9 +755,9 @@ body{position:relative;isolation:isolate}   /* isolation makes the body a stacki
       <p class="mc-sub" id="m-be-sub"></p>
     </div>
     <div class="mc">
-      <p class="mc-lbl">10-year return on<br>construction cost</p>
+      <p class="mc-lbl">10-year net return<br>(after maintenance)</p>
       <p class="mc-val" id="m-roi">—</p>
-      <p class="mc-sub" id="m-roi-sub">municipal tax revenue</p>
+      <p class="mc-sub" id="m-roi-sub">revenue less capital &amp; upkeep</p>
     </div>
     <div class="mc">
       <p class="mc-lbl">10-year economic<br>impact</p>
@@ -809,7 +809,7 @@ body{position:relative;isolation:isolate}   /* isolation makes the body a stacki
     </div>
     <div class="cc" style="margin-bottom:0">
       <p class="cc-t">Cumulative muni revenue</p>
-      <p class="cc-s">At milestones vs. municipal cost</p>
+      <p class="cc-s">At milestones vs. cumulative cost</p>
       <div class="c3-fill">
         <canvas id="chartMilestones" role="img" aria-label="Milestone bar chart">Milestones</canvas>
       </div>
@@ -858,7 +858,7 @@ body{position:relative;isolation:isolate}   /* isolation makes the body a stacki
         <thead><tr>
           <th style="text-align:left">Yr</th>
           <th>Visitors</th><th>Maint.</th><th>Cumul. Cost</th>
-          <th>Cumul. Muni Rev.</th><th>Cumul. Econ. Impact</th><th>Net (vs. muni cost)</th>
+          <th>Cumul. Muni Rev.</th><th>Cumul. Econ. Impact</th><th>Net (revenue − total cost)</th>
         </tr></thead>
         <tbody id="tbl-body"></tbody>
       </table>
@@ -873,9 +873,10 @@ body{position:relative;isolation:isolate}   /* isolation makes the body a stacki
       <strong>Property value premiums:</strong> <a href="https://doi.org/10.18666/JPRA-2019-9906" target="_blank" rel="noopener noreferrer">Crompton &amp; Nicholls (2019)</a>; NAR Field Guide (2020; not located online). Typical: 3–5%. Indianapolis Cultural Trail: assessed value of 1,747 parcels within 500 ft rose $1.01B (148%), 2008–2014 (<a href="https://archives.indianapolis.iu.edu/server/api/core/bitstreams/e2424f48-5496-420c-979e-4c91b85370fb/content" target="_blank" rel="noopener noreferrer">IU Public Policy Institute (2015)</a>). That is a mean of about $580K per parcel, but 25 large commercial properties account for 68% of the rise, so it is not a typical home. The study compared segments only against their surrounding Census tracts (no control group) and notes part of the rise is recovery from the recession, so it is not a pure trail effect.<br><br>
       <strong>Trail build &amp; maintenance costs:</strong> <a href="https://www.singletracks.com/mtb-trails/how-much-does-it-cost-to-build-a-mountain-bike-trail/" target="_blank" rel="noopener noreferrer">Singletracks.com contractor survey (Apr 2026)</a>: $60K–$80K per mile professionally built. <a href="https://www.americantrails.org/resources/construction-and-maintenance-costs-for-trails" target="_blank" rel="noopener noreferrer">American Trails</a> (quoting a 2007 Milwaukee County trails plan): $1,200–$2,525 per mile per year routine maintenance for paved and mixed-surface trails; the Singletracks survey suggests budgeting 5% of build cost per year for singletrack (about $3,000–$4,000 at $60K–$80K). Other published construction figures run lower: the <a href="https://material-civet.files.svdcdn.com/production/images/documents/Developing-Trail-Systems.pdf?dm=1620062839" target="_blank" rel="noopener noreferrer">San Luis Valley Great Outdoors toolkit, "Developing Trail Systems" (pp. 61–68)</a> puts typical natural-surface singletrack at $15,000–$40,000 per mile (construction only), and under $5,000 per mile with copious skilled volunteers. <strong>Road and path costs:</strong> <a href="https://www.fhwa.dot.gov/policy/2015cpr/appendixa.cfm" target="_blank" rel="noopener noreferrer">FHWA Highway Economic Requirements System typical costs per lane mile</a> (2012 dollars, not inflated; new alignment, normal cost, multiplied by lane count; read from the FHWA page and from <a href="https://www.njdottechtransfer.net/wp-content/uploads/2020/03/FHWA-NJ-2019-005.pdf" target="_blank" rel="noopener noreferrer">Carnegie, Rutgers/NJDOT (2019), Tables 15–16</a>) and <a href="https://www.saferoutesnj.org/wp-content/uploads/2024/11/Design-Treatment-Typical-Costs-revised-2024.pdf" target="_blank" rel="noopener noreferrer">NJDOT Transportation Alternatives Program 2024 cost guidelines</a> ($150/ft, 10-ft asphalt path). <strong>Jobs:</strong> annual economic impact ÷ $87,500 per job. The divisor is the median of 20 site-level output-per-job ratios that we computed from the site tables in the TPL/IMBA report (<a href="https://nemba.org/sites/default/files/2025-04/green-paper-mtb.pdf" target="_blank" rel="noopener noreferrer">Economic Benefits of Mountain Biking, 2025</a>); the report does not state it. The sites range from $75,000 to $128,000, so the job count is an estimate. Details in the README.<br><br>
       <strong>Local vs. out-of-town:</strong> Out-of-town visitors bring new money — full multiplier applied. Local visitors recirculate existing spending — multiplier = 1.0. Per <a href="https://conservancy.umn.edu/items/ae2b41c8-92a4-4bde-9124-6ce2403e92a5" target="_blank" rel="noopener noreferrer">Savolt (2017)</a> Duluth study and <a href="https://doi.org/10.1177/1354816620901955" target="_blank" rel="noopener noreferrer">Buning &amp; Lamont (2021)</a>.<br><br>
-      <strong>Grants:</strong> RTP (Recreational Trails Program) up to 80% · RAISE · CMAQ · state programs. Grant % reduces municipal capital contribution for ROI and breakeven calculations.<br><br>
+      <strong>Grants:</strong> RTP (Recreational Trails Program) up to 80% · RAISE · CMAQ · state programs. Grant % reduces the municipal capital share used in the breakeven and net return calculations.<br><br>
       <strong>Units &amp; currency:</strong> All research benchmarks are USD/imperial. Metric and foreign-currency displays are conversions for directional reference only. Exchange rates fetched daily from fawazahmed0/currency-api (jsdelivr CDN); fallback rates used if unavailable.<br><br>
-      <strong>Breakeven:</strong> Year when cumulative municipal tax revenue ≥ municipal share of construction cost. Maintenance excluded from breakeven denominator.<br><br>
+      <strong>Lodging tax:</strong> applied only to out-of-town overnight visitors. Lodging is assumed to be 30% of an overnight visitor's spending (a placeholder assumption, not from a cited study). Sales tax is still applied to all spending, including lodging, so enter only the rate your town actually keeps. Castle Rock's 6% lodging tax: Town of Castle Rock, approved by voters Nov 2021.<br><br>
+      <strong>Breakeven and net return:</strong> Breakeven is the first year when cumulative municipal tax revenue ≥ the municipal share of construction cost plus cumulative maintenance (the same "Total Cost" line shown in the chart). The 10-year net return is (cumulative revenue − capital share − cumulative maintenance) ÷ capital share. All figures are in nominal dollars and are not discounted; maintenance rises with the inflation setting while revenue is not inflated.<br><br>
       <em>This tool is for planning and advocacy. Validate assumptions with local data before formal presentation.</em><br><br>
       <strong>Not linked:</strong> the NAR Field Guide could not be located online, so its figure is not independently checked here; the 3–5% range rests on the linked Crompton &amp; Nicholls review. The README lists every source, linked or not.
     </div>
@@ -904,6 +905,7 @@ let curTheme='ore';
    in one place instead of buried as bare numbers in the math. */
 const OVERNIGHT_SPEND_MULTIPLIER=2;   // overnight visitors spend ~2x day-trippers (TPL/IMBA 2025)
 const OUTPUT_PER_JOB=87500;          // $ of annual economic output per job supported. Median of 20 site-level ratios computed from the TPL Green Paper (2025) site tables (median $87,548; middle half $81K-$101K; range $75K-$128K). Our 'economic impact' (spending with the multiplier) is the like-for-like measure. README 5.12
+const LODGING_SHARE_OF_OVERNIGHT_SPEND=0.30; // PLACEHOLDER, NOT SOURCED: share of an overnight visitor's spending that goes to lodging. Verify against TPL/IMBA 2025 or local data before relying on lodging-tax figures.
 const RAMP_START_FRACTION=0.4;        // year-1 usage during ramp-up, before linear climb to 100%
 const BREAKEVEN_SEARCH_YEARS=65;      // how far out we look for a breakeven year before giving up
 const KM_PER_MILE=1.60934;
@@ -1010,9 +1012,9 @@ function rateSentence(){
 
 /* ══ SCENARIOS ══ */
 const SCENARIOS={
-  conservative:{miles:15,buildcost:35000,maint:1500,visitors:500,spend:103,overnight:15,nonlocal:40,salestax:4.25,homes:50,homeval:280000,propprem:3,proptax:1.0,multiplier:1.2,years:20,visitorgrowth:1,rampup:3,inflation:2,grant:0},
-  moderate:{miles:10,buildcost:50000,maint:2500,visitors:1000,spend:175,overnight:30,nonlocal:60,salestax:4.25,homes:100,homeval:350000,propprem:5,proptax:1.2,multiplier:1.5,years:20,visitorgrowth:3,rampup:2,inflation:3,grant:0},
-  optimistic:{miles:20,buildcost:60000,maint:3000,visitors:2000,spend:416,overnight:50,nonlocal:75,salestax:4.25,homes:200,homeval:420000,propprem:8,proptax:1.4,multiplier:1.8,years:20,visitorgrowth:6,rampup:1,inflation:4,grant:0}
+  conservative:{miles:15,buildcost:35000,maint:1500,visitors:500,spend:103,overnight:15,nonlocal:40,salestax:4.25,lodgingtax:6,homes:50,homeval:280000,propprem:3,proptax:1.0,multiplier:1.2,years:20,visitorgrowth:1,rampup:3,inflation:2,grant:0},
+  moderate:{miles:10,buildcost:50000,maint:2500,visitors:1000,spend:175,overnight:30,nonlocal:60,salestax:4.25,lodgingtax:6,homes:100,homeval:350000,propprem:5,proptax:1.2,multiplier:1.5,years:20,visitorgrowth:3,rampup:2,inflation:3,grant:0},
+  optimistic:{miles:20,buildcost:60000,maint:3000,visitors:2000,spend:416,overnight:50,nonlocal:75,salestax:4.25,lodgingtax:6,homes:200,homeval:420000,propprem:8,proptax:1.4,multiplier:1.8,years:20,visitorgrowth:6,rampup:1,inflation:4,grant:0}
 };
 
 /* ══ CURRENCY / UNIT FORMATTERS ══ */
@@ -1062,6 +1064,7 @@ const FMT={
   overnight:v=>v+'%',
   nonlocal:v=>v+'%',
   salestax:v=>(+v).toFixed(2)+'%',
+  lodgingtax:v=>(+v).toFixed(2)+'%',
   homes:v=>fn(+v),
   homeval:v=>fcd(+v),
   propprem:v=>(+v).toFixed(1)+'%',
@@ -1099,6 +1102,8 @@ const INPUTS=[
     hint:'Overnight visitors spend ~2× more than day-trippers'},
   {key:'nonlocal',tab:'visitors',label:'Out-of-town visitors',min:0,max:100,step:5,value:60,extra:'nl-note'},
   {key:'salestax',tab:'visitors',label:'City sales tax rate (city share)',min:0.25,max:8.0,step:0.25,value:4.25},
+  {key:'lodgingtax',tab:'visitors',label:'Lodging tax rate (city share)',min:0,max:11,step:0.25,value:6,
+    hint:'Castle Rock, CO: 6% (voter-approved Nov 2021, in effect Jan 1, 2022) · Denver: 10.75% + 1% district surcharge at hotels with 50+ rooms. Enter the rate your town keeps. 0% if it has none.'},
   {key:'homes',tab:'realestate',label:'Homes within ½ mile of trail',min:0,max:1500,step:25,value:100,round:true},
   {key:'homeval',tab:'realestate',label:'Average home value',min:100000,max:1200000,step:10000,value:350000},
   {key:'propprem',tab:'realestate',label:'Property value premium',min:0,max:15,step:0.5,value:5,
@@ -1359,7 +1364,12 @@ function buildData(v){
 
     const tSpend=vis*effSpend, nlSpend=tSpend*nf, lSpend=tSpend*(1-nf);
     const stax=tSpend*(v.salestax/100);
-    const muniYr=stax+ptAnn;
+    // Lodging tax applies only to overnight stays by out-of-town visitors. The
+    // overnight share is capped at the out-of-town share, since locals do not rent rooms.
+    const overnightShare=Math.min(v.overnight/100,nf);
+    const lodgingSpend=vis*overnightShare*v.spend*OVERNIGHT_SPEND_MULTIPLIER*LODGING_SHARE_OF_OVERNIGHT_SPEND;
+    const ltax=lodgingSpend*(v.lodgingtax/100);
+    const muniYr=stax+ltax+ptAnn;
     // Multiplier applies only to out-of-town spending (new money to the local
     // economy); local spending is money that was already circulating, so it
     // counts once at face value (1.0x).
@@ -1367,17 +1377,18 @@ function buildData(v){
     const maintYr=mbBase*Math.pow(1+ir,yr-1);
 
     cMuni+=muniYr; cEcon+=econYr; cCost+=maintYr;
-    // Breakeven = first year cumulative municipal revenue covers the
-    // municipal capital share. Maintenance is deliberately excluded from
-    // this comparison (documented in the methodology panel).
-    if(!be&&cMuni>=municipalCap) be=yr;
+    // Breakeven = first year cumulative municipal revenue covers cumulative
+    // municipal cost: the capital share PLUS maintenance to date. This is the same
+    // cCost series the chart's "Total Cost" line draws, so the headline year and
+    // the chart crossover always agree. Nominal dollars, not discounted.
+    if(!be&&cMuni>=cCost) be=yr;
 
-    rows.push({yr,vis,tSpend,nlSpend,lSpend,stax,ptAnn,muniYr,econYr,maintYr,cMuni,cEcon,cCost,cap,municipalCap});
+    rows.push({yr,vis,tSpend,nlSpend,lSpend,stax,ltax,ptAnn,muniYr,econYr,maintYr,cMuni,cEcon,cCost,cap,municipalCap});
   }
 
   const mRow=rows[Math.max(0,v.rampup)]||rows[0]; // "mature year" = first year at full capacity
   const r10=rows[9];
-  const roi10=municipalCap>0?((r10?.cMuni??0)/municipalCap-1)*100:0;
+  const roi10=municipalCap>0?(((r10?.cMuni??0)-(r10?.cCost??0))/municipalCap)*100:0; // net of capital AND maintenance
   const jobs=Math.round(mRow.econYr/OUTPUT_PER_JOB);
 
   return{
@@ -1889,7 +1900,7 @@ function recalc(){
   document.getElementById('ab-growth').textContent='Growth: '+v.visitorgrowth.toFixed(1)+'%/yr';
   document.getElementById('ab-rampup').textContent=v.rampup===0?'No ramp-up':'Ramp-up: '+v.rampup+' yrs';
   document.getElementById('ab-nonlocal').textContent=v.nonlocal+'% out-of-town';
-  document.getElementById('ab-salestax').textContent='Sales tax: '+v.salestax.toFixed(2)+'%';
+  document.getElementById('ab-salestax').textContent='Sales tax: '+v.salestax.toFixed(2)+'% · Lodging: '+v.lodgingtax.toFixed(2)+'%';
   const abg=document.getElementById('ab-grant');
   if(v.grant>0){abg.style.display='inline-block';abg.textContent=v.grant+'% grant funded';}
   else abg.style.display='none';
@@ -1907,7 +1918,7 @@ function recalc(){
   const roiEl=document.getElementById('m-roi');
   roiEl.textContent=fp(m.roi10);
   roiEl.className='mc-val'+(m.roi10>50?' good':m.roi10<0?' caution':'');
-  document.getElementById('m-roi-sub').textContent=v.grant>0?`vs. ${fcd(m.municipalCap)} municipal share`:'municipal tax revenue';
+  document.getElementById('m-roi-sub').textContent=v.grant>0?`net of upkeep, vs. ${fcd(m.municipalCap)} municipal share`:'revenue less capital & upkeep';
   document.getElementById('m-impact').textContent=m.r10?fcd(m.r10.cEcon):'—';
   document.getElementById('m-jobs').textContent=fn(m.jobs);
   document.getElementById('yr-lbl').textContent=v.years;
@@ -1925,7 +1936,7 @@ function recalc(){
     const br=m.rows[be-1];
     const iNote=v.inflation>0?` Maintenance grows to ${fcd(m.maint20)}/yr by Yr 20 at ${v.inflation}% CPI.`:'';
     const gNote=v.grant>0?` (${v.grant}% grant reduces municipal share to ${fcd(m.municipalCap)} from full ${fcd(m.cap)} project cost) `:'';
-    bn.textContent=`✓ Municipal revenue covers the${gNote}${fcd(m.municipalCap)} cost in Year ${be} (cumul. muni = ${fcd(br.cMuni)}).${iNote}`;
+    bn.textContent=`✓ Municipal revenue covers the${gNote}${fcd(m.municipalCap)} capital cost plus maintenance in Year ${be} (cumul. revenue ${fcd(br.cMuni)} vs. cumul. cost ${fcd(br.cCost)}).${iNote}`;
   }else{bn.textContent='No breakeven within '+BREAKEVEN_SEARCH_YEARS+' years at current assumptions.';}
   bn.style.display='inline-block';
 
@@ -2068,7 +2079,7 @@ function drawRevealedLine(ctx,s,progress,xPos,yPos,plot){
 function donutSegs(m){
   const mr=m.mRow;
   return[
-    {label:'Sales tax revenue',value:Math.round(mr.stax),ci:0,type:'direct'},
+    {label:'Sales & lodging tax revenue',value:Math.round(mr.stax+mr.ltax),ci:0,type:'direct'},
     {label:'Property tax revenue',value:Math.round(mr.ptAnn),ci:1,type:'direct'},
     {label:'Business & labor income',value:Math.max(0,Math.round(mr.econYr-mr.muniYr)),ci:2,type:'indirect'}
   ].filter(s=>s.value>0).map(s=>({...s,color:T().donut[s.ci]}));
@@ -2153,7 +2164,7 @@ function drawMilestones(v,m){
   kc('ms');
   const yrs=[...new Set([...MILESTONE_YEARS,v.years])];
   const vals=yrs.map(yr=>{const r=m.rows[yr-1];return r?Math.round(r.cMuni):0});
-  const costLine=yrs.map(()=>Math.round(m.municipalCap));
+  const costLine=yrs.map(yr=>{const r=m.rows[yr-1];return Math.round(r?r.cCost:m.municipalCap)}); // capital + maintenance to date, same series as the line chart
   const labs=yrs.map(y=>'Yr '+y);
   const canvas=document.getElementById('chartMilestones');
   const PAD={left:52,right:10,top:8,bottom:20};
@@ -2164,7 +2175,7 @@ function drawMilestones(v,m){
     ctx.clearRect(0,0,w,h);
     const padL=printCapture?PRINT_PAD_LEFT_MONEY:PAD.left;
     const plot={left:padL,top:PAD.top,w:w-padL-PAD.right,h:h-PAD.top-PAD.bottom};
-    const maxVal=Math.max(1,...vals,m.municipalCap);
+    const maxVal=Math.max(1,...vals,...costLine);
     const{max:yMax}=niceScale(maxVal);
     const n=labs.length,slot=plot.w/n;
     const xPos=i=>plot.left+slot*(i+0.5);
@@ -2175,8 +2186,8 @@ function drawMilestones(v,m){
     // Bars that have not yet recovered the municipal cost are lighter on screen and
     // HOLLOW (tint + dark outline) in print; recovered bars are solid either way.
     const t=T();
-    const cols=vals.map(vl=>vl>=m.municipalCap?t.muni:t.msMiss);
-    const edges=printCapture?vals.map(vl=>vl>=m.municipalCap?null:t.muni):null;
+    const cols=vals.map((vl,i)=>vl>=costLine[i]?t.muni:t.msMiss);
+    const edges=printCapture?vals.map((vl,i)=>vl>=costLine[i]?null:t.muni):null;
     drawBars(ctx,vals,cols,xPos,barW,yPos,plot,progress,edges);
     drawRevealedLine(ctx,{data:costLine,color:t.cost,fill:null,dash:printCapture?[9,4]:[5,3],lineWidth:printCapture?2:1.5,pointEvery:0},progress,xPos,yPos,plot);
     lastGeom={plot,slot,n};
@@ -2189,7 +2200,7 @@ function drawMilestones(v,m){
     const{plot,slot,n}=lastGeom;
     if(mx<plot.left||mx>plot.left+plot.w){hideChartTooltip();return;}
     let idx=Math.max(0,Math.min(n-1,Math.floor((mx-plot.left)/slot)));
-    showChartTooltip(e.clientX,e.clientY,[labs[idx],'  Cumulative muni revenue: '+fcd(vals[idx]),'  Municipal cost: '+fcd(m.municipalCap)]);
+    showChartTooltip(e.clientX,e.clientY,[labs[idx],'  Cumulative muni revenue: '+fcd(vals[idx]),'  Cumulative cost (capital + maintenance): '+fcd(costLine[idx])]);
   }
   function onLeave(){hideChartTooltip()}
   canvas.addEventListener('mousemove',onMove);
@@ -2387,7 +2398,7 @@ function buildYearRows(v,m,{print=false}={}){
   let html='';
   for(let i=0;i<show;i++){
     const r=m.rows[i];
-    const net=r.cMuni-m.municipalCap;
+    const net=r.cMuni-r.cCost; // revenue minus capital share and maintenance to date
     const isR=r.yr<=v.rampup, isBE=m.be&&r.yr===m.be;
     const bg=isBE?'background:var(--co-bg);font-weight:500':isR?'background:var(--sbg)':(!print&&i%2===1?'background:#FAFAF7':'');
     const nc=(net>=0?'color:var(--pos)':'color:var(--neg)')+(cellStyle?';'+cellStyle:'');
@@ -2951,7 +2962,7 @@ function buildReport(){
     ['Municipal construction share',fcd(m.municipalCap)],['Maintenance/mi/yr (base)',fcd(v.miles*v.maint)+'/yr total'],
     ['Maintenance inflation',v.inflation>0?v.inflation+'% annually':'Off'],['Visitors/mi/yr (capacity)',fn(v.visitors)],
     ['Avg spending/visit',fcd(v.spend)],['Overnight visitor share',v.overnight+'%'],['Out-of-town visitor share',v.nonlocal+'%'],
-    ['City sales tax rate',v.salestax.toFixed(2)+'%'],['Annual visitor growth',v.visitorgrowth.toFixed(1)+'%/yr'],
+    ['City sales tax rate',v.salestax.toFixed(2)+'%'],['Lodging tax rate',v.lodgingtax.toFixed(2)+'%'],['Annual visitor growth',v.visitorgrowth.toFixed(1)+'%/yr'],
     ['Visitor ramp-up period',v.rampup>0?v.rampup+' years':'None'],['Homes within '+halfMile(),fn(v.homes)],
     ['Average home value',fcd(v.homeval)],['Property value premium',v.propprem.toFixed(1)+'%'],
     ['Property tax rate',v.proptax.toFixed(1)+'%'],['Economic multiplier',v.multiplier.toFixed(1)+'× (out-of-town)'],
@@ -2986,9 +2997,9 @@ function buildReport(){
     ?'Vertical axis is logarithmic (1-2-5 steps): equal vertical distance = equal multiple. Read values from the gridlines.'
     :'Vertical axis is linear.';
   const msLegend=rptLegend([
-    {swatch:rptBoxSwatch(P.muni),label:'Revenue has recovered the municipal cost'},
+    {swatch:rptBoxSwatch(P.muni),label:'Revenue has recovered cumulative cost (capital + maintenance)'},
     {swatch:rptBoxSwatch(P.msMiss,P.muni),label:'Not yet recovered'},
-    {swatch:rptLineSwatch(P.cost,{dash:[9,4],lw:2},false),label:`Municipal cost (${fcd(m.municipalCap)})`}
+    {swatch:rptLineSwatch(P.cost,{dash:[9,4],lw:2},false),label:`Cumulative cost (starts at ${fcd(m.municipalCap)} capital, plus maintenance)`}
   ]);
   const visLegend=rptLegend([
     {swatch:rptBoxSwatch(P.visLight,P.visDark),label:'Ramp-up years'},
@@ -2999,11 +3010,11 @@ function buildReport(){
   const donutTable=`<table class="rpt-seg"><tbody>${segs.map(s=>`<tr><td>${rptBoxSwatch(P.donut[s.ci],P.donut[0])}</td><td>${s.label} <span class="tag">(${s.type})</span></td><td>${fcd(s.value)}/yr</td><td>${(s.value/segTotal*100).toFixed(0)}%</td></tr>`).join('')}</tbody></table>`;
 
   /* ---- alt text: also what a screen reader / tagged-PDF reader gets for each chart ---- */
-  const beAlt=`Line chart of cumulative values over ${v.years} years on a ${beScale==='log'?'logarithmic':'linear'} vertical axis. Municipal cost ${fcd(m.municipalCap)}. `+
-    (be?`Cumulative municipal revenue passes the cost in year ${be}. `:`Cumulative municipal revenue does not reach the cost within ${BREAKEVEN_SEARCH_YEARS} years. `)+
+  const beAlt=`Line chart of cumulative values over ${v.years} years on a ${beScale==='log'?'logarithmic':'linear'} vertical axis. Municipal capital share ${fcd(m.municipalCap)}, plus maintenance each year. `+
+    (be?`Cumulative municipal revenue passes cumulative cost in year ${be}. `:`Cumulative municipal revenue does not reach the cost within ${BREAKEVEN_SEARCH_YEARS} years. `)+
     (lastRow?`By year ${lastRow.yr}: municipal revenue ${fcd(lastRow.cMuni)}, economic impact ${fcd(lastRow.cEcon)}, total cost ${fcd(lastRow.cCost)}.`:'');
   const donutAlt='Donut chart of annual benefits at full capacity: '+segs.map(s=>`${s.label} ${fcd(s.value)} per year (${(s.value/segTotal*100).toFixed(0)}%)`).join('; ')+'.';
-  const msAlt=`Bar chart of cumulative municipal revenue at selected years against the municipal cost of ${fcd(m.municipalCap)}. Solid bars have recovered the cost; hollow bars have not.`;
+  const msAlt=`Bar chart of cumulative municipal revenue at selected years against cumulative municipal cost (capital share of ${fcd(m.municipalCap)} plus maintenance to date). Solid bars have recovered that cost; hollow bars have not.`;
   const visAlt=`Bar chart of annual visitors by year${m.rows[0]&&lastRow?`, rising from ${fn(m.rows[0].vis)} in year 1 to ${fn(lastRow.vis)} in year ${lastRow.yr}`:''}. ${v.rampup>0?`Years 1 to ${v.rampup} are the ramp-up period, shown hollow.`:'There is no ramp-up period.'}`;
 
   /* ---- Partnerships pages (only when that panel is open) ----
@@ -3085,8 +3096,8 @@ function buildReport(){
     ${grantBanner}${intlBanner}
     <h2 class="rpt-section-title" style="margin-top:0">Key outcomes</h2>
     <div class="rpt-kpi-row">
-      <div class="rpt-kpi"><div class="rpt-kpi-lbl">Breakeven year (municipal revenue)</div><div class="rpt-kpi-val" style="${be&&be<=10?'color:var(--pos)':''}">${be?be+' years':'> '+BREAKEVEN_SEARCH_YEARS+' years'}</div><div class="rpt-kpi-sub">vs. ${fcd(m.municipalCap)} municipal cost</div></div>
-      <div class="rpt-kpi"><div class="rpt-kpi-lbl">10-year return on construction cost</div><div class="rpt-kpi-val">${fp(m.roi10)}</div><div class="rpt-kpi-sub">municipal tax revenue</div></div>
+      <div class="rpt-kpi"><div class="rpt-kpi-lbl">Breakeven year (municipal revenue)</div><div class="rpt-kpi-val" style="${be&&be<=10?'color:var(--pos)':''}">${be?be+' years':'> '+BREAKEVEN_SEARCH_YEARS+' years'}</div><div class="rpt-kpi-sub">vs. ${fcd(m.municipalCap)} capital plus maintenance</div></div>
+      <div class="rpt-kpi"><div class="rpt-kpi-lbl">10-year net return (after maintenance)</div><div class="rpt-kpi-val">${fp(m.roi10)}</div><div class="rpt-kpi-sub">revenue less capital &amp; upkeep, vs. ${fcd(m.municipalCap)}</div></div>
       <div class="rpt-kpi"><div class="rpt-kpi-lbl">10-year economic impact</div><div class="rpt-kpi-val" style="color:var(--sky)">${m.r10?fcd(m.r10.cEcon):'—'}</div><div class="rpt-kpi-sub">local economy (w/ multiplier)</div></div>
       <div class="rpt-kpi"><div class="rpt-kpi-lbl">Jobs supported (mature year)</div><div class="rpt-kpi-val">${fn(m.jobs)}</div><div class="rpt-kpi-sub">annual FTEs at full capacity</div></div>
     </div>
@@ -3111,7 +3122,7 @@ function buildReport(){
         ${donutTable}
       </figure>
       <figure class="rpt-fig">
-        <figcaption class="rpt-note"><strong>Cumulative municipal revenue</strong> at milestones vs. municipal cost</figcaption>
+        <figcaption class="rpt-note"><strong>Cumulative municipal revenue</strong> at milestones vs. cumulative cost (capital + maintenance)</figcaption>
         ${msLegend}
         <img src="${img.ms}" alt="${msAlt}">
       </figure>
@@ -3126,7 +3137,7 @@ function buildReport(){
   <section class="rpt-pg">
     ${pageHdr('Trail Investment ROI — Year-by-year detail')}
     <h2 class="rpt-section-title">Year-by-year detail (first ${show} years) · ✓ = breakeven · ${RAMP_ICON} = ramp-up</h2>
-    <table class="rpt-tbl"><thead><tr><th scope="col">Yr</th><th scope="col">Visitors</th><th scope="col">Maint.</th><th scope="col">Cumul. Cost</th><th scope="col">Cumul. Muni Rev.</th><th scope="col">Cumul. Econ. Impact</th><th scope="col">Net (vs. muni cost)</th></tr></thead><tbody>${tRows}</tbody></table>
+    <table class="rpt-tbl"><thead><tr><th scope="col">Yr</th><th scope="col">Visitors</th><th scope="col">Maint.</th><th scope="col">Cumul. Cost</th><th scope="col">Cumul. Muni Rev.</th><th scope="col">Cumul. Econ. Impact</th><th scope="col">Net (revenue − total cost)</th></tr></thead><tbody>${tRows}</tbody></table>
     <h2 class="rpt-section-title" style="margin-top:16px">Methodology &amp; data sources</h2>
     <div class="rpt-text"><strong>Visitor spending:</strong> TPL/IMBA 2025 (50-study meta-analysis). Conservative $103/trip (Duluth, MN); Moderate $175/trip (regional avg); Optimistic $416/trip (national avg).<br><strong>Property values:</strong> Crompton &amp; Nicholls (2019); NAR Field Guide (2020; not located online). Trail build: Singletracks.com (Apr 2026). Jobs: economic impact ÷ $87.5K per job (median of site ratios computed from the TPL report's tables). Full sources and formulas: README at github.com/postmillennium-MTB/mtb-economic-studies.<br><strong>Local vs. out-of-town:</strong> Out-of-town spending gets full multiplier; local spending multiplier = 1.0 (recirculated). Per Savolt (2017) and Buning &amp; Lamont (2021).<br>${unitNote?'<strong>Units / currency:</strong> All research data is USD/imperial. '+curCurrency+' and '+curUnit+' values are conversions for directional reference only.<br>':''}<em>This report is for planning and advocacy. Validate with local data before formal municipal presentation.</em></div>
     ${qrBox}
