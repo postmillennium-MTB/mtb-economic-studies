@@ -35,7 +35,7 @@ Where a figure is Published or Derived, the source is not from Castle Rock or Co
 | Visitors per mile (full capacity) | 550 / 1,000 / 1,750 | Judgment pick | The one measured benchmark is Chattanooga at about 516 per mile (Derived). The defaults are about 1.1×, 1.9× and 3.4× that figure. | 7.11 |
 | Trail length | 10 / 20 / 30 mi | Judgment pick | Scenario size, not a forecast. | 7.11 |
 | Year-1 ramp fraction | 40% | Judgment pick | Case studies describe growth in words only. | 7.5 |
-| Ramp-up length | 3 / 2 / 1 yrs | Judgment pick | | 7.5 |
+| Ramp-up length | 2 / 1 / 0 yrs (0 = full use from Day 1) | Judgment pick | | 7.5 |
 | Annual visitor growth | 1% / 3% / 6% | Judgment pick | Market growth figures (Technavio, 2025) are an upper bound, not a local forecast. | 7.6 |
 
 ### Revenue and economic impact
@@ -98,11 +98,11 @@ Use these to confirm a copy of the tool matches this ledger. Re-run on 9 Decembe
 
 | Scenario | Breakeven | 10-year net return | Jobs (full-capacity year) |
 |---|---|---|---|
-| Conservative | Year 27 | −64% | 7 |
-| Moderate (the default view) | Year 7 | +65% | 52 |
-| Optimistic | Year 2 | +779% | 441 |
+| Conservative | Year 26 | −61% | 7 |
+| Moderate (the default view) | Year 7 | +71% | 52 |
+| Optimistic | Year 2 | +821% | 416 |
 
-The Optimistic result stacks several judgment picks (3.4× the measured visitors per mile, 75% out-of-town, 1.8× multiplier). Treat it as an upper bound, not a projection.
+The Optimistic result stacks several judgment picks (3.4× the measured visitors per mile, 75% out-of-town, 1.8× multiplier, no ramp-up). Treat it as an upper bound, not a projection.
 
 ---
 
@@ -126,5 +126,6 @@ These are choices a reviewer could fairly question. README Section 9 has the ful
 
 | Date | Change |
 |---|---|
+| 9 Dec 2026 (v2.3) | Ramp-up defaults changed to 2 / 1 / 0 years (was 3 / 2 / 1). Expected outputs re-run. |
 | December 2026 (v2.3) | Ledger restructured: three-tier labels only, "Calibrated" wording removed, sales tax flagged as unverified, rows added for visitors per mile, miles, homes, property tax, growth, inflation and Partnerships, expected outputs and limitations added, README section references added. |
 | December 2026 (v2.3) | Breakeven and 10-year return use cumulative cost (capital plus maintenance). Overnight spend split no longer adds an uplift on top of the entered average. Defaults updated (README Section 9). |
