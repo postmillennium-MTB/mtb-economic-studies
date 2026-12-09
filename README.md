@@ -113,6 +113,7 @@ The **QR code** on page 3 opens this calculator with the same assumptions, so a 
 | Parameter | Default (Moderate) | Range | Notes |
 |---|---|---|---|
 | Economic multiplier | 1.5× | 1.0–2.5× | Applied only to out-of-town visitor spending |
+| Local capture rate | 70% | 40–100% | Share of visitor spending that stays in town as sales. Affects economic impact and jobs only, not tax revenue (7.3a) |
 | Projection horizon | 20 years | 5–30 years | Length of the financial projection |
 | Maintenance inflation | 3% | Off / 1–5% | Annual escalation applied to maintenance costs only. Revenue is not inflated |
 
@@ -246,6 +247,7 @@ Intended to represent a smaller rural or suburban community building a modest tr
 | Average home value | $280,000 | Judgment pick; modest market |
 | Property tax rate | 1.0% | Judgment pick; see Section 9 on what share the town keeps |
 | Economic multiplier | 1.2× | Low end of the range used here; see 7.3 |
+| Local capture rate | 70% | Judgment pick, held constant across scenarios; see 7.3a |
 
 ### Moderate
 
@@ -270,6 +272,7 @@ Represents a mid-sized community investing in a professionally designed trail sy
 | Average home value | $350,000 | Judgment pick |
 | Property tax rate | 1.2% | Judgment pick; see Section 9 on what share the town keeps |
 | Economic multiplier | 1.5× | Judgment pick; see 7.3 |
+| Local capture rate | 70% | Judgment pick, held constant across scenarios; see 7.3a |
 
 ### Optimistic
 
@@ -294,6 +297,7 @@ Represents a purpose-built destination trail system with strong marketing, signi
 | Average home value | $420,000 | Judgment pick; stronger market |
 | Property tax rate | 1.4% | Judgment pick; see Section 9 on what share the town keeps |
 | Economic multiplier | 1.8× | High end of the range used here; see 7.3 |
+| Local capture rate | 70% | Judgment pick, held constant across scenarios; see 7.3a |
 
 ---
 
@@ -318,6 +322,7 @@ homeval         = average home value ($)
 propprem        = property value premium from trail proximity (0–1)
 proptax         = property tax rate (0–1)
 multiplier      = economic multiplier applied to out-of-town spending
+capture         = local capture rate (share of spending that stays in town as sales, 0.4–1.0)
 visitorgrowth   = annual visitor growth rate (0–1)
 rampup          = number of years to reach full visitor capacity (integer)
 inflation       = annual maintenance cost escalation rate (0–1)
@@ -441,9 +446,10 @@ Note that `propTaxAnn` does not vary by year in this model. It is the incrementa
 The economic impact to the local economy treats local and out-of-town visitors differently. Out-of-town visitors bring money that would not otherwise enter the local economy, so their spending is amplified by the economic multiplier. Local visitors are largely spending money they already have; their dollars recirculate rather than grow the economy, so the multiplier is 1.0. Local spending is still **counted in full** in the economic impact and jobs figures; it is just not amplified (see 7.8 for when that is fair and when it overstates).
 
 ```
-econYr = (nonLocalSpend × multiplier) + (localSpend × 1.0)
-       = nonLocalSpend × multiplier + localSpend
+econYr = [ (nonLocalSpend × multiplier) + (localSpend × 1.0) ] × capture
 ```
+
+`capture` is the local capture rate (default 70%, see 7.3a). It scales economic impact and jobs only. It does **not** reduce `salesTaxYr`, `lodgingYr` or any other tax line in 6.6, because sales tax is charged on the full retail price, including the part that pays for goods made elsewhere.
 
 *Example (Moderate, Year 5 as above: 22,510 visitors, nonlocal = 0.40, overnight = 0.30, multiplier = 1.5, so `daySpend = $134.62` and `overnightSpend = $269.23`):*
 ```
@@ -451,9 +457,10 @@ totalSpendYr  = 22,510 × $175.00 = $3,939,281
 nonLocalSpend = 22,510 × (0.10 × $134.62 + 0.30 × $269.23) = $2,121,151
 localSpend    = 22,510 × 0.60 × $134.62                    = $1,818,130
 
-econYr = ($2,121,151 × 1.5) + $1,818,130
-       = $3,181,727 + $1,818,130
-       = $4,999,857
+econYr = [ ($2,121,151 × 1.5) + $1,818,130 ] × 0.70
+       = [ $3,181,727 + $1,818,130 ] × 0.70
+       = $4,999,857 × 0.70
+       = $3,499,900
 ```
 
 This treatment is consistent with the methodology in the Duluth, MN study (Savolt, 2017), which explicitly separated local and non-local impacts, and with the methodological critique in Buning & Lamont (2021), which found that failure to separate local and out-of-town spending is the most common source of inflated economic impact figures in practitioner studies.
@@ -510,7 +517,7 @@ This is cumulative municipal revenue minus the capital share and 10 years of mai
 jobs = round(econYr[matureYear] / 87,500)
 ```
 
-`econYr` is annual economic impact: out-of-town visitor spending times the multiplier, plus local spending. The divisor is **$87,500 of economic output per job**.
+`econYr` is annual economic impact: out-of-town visitor spending times the multiplier, plus local spending, all times the capture rate. The divisor is **$87,500 of economic output per job**.
 
 **Where $87,500 comes from.** The TPL/IMBA 2025 Green Paper (*Economic Benefits of Mountain Biking*) reports, for each site it summarizes, jobs supported and economic output. Dividing output by jobs gives a ratio per site. The Green Paper does not state this ratio itself; the figure here is our calculation from its tables (October 2026), using 20 site-level entries (Duluth's range counted once, at the midpoint of its low and high):
 
@@ -524,7 +531,7 @@ jobs = round(econYr[matureYear] / 87,500)
 
 Sites in the calculation: Grand Junction, Crested Butte, West Slope, Ouray, Duluth, Mt. Ascension/Mt. Helena, Bozeman/Big Sky, Livingston, Red Lodge, Sioux and Ashland ranger districts, West Yellowstone, Grandfather, Appalachian, Pisgah, Cheoah, Tusquitee, Nantahala (study region), Chattanooga, Manti-La Sal and Chequamegon. Several are small rural study areas supporting a handful of jobs, which is why the ratios vary.
 
-**Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (when the divisor changed, the Moderate scenario dropped from about 68 to about 35 jobs at maturity; at today's defaults, the tool shows about 52 jobs. That figure is for the first full-capacity year, Year 2 in the Moderate scenario: 20,600 visitors (20,000 at full capacity plus one year of 3% growth), economic impact of $4,575,577, and $4,575,577 ÷ $87,500 = 52.29, rounded to 52. See 7.11 for how the visitor count compares with a measured benchmark).
+**Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (when the divisor changed, the Moderate scenario dropped from about 68 to about 35 jobs at maturity; at today's defaults, the tool shows about 37 jobs. That figure is for the first full-capacity year, Year 2 in the Moderate scenario: 20,600 visitors (20,000 at full capacity plus one year of 3% growth), economic impact of $4,575,577 before capture and $3,202,904 after the 70% capture rate (7.3a), and $3,202,904 ÷ $87,500 = 36.60, rounded to 37. Before the capture step was added in December 2026 the same calculation gave 52. See 7.11 for how the visitor count compares with a measured benchmark).
 
 **Limits.** The ratio mixes study years (2014 to 2022), regions and methods (IMPLAN and others), in nominal dollars. Rural sites with few jobs swing the range. Treat the job count as an estimate, not a forecast.
 ### 6.13 Mature Year (for Donut Chart)
@@ -533,7 +540,7 @@ The donut chart shows the annual benefit breakdown for the "mature year" — the
 
 "Mature year" means the first year after the ramp-up ends, Year `rampup + 1`. It is not always the first year at exactly 100% capacity: with a ramp of 2 or more years the linear ramp reaches 100% in Year `rampup`, so the mature year already includes one year of visitor growth (Conservative: Year 3 is 1% above full capacity). With a 1-year ramp the mature year is Year 2, also with one year of growth. With no ramp it is Year 1 with no growth.
 
-The three slices are: (1) sales and lodging tax revenue (`stax + ltax`), (2) property tax revenue (`ptAnn`), and (3) other local economic output that is not tax, `econYr − stax − ltax` (floored at zero). Slice 3 is gross output (spending plus the multiplier), not income: wages, profit and the cost of goods all sit inside it, so it should not be read as business or labor income. Property tax comes from nearby homes, not from visitor spending, so it is added beside the visitor-spending output rather than subtracted from it. (Before 9 December 2026 slice 3 was labeled "Business & labor income" and was `econYr − muniYr`.)
+The three slices are: (1) sales and lodging tax revenue (`stax + ltax`), (2) property tax revenue (`ptAnn`), and (3) other local economic output that is not tax, `econYr − stax − ltax` (floored at zero; `econYr` is after the capture rate, while the tax lines are on full spending). Slice 3 is gross output (spending plus the multiplier), not income: wages, profit and the cost of goods all sit inside it, so it should not be read as business or labor income. Property tax comes from nearby homes, not from visitor spending, so it is added beside the visitor-spending output rather than subtracted from it. (Before 9 December 2026 slice 3 was labeled "Business & labor income" and was `econYr − muniYr`.)
 
 ```
 matureIndex = rampup       (0-indexed; corresponds to year rampup + 1)
@@ -628,6 +635,20 @@ The 1.5× default is a judgment pick near the middle of the 1.2× to 1.8× range
 
 Critically, this tool applies the multiplier only to out-of-town visitor spending. Local visitor spending is assigned a multiplier of 1.0 because local residents are largely substituting trail-related spending for other spending they would have made in the same local economy. Applying the full multiplier to local spending inflates the economic impact figure and has been identified as a common methodological error in practitioner studies (Buning & Lamont, 2021).
 
+### 7.3a Local Capture Rate
+
+Not every dollar a visitor spends becomes income for the local economy. When someone buys a t-shirt in town, the wholesale cost of the shirt leaves the area; the rest (wages, rent, the owner's profit) stays. American Trails' June 2024 webinar defines the **capture rate** as the "portion of spending that accrues to the area as direct sales (e.g., not including cost of goods sold)" and gives a rule of thumb of **70% for tourism-related activity and 80% for payroll-heavy operations**. It then estimates impact as total spending × capture rate × multiplier (Archie, 2024, PDF pages 9, 12 and 24).
+
+The tool uses **70%** as the default and holds it constant across the three scenarios. Points to know:
+
+- **It is a judgment pick.** The webinar slide states the rule of thumb without a source. The webinar is practitioner guidance by a consultant, not a peer-reviewed study. The slider runs from 40% to 100%; 100% reproduces the tool's pre-December 2026 behavior.
+- **It applies to economic impact and jobs only.** Sales tax is charged on the full retail price, so tax revenue, breakeven and the 10-year net return are unchanged by this input.
+- **It applies to all spending, local and out-of-town.** The webinar's formula does not distinguish them.
+- **Why the jobs figure needed it.** The $87,500 output-per-job divisor (6.12) comes from IMPLAN-style output figures in the TPL/IMBA report. We believe those figures already net out cost of goods sold, so dividing a gross-spending figure by them overstated jobs. This is our inference; we have not verified how each site study treated margins.
+- **Cost-of-living adjustment.** The same webinar (PDF page 19, step 6) says to adjust average spending for cost of living when it comes from another region. The spending benchmarks in 7.1 are not adjusted for Castle Rock prices.
+
+**Cross-check on the multiplier (optional).** The webinar (PDF page 23) gives a free formula for a regional sales multiplier, attributed to Chang (2001): `1.566 + 0.053 × ln(POP) − 0.009 × POPDEN`, where POP is the region's population in millions and POPDEN is population density in thousands of people per square mile. We have not checked Chang (2001) itself. By our arithmetic the formula gives about 1.44 for a region of 100,000 people at 500 people per square mile, 1.557 for 1 million people at 1,000 per square mile, and about 1.69 for 10 million people at 1,000 per square mile. So 1.5 sits inside what the formula gives for plausible regions, while the 1.2× and 1.8× scenario values fall outside that range. We have not run it with verified population figures for Castle Rock's impact area, so this is a plausibility check, not a source for the default.
+
 ### 7.4 Property Value Premium
 
 **Range: 0–15%, default 3–8% by scenario.** The 0–15% slider range is a tool choice, not a published range: the highest premium among the studies listed below is about 10%, so values above that have no source. The NAR Field Guide (2020) is not located online and is not relied on for any figure.
@@ -690,7 +711,7 @@ This is arguably the single most important variable in the model. It directly de
 
 Real-world destination trail systems typically report 50–80% out-of-town visitors among those surveyed. However, local trail systems with no destination profile may have 80–90% local users. Community advocates should survey local trail users if possible, or use comparable trail data from their region.
 
-The model does not set local visitor impact to zero. Local spending counts in full (multiplier 1.0) in the economic impact and jobs figures, and it generates sales tax. The only difference is that it is not amplified by the multiplier. That is a middle position: it is fair when residents would otherwise have spent the money outside town, and it overstates impact when they would have spent it in town anyway. For scale, with local spending excluded entirely, the Moderate jobs figure would be about 33 instead of 52 (our calculation, December 2026); the Conservative figure would be about 4 instead of 7 and the Optimistic about 374 instead of 416. Breakeven and the 10-year net return use tax revenue only, so they do not change.
+The model does not set local visitor impact to zero. Local spending counts in full (multiplier 1.0) in the economic impact and jobs figures, and it generates sales tax. The only difference is that it is not amplified by the multiplier. That is a middle position: it is fair when residents would otherwise have spent the money outside town, and it overstates impact when they would have spent it in town anyway. For scale, with local spending excluded entirely, the Moderate jobs figure would be about 23 instead of 37 (our calculation, December 2026, after the 70% capture rate); the Conservative figure would be about 3 instead of 5 and the Optimistic about 262 instead of 291. Breakeven and the 10-year net return use tax revenue only, so they do not change. A note on vocabulary: American Trails' webinar (Archie, 2024, PDF page 6) calls a figure that counts only new money from outside the area "economic impact" and a figure that counts all visitors' spending "economic significance". Because this tool includes residents' spending, its headline is closer to the second.
 
 ### 7.9 Lodging Share of Overnight Spending
 
@@ -788,7 +809,8 @@ These are choices a reviewer could reasonably question. Each is stated here so n
 6. **Visitors are modeled as a single count per mile.** The tool does not model capacity limits, crowding, or visitors who would have visited another local trail anyway (displacement).
 7. **Breakeven and 10-year net return count only direct municipal tax revenue.** They exclude staff time, administration, liability and any costs other than construction and maintenance.
 8. **Published spending figures describe visitors, and the tool applies the average to everyone.** The $103 and $416 benchmarks come from studies of out-of-town riders. The tool applies the entered average to all visitors, including local residents, whose spending per trip is probably lower. This is generous. It is not double-counted: the total is exactly visitors × the average you enter (6.3).
-9. **Default inputs are illustrative.** The three scenarios mix published benchmarks with judgment picks.
+9. **One flat capture rate.** The 70% capture rate (7.3a) is a single judgment pick applied to all spending, in every scenario. Real capture varies by what is bought (lodging and services keep more in town than retail goods), and the source slide gives no citation for 70%.
+10. **Default inputs are illustrative.** The three scenarios mix published benchmarks with judgment picks.
 
 ### Which figures are published and which are judgment picks
 
@@ -800,7 +822,8 @@ These are choices a reviewer could reasonably question. Each is stated here so n
 | Overnight visitors spend 2× day visitors | **Judgment pick**; the one study that separates them (Duluth) shows about 1.86×. Used only to split the entered average, not to raise it |
 | Lodging is 27% of overnight spending | Derived from three studies, none in Colorado (7.9) |
 | 40% first-year visitors | **Judgment pick**; no published source located |
-| Economic multiplier 1.2× / 1.5× / 1.8× | **Judgment pick**; no published source located |
+| Economic multiplier 1.2× / 1.5× / 1.8× | **Judgment pick**; no published source located. The Chang (2001) formula quoted in 7.3a gives about 1.4 to 1.7 for plausible regions |
+| Local capture rate 70% | **Judgment pick**; American Trails webinar rule of thumb (70% tourism, 80% payroll-heavy), no source given on the slide (7.3a) |
 | 40% out-of-town visitors (Moderate) | **Judgment pick, supported by Chattanooga** (38% of visits); published range is about 5% to 84%, none measured in Castle Rock (7.10) |
 | Visitor growth, ramp-up, inflation rates | **Judgment picks** |
 | Property premium 3–5% typical | Published (Crompton & Nicholls, 2019); the 8% optimistic value is a judgment pick |
@@ -1085,6 +1108,10 @@ The following studies, reports, and data sources directly informed the assumptio
 ---
 
 ### Additional References Cited in the Tool
+
+**Archie, M. (2024).** *Three Ways to Estimate the Economic Impact of Trails and Outdoor Recreation.* American Trails webinar, The Harbinger Consultancy, 13 June 2024 (slide deck, 55 pages).
+- Source for the capture-rate step and the 70% / 80% rule of thumb (PDF pages 9, 12, 24), the definitions of economic impact versus economic significance (PDF page 6), the nonlocal-only visitor count (PDF page 11), the Chang (2001) multiplier formula (PDF page 23) and the cost-of-living adjustment note (PDF page 19)
+- Practitioner guidance, not peer-reviewed. The slides give no source for the 70% / 80% figures
 
 **San Luis Valley Great Outdoors (SLV GO) toolkit (c. 2021).** "C. Developing Trail Systems," pp. 61-68, including "Costs estimating for trail development." https://material-civet.files.svdcdn.com/production/images/documents/Developing-Trail-Systems.pdf?dm=1620062839 (supplied by Jon; read in full October 2026)
 - Planning-level, Colorado San Luis Valley conditions, construction only: natural-surface singletrack typically $15,000-$40,000 per mile; under $5,000 per mile in the easiest case with skilled volunteers; over $100,000 per mile in difficult rocky terrain or with blasting; separately, planning, design and engineering *services* (inventory, assessment, concept plan, alignment design, specifications) are $1,500-$5,000 per mile, which is not a construction cost and is added on top of the build cost. Purpose-built MTB: flow trail $25,000-$40,000, flow trail with features $35,000-$70,000, downhill $20,000-$40,000. Pump tracks $12,000-$60,000 depending on size (relevant to the pump-track tool). Asphalt trail $13.50 per square yard (2 in.), concrete shared-use path $40 per square yard

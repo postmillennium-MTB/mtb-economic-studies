@@ -45,6 +45,7 @@ Where a figure is Published or Derived, the source is not from Castle Rock or Co
 | City sales tax rate | 4.25% | **Unverified for Castle Rock** | Entered as the city's own share of the combined rate. We have not checked this against a Town source. Verify before quoting it. | 3, 9 |
 | Lodging tax rate | 6% | Published (local) | Town of Castle Rock; voter-approved November 2021, effective January 1, 2022. | 3, 9 |
 | Economic multiplier (out-of-town spend) | 1.2× / 1.5× / 1.8× | Judgment pick | No published source located. Local resident spending uses 1.0× (Buning & Lamont, 2021). | 7.3 |
+| Local capture rate | 70% (all scenarios) | Judgment pick | American Trails webinar rule of thumb: 70% for tourism, 80% for payroll-heavy operations (Archie, 2024). The slide gives no source. Applies to economic impact and jobs only, not tax revenue. | 7.3a |
 | Homes affected / home value | 50, 100, 200 homes; $280K, $350K, $420K | Judgment pick | Illustrative by scenario. | 9 |
 | Property value premium | 3% / 5% / 8% | 3–5% Published; 8% Judgment pick | Crompton & Nicholls (2019): 3–5% is the most common finding within about ½ mile. | 7.4 |
 | Property tax rate | 1.0% / 1.2% / 1.4% | Judgment pick | Must be the Town's own share, not the full bill. | 6.6, 9 |
@@ -84,7 +85,7 @@ Notation: `S` is the entered average spend per trip, `O` the out-of-town overnig
 **B. Municipal revenue and cost**
 
 - Revenue = sales tax rate × **all** spending (locals and lodging included) + lodging tax rate × `V_t·O·S_night·λ` + property premium revenue (`homes × home value × premium × property tax rate`, counted at the full rate entered, flat from Year 1).
-- Economic impact = out-of-town spending × multiplier + local spending × 1.0.
+- Economic impact = (out-of-town spending × multiplier + local spending × 1.0) × capture rate. Tax lines are not reduced by the capture rate.
 - Cost = municipal capital share (`miles × build cost × (1 − grant)`) + maintenance `miles × maint × (1 + π)^(t−1)`, cumulated.
 - **Breakeven** = first year cumulative revenue ≥ cumulative cost, searched out to year 65. This is the same cost series the chart draws.
 - **10-year net return** = (10-year cumulative revenue − 10-year cumulative cost) ÷ municipal capital share.
@@ -98,9 +99,9 @@ Use these to confirm a copy of the tool matches this ledger. Re-run on 9 Decembe
 
 | Scenario | Breakeven | 10-year net return | Jobs (full-capacity year) |
 |---|---|---|---|
-| Conservative | Year 26 | −61% | 7 |
-| Moderate (the default view) | Year 7 | +71% | 52 |
-| Optimistic | Year 2 | +821% | 416 |
+| Conservative | Year 26 | −61% | 5 |
+| Moderate (the default view) | Year 7 | +71% | 37 |
+| Optimistic | Year 2 | +821% | 291 |
 
 The Optimistic result stacks several judgment picks (3.4× the measured visitors per mile, 75% out-of-town, 1.8× multiplier, no ramp-up). Treat it as an upper bound, not a projection.
 
@@ -111,7 +112,7 @@ The Optimistic result stacks several judgment picks (3.4× the measured visitors
 These are choices a reviewer could fairly question. README Section 9 has the full list.
 
 1. **Spend applied to locals.** The entered average comes from studies of out-of-town riders and is applied to every visitor, including residents whose spending per trip is probably lower. This is generous.
-2. **Local spending in impact and jobs.** Local residents' spending is counted at 1.0× (no multiplier) in economic impact and jobs. That is fair if they would otherwise have spent it outside town, and overstates impact if they would have spent it in town anyway. Excluding it would cut Moderate jobs from 52 to about 33 (README 7.8).
+2. **Local spending in impact and jobs.** Local residents' spending is counted at 1.0× (no multiplier) in economic impact and jobs. That is fair if they would otherwise have spent it outside town, and overstates impact if they would have spent it in town anyway. Excluding it would cut Moderate jobs from 37 to about 23 (README 7.8).
 3. **Full property tax rate.** The tool counts whatever rate is entered as Town revenue. A town usually keeps only part of a property tax bill, so enter the Town's own share.
 4. **Sales tax on all spending.** It is applied to lodging and to local residents' spending, which may have happened in town anyway. This overstates new sales tax revenue.
 5. **Lodging share from non-Colorado studies.** Front Range hotel prices may differ.
@@ -127,6 +128,7 @@ These are choices a reviewer could fairly question. README Section 9 has the ful
 
 | Date | Change |
 |---|---|
+| 9 Dec 2026 (v2.3) | Added local capture rate input (default 70%, from American Trails 2024). Economic impact and jobs fall (Moderate jobs 52 to 37, Conservative 7 to 5, Optimistic 416 to 291); breakeven and returns unchanged. Expected outputs re-run. |
 | 9 Dec 2026 (v2.3) | Wording: local spending is counted at 1.0× in impact and jobs (not zero); added to limitations. No numbers changed. |
 | 9 Dec 2026 (v2.3) | Ramp-up defaults changed to 2 / 1 / 0 years (was 3 / 2 / 1). Expected outputs re-run. |
 | December 2026 (v2.3) | Ledger restructured: three-tier labels only, "Calibrated" wording removed, sales tax flagged as unverified, rows added for visitors per mile, miles, homes, property tax, growth, inflation and Partnerships, expected outputs and limitations added, README section references added. |
