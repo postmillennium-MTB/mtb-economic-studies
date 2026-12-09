@@ -792,7 +792,7 @@ body{position:relative;isolation:isolate}   /* isolation makes the body a stacki
         <p class="cc-s" style="margin-bottom:0">Year-by-year with ramp-up, visitor growth, and maintenance inflation applied</p>
       </div>
       <div class="scale-toggle" id="be-scale-toggle" role="group" aria-label="Chart y-axis scale">
-        <button type="button" class="scale-btn active" data-scale="log" onclick="setBEScale('log')" title="Equal visual weight per order of magnitude — keeps small lines readable next to large ones">Log</button>
+        <button type="button" class="scale-btn active" data-scale="log" onclick="setBEScale('log')" title="Equal visual weight per order of magnitude — keeps small lines readable next to large ones. Year 0 revenue is $0 and is drawn at the bottom of the axis.">Log</button>
         <button type="button" class="scale-btn" data-scale="linear" onclick="setBEScale('linear')" title="True proportional distance between values">Linear</button>
       </div>
     </div>
@@ -865,7 +865,7 @@ body{position:relative;isolation:isolate}   /* isolation makes the body a stacki
   </div>
 
   <div class="cc" style="margin-top:10px">
-    <p class="cc-t">Year-by-year detail (first 15 years)</p>
+    <p class="cc-t" id="tbl-title">Year-by-year detail (first 15 years)</p>
     <p class="cc-s"><span style="white-space:nowrap"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right ico-ramp" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg> = ramp-up phase</span> · ✓ = breakeven year · scroll for more</p>
     <div class="tbl-wrap">
       <table>
@@ -890,6 +890,7 @@ body{position:relative;isolation:isolate}   /* isolation makes the body a stacki
       <strong>Grants:</strong> RTP (Recreational Trails Program) up to 80% · RAISE · CMAQ · state programs. Grant % reduces the municipal capital share used in the breakeven and net return calculations.<br><br>
       <strong>Units &amp; currency:</strong> All research benchmarks are USD/imperial. Metric and foreign-currency displays are conversions for directional reference only. Exchange rates fetched daily from fawazahmed0/currency-api (jsdelivr CDN); fallback rates used if unavailable.<br><br>
       <strong>Lodging tax:</strong> applied only to out-of-town overnight visitors. Lodging is assumed to be 27% of an overnight visitor's spending. Source: Duluth, MN study (<a href="https://conservancy.umn.edu/items/ae2b41c8-92a4-4bde-9124-6ce2403e92a5" target="_blank" rel="noopener noreferrer">Savolt 2017</a>), $215.72 of $803.80 per out-of-town overnight rider per year (26.8%), consistent with the SORBA Chattanooga impact report (25.0%) and a West Virginia event-rider study (26.2%). None of these is in Colorado, so treat 27% as an estimate and replace it with local hotel data if you have it. Sales tax is still applied to all spending, including lodging, so enter only the rate your town actually keeps. Castle Rock's 6% lodging tax: Town of Castle Rock, approved by voters Nov 2021.<br><br>
+      <strong>Simplifications that favor the trail:</strong> sales tax is counted on all spending, including local residents' spending that may have happened in town anyway; the property value premium is counted in full from Year 1; and every tax rate you enter is treated as the Town's own share, so enter only the Town's share (a town usually keeps only part of a property tax bill). See README Section 9.<br><br>
       <strong>Breakeven and net return:</strong> Breakeven is the first year when cumulative municipal tax revenue ≥ the municipal share of construction cost plus cumulative maintenance (the same "Total Cost" line shown in the chart). The 10-year net return is (cumulative revenue − capital share − cumulative maintenance) ÷ capital share. All figures are in nominal dollars and are not discounted; maintenance rises with the inflation setting while revenue is not inflated.<br><br>
       <em>This tool is for planning and advocacy. Validate assumptions with local data before formal presentation.</em><br><br>
       <strong>Not linked:</strong> the NAR Field Guide could not be located online, so its figure is not independently checked here; the 3–5% range rests on the linked Crompton &amp; Nicholls review. The README lists every source, linked or not.
@@ -1123,14 +1124,16 @@ const INPUTS=[
   {key:'homeval',tab:'realestate',label:'Average home value',min:100000,max:1200000,step:10000,value:350000},
   {key:'propprem',tab:'realestate',label:'Property value premium',min:0,max:15,step:0.5,value:5,
     hint:'Studies: 3–5% typical, up to 15% (NAR / Crompton &amp; Nicholls 2019)'},
-  {key:'proptax',tab:'realestate',label:'Property tax rate',min:0.3,max:3.5,step:0.1,value:1.2},
+  {key:'proptax',tab:'realestate',label:'Property tax rate',min:0.3,max:3.5,step:0.1,value:1.2,
+    hint:'Enter only the Town\'s share of the property tax bill. School districts, the county and special districts keep the rest.'},
   {key:'visitorgrowth',tab:'modeling',group:'modeling-growth',label:'Annual visitor growth rate',min:0,max:10,step:0.5,value:3,
     hint:'MTB market CAGR ~5.8–8.9% globally. Local trails typically 2–4%.'},
   {key:'rampup',tab:'modeling',group:'modeling-growth',label:'Ramp-up period',min:0,max:5,step:1,value:1,round:true,
     hint:'0 = full use Day 1. Otherwise starts at 40%, grows linearly to 100%. A 1-year ramp is 40% in Year 1, then full use (plus the first year of growth) from Year 2.'},
   {key:'multiplier',tab:'modeling',group:'modeling-econ',label:'Economic multiplier (out-of-town)',min:1.0,max:2.5,step:0.1,value:1.5,
     hint:'Applied only to out-of-town spending. Local = 1.0×.'},
-  {key:'years',tab:'modeling',group:'modeling-econ',label:'Projection horizon',min:5,max:30,step:1,value:20,round:true},
+  {key:'years',tab:'modeling',group:'modeling-econ',label:'Projection horizon',min:5,max:30,step:1,value:20,round:true,
+    hint:'Sets the chart, table and milestone bar. The 10-year return and impact cards always show Year 10.'},
 ];
 const INPUT_KEYS=INPUTS.map(i=>i.key);
 
@@ -1146,7 +1149,7 @@ function sliderHTML(inp){
   const extra=inp.extra?INPUT_EXTRA_HTML[inp.extra]||'':'';
   const hint=inp.hint?`<p class="sh">${inp.hint}</p>`:'';
   return`<div class="sr">
-      <div class="sl">${inp.label} <span class="sv" id="v-${inp.key}">${FMT[inp.key](inp.value)}</span></div>
+      <div class="sl"><label for="s-${inp.key}">${inp.label}</label> <span class="sv" id="v-${inp.key}">${FMT[inp.key](inp.value)}</span></div>
       <input type="range" id="s-${inp.key}" min="${inp.min}" max="${inp.max}" step="${inp.step}" value="${inp.value}" oninput="sv('${inp.key}',this.value);recalcD()">
       ${extra}${hint}
     </div>`;
@@ -1221,8 +1224,8 @@ function whySliderHTML(inp){
   const hint=inp.hint?`<p class="sh">${inp.hint}</p>`:'';
   const icon=`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>`;
   const label=inp.tip
-    ?`<span class="sl-label">${inp.label}<span class="info-ico" tabindex="0" role="img" aria-label="${inp.tip.replace(/"/g,'&quot;')}">${icon}<span class="info-tip">${inp.tip}</span></span></span>`
-    :inp.label;
+    ?`<span class="sl-label"><label for="why-${inp.key}">${inp.label}</label><span class="info-ico" tabindex="0" role="img" aria-label="${inp.tip.replace(/"/g,'&quot;')}">${icon}<span class="info-tip">${inp.tip}</span></span></span>`
+    :`<label for="why-${inp.key}">${inp.label}</label>`;
   return`<div class="sr">
       <div class="sl">${label} <span class="sv" id="whyv-${inp.key}">${inp.fmt(inp.value)}</span></div>
       <input type="range" id="why-${inp.key}" min="${inp.min}" max="${inp.max}" step="${inp.step}" value="${inp.value}" oninput="updateWhy()">
@@ -1890,9 +1893,9 @@ function decodeState(){
   if(!p.has('miles'))return false;
   const keys=INPUT_KEYS;
   keys.forEach(k=>{if(p.has(k)){const el=document.getElementById('s-'+k);if(el){el.value=p.get(k);sv(k,p.get(k));}}});
-  if(p.has('inflation')){curInfl=+p.get('inflation');setActiveIn('#inflation-pills .pill',b=>+b.dataset.rate===curInfl);}
-  if(p.has('unit')){curUnit=p.get('unit');setActiveIn('.u-btn',el=>el.id==='u-'+curUnit);}
-  if(p.has('currency')){curCurrency=p.get('currency');setActiveIn('.c-btn',el=>el.id==='c-'+curCurrency);}
+  if(p.has('inflation')&&[0,1,2,3,4,5].includes(+p.get('inflation'))){curInfl=+p.get('inflation');setActiveIn('#inflation-pills .pill',b=>+b.dataset.rate===curInfl);}
+  if(p.has('unit')&&UNIT_KEYS.includes(p.get('unit'))){curUnit=p.get('unit');setActiveIn('.u-btn',el=>el.id==='u-'+curUnit);}
+  if(p.has('currency')&&CURRENCY_KEYS.includes(p.get('currency'))){curCurrency=p.get('currency');setActiveIn('.c-btn',el=>el.id==='c-'+curCurrency);}
   return true;
 }
 
@@ -1929,7 +1932,7 @@ function drawVisitorMix(v){
     +li(overnightOut,'are out-of-town overnight visitors (sales tax and lodging tax)')
     +`</ul>`
     +(capped?`<div class="vm-n">Overnight (${v.overnight}%) is set higher than out-of-town (${v.nonlocal}%). The model assumes locals do not rent rooms, so only ${overnightOut} of every 100 count toward lodging tax.</div>`:'')
-    +`<div class="vm-n">Spending: your ${fcd(v.spend)} average is split so the total matches it. Each local resident and day-tripper spends about ${fcd(sp.daySpend)}; each out-of-town overnight visitor about ${fcd(sp.overnightSpend)} (2× a day visitor). About ${fcd(sp.overnightSpend*LODGING_SHARE_OF_OVERNIGHT_SPEND)} of that is lodging, which is what lodging tax applies to (README 6.3, 6.6).</div>`;
+    +`<div class="vm-n">Spending: your ${fcd(v.spend)} average is split so the total matches it. Each local resident and day-tripper spends about ${fcd(sp.daySpend)}; each out-of-town overnight visitor about ${fcd(sp.overnightSpend)} (2× a day visitor). About ${fcd(sp.overnightSpend*LODGING_SHARE_OF_OVERNIGHT_SPEND)} of that is lodging (27%, from Duluth, MN, Savolt 2017), which is what lodging tax applies to (README 6.3, 6.6, 7.9).</div>`;
 }
 
 /* ══ MAIN RECALC ══ */
@@ -2131,7 +2134,7 @@ function donutSegs(m){
   return[
     {label:'Sales & lodging tax revenue',value:Math.round(mr.stax+mr.ltax),ci:0,type:'direct'},
     {label:'Property tax revenue',value:Math.round(mr.ptAnn),ci:1,type:'direct'},
-    {label:'Business & labor income',value:Math.max(0,Math.round(mr.econYr-mr.muniYr)),ci:2,type:'indirect'}
+    {label:'Other local output (non-tax)',value:Math.max(0,Math.round(mr.econYr-mr.stax-mr.ltax)),ci:2,type:'indirect'}
   ].filter(s=>s.value>0).map(s=>({...s,color:T().donut[s.ci]}));
 }
 function drawDonut(v,m){
@@ -2473,6 +2476,7 @@ function buildYearRows(v,m,{print=false}={}){
   return html;
 }
 function drawTable(v,m){
+  document.getElementById('tbl-title').textContent='Year-by-year detail (first '+Math.min(TABLE_ROW_LIMIT,v.years)+' years)';
   document.getElementById('tbl-body').innerHTML=buildYearRows(v,m);
 }
 
@@ -2509,7 +2513,7 @@ function whyFlags(v,m){
   if(v.years===0)f.push({title:'Build-only comparison',body:`The comparison horizon is set to 0 years, so these totals are construction only — no ongoing maintenance, coordination cost, or volunteer adoption offset is included on either side.`,screenHint:' Drag the horizon slider right to see the multi-year picture.'});
   if(m.volCapped)f.push({title:'Volunteer hours capped',body:`${whyCash(m.volValueRaw)} of discounted volunteer value was offered but only ${whyCash(m.volCredit)} could be used — that's the entire hand-finishing budget at ${v.handshare}% of construction. The remaining ${whyCash(m.volWasted)} has nothing left to displace, because what's left is machine work.`});
   if(m.privateSpare>0)f.push({title:'Raised more than needed',body:`The non-profit's ${whyCash(v.private)} exceeds the remaining capital gap by ${whyCash(m.privateSpare)}. Real projects would put that toward a maintenance endowment or the next phase; this model simply leaves it unspent.`});
-  if(m.grantForgone>100)f.push({title:'Smaller contract, smaller grant',body:`The partnership shrinks the contract, so the same ${v.grant}% grant draws ${whyCash(m.grantForgone)} less public money than Option 1. Volunteer labor replaces some grant dollars instead of adding to them. ${m.delta>0?'Option 2 still comes out lower on these inputs. ':''}If the town is counting on a large reimbursement grant, run the numbers first.`});
+  if(m.grantForgone>100)f.push({title:'Smaller contract, smaller grant',body:`The partnership shrinks the contract, so the same ${v.grant}% grant draws ${whyCash(m.grantForgone)} less public money than Option 1. Volunteer labor replaces some grant dollars instead of adding to them. ${m.delta>0?'Option 2 still comes out lower on these inputs. ':''}Some programs let volunteer hours count as local match, which can preserve the grant, but match rules vary by program. If the town is counting on a large reimbursement grant, run the numbers first.`});
   return f;
 }
 
@@ -3023,7 +3027,7 @@ function buildReport(){
     ['Grant funding',v.grant>0?v.grant+'%':'None'],
     ['Municipal capital share',fcd(m.municipalCap)],['Annual maintenance',fcd(v.miles*v.maint)+'/yr (base)'],
     ['Maintenance inflation',v.inflation>0?v.inflation+'% annually':'Off'],['Visitors/mi/yr (capacity)',fn(v.visitors)],
-    ['Avg spending/visit',fcd(v.spend)],['Overnight / out-of-town',v.overnight+'% / '+v.nonlocal+'%'],
+    ['Avg spending/visit',fcd(v.spend)],['Overnight / out-of-town',v.overnight+'% / '+v.nonlocal+'%'+(v.overnight>v.nonlocal?' (cap)':'')],
     ['Sales / lodging tax',v.salestax.toFixed(2)+'% / '+v.lodgingtax.toFixed(2)+'%'],['Annual visitor growth',v.visitorgrowth.toFixed(1)+'%/yr'],
     ['Visitor ramp-up period',v.rampup>0?v.rampup+' years':'None'],['Homes within '+halfMile(),fn(v.homes)],
     ['Average home value',fcd(v.homeval)],['Property value premium',v.propprem.toFixed(1)+'%'],
@@ -3056,7 +3060,7 @@ function buildReport(){
     beVis.econ&&{swatch:rptLineSwatch(P.econ,LP.econ,false),label:'Economic impact <em>(indirect)</em>'}
   ].filter(Boolean));
   const beScaleNote=beScale==='log'
-    ?'Vertical axis is logarithmic (1-2-5 steps): equal vertical distance = equal multiple. Read values from the gridlines.'
+    ?'Vertical axis is logarithmic (1-2-5 steps): equal vertical distance = equal multiple. Year 0 revenue ($0) sits on the axis floor.'
     :'Vertical axis is linear.';
   const msLegend=rptLegend([
     {swatch:rptBoxSwatch(P.muni),label:'Revenue has recovered cumulative cost (capital + maintenance)'},
@@ -3201,7 +3205,7 @@ function buildReport(){
     <h2 class="rpt-section-title">Year-by-year detail (first ${show} years${v.years>show?` and Year ${v.years}`:''}) · ✓ = breakeven · ${RAMP_ICON} = ramp-up</h2>
     <table class="rpt-tbl"><thead><tr><th scope="col">Yr</th><th scope="col">Visitors</th><th scope="col">Maint.</th><th scope="col">Cumul. Cost</th><th scope="col">Cumul. Muni Rev.</th><th scope="col">Cumul. Econ. Impact</th><th scope="col">Net (revenue − total cost)</th></tr></thead><tbody>${tRows}</tbody></table>
     <h2 class="rpt-section-title" style="margin-top:16px">Methodology &amp; data sources</h2>
-    <div class="rpt-text"><strong>Visitor spending:</strong> TPL/IMBA 2025 (review of more than 50 studies). Conservative $103/trip (lowest in the review, Duluth, MN); Moderate $175/trip (our judgment pick, near Kingdom Trails' $176 per day); Optimistic $416/trip (the review's average).<br><strong>Property values:</strong> Crompton &amp; Nicholls (2019); NAR Field Guide (2020; not located online). Trail build: Singletracks.com (Apr 2026). Jobs: economic impact ÷ $87.5K per job (median of site ratios computed from the TPL report's tables). Full sources and formulas: README at github.com/postmillennium-MTB/mtb-economic-studies.<br><strong>Local vs. out-of-town:</strong> Out-of-town spending gets full multiplier; local spending multiplier = 1.0 (recirculated). Per Savolt (2017) and Buning &amp; Lamont (2021).<br>${unitNote?'<strong>Units / currency:</strong> All research data is USD/imperial. '+curCurrency+' and '+curUnit+' values are conversions for directional reference only.<br>':''}<strong>How results are calculated:</strong> Breakeven is the first year cumulative municipal tax revenue covers the municipal capital share plus cumulative maintenance (the same Total Cost line as the chart). 10-year net return = (revenue − capital share − maintenance) ÷ capital share. Dollars are nominal and not discounted; maintenance inflates at the chosen rate, revenue does not. Lodging tax counts out-of-town overnight stays only (27% of overnight spending, from non-Colorado studies). Defaults are judgment picks unless the README marks them as published (README Section 9).<br><em>This report is for planning and advocacy. Validate with local data before formal municipal presentation.</em></div>
+    <div class="rpt-text"><strong>Visitor spending:</strong> TPL/IMBA 2025 (review of more than 50 studies). Conservative $103/trip (lowest in the review, Duluth, MN); Moderate $175/trip (our judgment pick, near Kingdom Trails' $176 per day); Optimistic $416/trip (the review's average).<br><strong>Property values:</strong> Crompton &amp; Nicholls (2019); NAR Field Guide (2020; not located online). Trail build: Singletracks.com (Apr 2026). Jobs: economic impact ÷ $87.5K per job (median of site ratios computed from the TPL report's tables). Full sources and formulas: README at github.com/postmillennium-MTB/mtb-economic-studies.<br><strong>Local vs. out-of-town:</strong> Out-of-town spending gets full multiplier; local spending multiplier = 1.0 (recirculated). Per Savolt (2017) and Buning &amp; Lamont (2021).<br>${unitNote?'<strong>Units / currency:</strong> All research data is USD/imperial. '+curCurrency+' and '+curUnit+' values are conversions for directional reference only.<br>':''}<strong>How results are calculated:</strong> Breakeven is the first year cumulative municipal tax revenue covers the municipal capital share plus cumulative maintenance (the same Total Cost line as the chart). 10-year net return = (revenue − capital share − maintenance) ÷ capital share. Dollars are nominal and not discounted; maintenance inflates at the chosen rate, revenue does not. Lodging tax counts out-of-town overnight stays only (27% of overnight spending, from non-Colorado studies). Defaults are judgment picks unless the README marks them as published (README Section 9). The model counts sales tax on all spending (including residents'), the property premium in full from Year 1, and every rate entered as the Town's own share, so these results lean generous.<br><em>This report is for planning and advocacy. Validate with local data before formal municipal presentation.</em></div>
     ${qrBox}
     ${footer(3)}
   </section>
