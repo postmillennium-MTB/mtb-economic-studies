@@ -238,7 +238,7 @@ Intended to represent a smaller rural or suburban community building a modest tr
 | Out-of-town visitors | 40% | Mostly local/regional |
 | Sales tax rate | 4.25% | Held constant across all scenarios |
 | Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
-| Property value premium | 3% | Lower end of NAR/Crompton research range |
+| Property value premium | 3% | Low end of the 3–5% range Crompton & Nicholls (2019) report as most common (7.4) |
 | Visitor growth/yr | 1% | Slow build |
 | Ramp-up period | 2 years | Judgment pick; slower adoption |
 | Maintenance inflation | 2% | Lower escalation |
@@ -262,7 +262,7 @@ Represents a mid-sized community investing in a professionally designed trail sy
 | Out-of-town visitors | 40% | Judgment pick; the same as Conservative. Raise it if the trail has genuine destination appeal |
 | Sales tax rate | 4.25% | Held constant across all scenarios |
 | Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
-| Property value premium | 5% | Midpoint of NAR/Crompton research range |
+| Property value premium | 5% | High end of the same 3–5% range (not its midpoint) |
 | Visitor growth/yr | 3% | Moderate growth; below global MTB CAGR |
 | Ramp-up period | 1 year | Judgment pick; 40% in Year 1, full use from Year 2 |
 | Maintenance inflation | 3% | Mid-range escalation |
@@ -286,7 +286,7 @@ Represents a purpose-built destination trail system with strong marketing, signi
 | Out-of-town visitors | 75% | Primarily destination visitors |
 | Sales tax rate | 4.25% | Held constant across all scenarios |
 | Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
-| Property value premium | 8% | Upper-mid range; consistent with active trail destination |
+| Property value premium | 8% | Judgment pick, above the 3–5% typical range; the highest premium among the studies listed in 7.4 is about 10% |
 | Visitor growth/yr | 6% | Strong growth; below global MTB CAGR of 8.9% |
 | Ramp-up period | 0 (none) | Judgment pick; full use from Day 1 |
 | Maintenance inflation | 4% | High escalation |
@@ -612,7 +612,7 @@ Drawn from the University of Minnesota Duluth study (Savolt, 2017), the lowest p
 A judgment pick, not a published average. The TPL/IMBA 2025 report cites an average of **$176 per day** for Kingdom Trails, VT, so $175 is close to that figure. Note that $176 is per day while the other two benchmarks are per trip, so the comparison is not like-for-like. It is not the midpoint of $103 and $176 (that would be about $140). Appropriate for small-to-mid-size destination trails with some overnight accommodation.
 
 **Optimistic: $416/trip**
-The average expenditure per visit across the studies in the TPL/IMBA 2025 literature review of more than 50 studies (Horn et al., 2025). This reflects a broad mix of rural destination trails, bike parks, and events. The range across all studies was $103 to $1,107 per trip; the Chequamegon area (WI) recorded $1,107/trip as the highest in the dataset.
+The average expenditure per visit across the studies in the TPL/IMBA 2025 literature review of more than 50 studies (Clinton, 2025). This reflects a broad mix of rural destination trails, bike parks, and events. The range across all studies was $103 to $1,107 per trip; the Chequamegon area (WI) recorded $1,107/trip as the highest in the dataset.
 
 ### 7.2 Overnight Visitor Spending Multiplier
 
@@ -630,7 +630,7 @@ Critically, this tool applies the multiplier only to out-of-town visitor spendin
 
 ### 7.4 Property Value Premium
 
-**Range: 0–15%, default 3–8% by scenario**
+**Range: 0–15%, default 3–8% by scenario.** The 0–15% slider range is a tool choice, not a published range: the highest premium among the studies listed below is about 10%, so values above that have no source. The NAR Field Guide (2020) is not located online and is not relied on for any figure.
 
 The research on trail proximity and property values is remarkably consistent: trails increase, or at worst do not decrease, nearby home values. The typical finding is a 3–5% premium for homes within approximately ½ mile of a trail.
 
@@ -943,7 +943,7 @@ The following studies, reports, and data sources directly informed the assumptio
 
 ### Meta-Analyses and Literature Reviews
 
-**Horn, J.T., et al. (2025).** *Economic Benefits of Mountain Biking.* Trust for Public Land (TPL) in partnership with the International Mountain Bicycling Association (IMBA). Washington, D.C.: Trust for Public Land. Link: https://nemba.org/sites/default/files/2025-04/green-paper-mtb.pdf (full PDF, hosted by NEMBA; opened October 2026)
+**Clinton, J. (2025).** *Economic Benefits of Mountain Biking.* (Corrected December 2026: earlier versions of this README cited "Horn et al." The report's title page lists Jennifer Clinton as primary author and J.T. Horn as a reviewer. Its suggested citation reads "Clinton, J., San Francisco: Trust for Public Land, 2024" while the title page gives a March 2025 publication date; we cite 2025.) Trust for Public Land (TPL) in partnership with the International Mountain Bicycling Association (IMBA). Washington, D.C.: Trust for Public Land. Link: https://nemba.org/sites/default/files/2025-04/green-paper-mtb.pdf (full PDF, hosted by NEMBA; opened October 2026)
 - Primary source for visitor spending benchmarks ($103–$1,107/trip range; $416/trip national average)
 - Source for labor income estimates (1,626 jobs / $54.1M labor income across 13 locations)
 - Source for new resident attraction data (25% migration influence in Break O'Day Council, Tasmania)
@@ -982,10 +982,10 @@ The following studies, reports, and data sources directly informed the assumptio
 
 **Bert, S. / Institute for Transportation Research and Education (ITRE), NC State University (2022).** *Economic Impact Assessment: Carolina Thread Trail.*
 - Source for $1 invested = $1.72 additional annual impact (4 greenways, $26.7M investment)
-- Documented 190 jobs per trail mile; $19.4M in local business sales; $684,000 in tax revenue
+- Listed here earlier as "190 jobs per trail mile; $19.4M in local business sales; $684,000 in tax revenue". **Unverified:** we have no copy of this report in our files, and 190 jobs per mile looks implausibly high. The tool does not use these figures. Do not quote them until checked against the original
 - Documented stormwater savings, carbon sequestration, and air quality benefits as monetizable trail values
 
-**Vermont Business Magazine / TPL-IMBA (2025).** Kingdom Trails data cited in *Economic Benefits of Mountain Biking* (Horn et al., 2025).
+**Vermont Business Magazine / TPL-IMBA (2025).** Kingdom Trails data cited in *Economic Benefits of Mountain Biking* (Clinton, 2025).
 - $10.3M annual economic impact from 94,000 visitors; $176/day average spending
 - Documented use of trails as employee recruitment tool by Vermont businesses
 
@@ -1080,7 +1080,7 @@ The following studies, reports, and data sources directly informed the assumptio
 - Trail sports account for 3 of the 5 most popular outdoor recreation activities in the United States
 
 **ITRE (Institute for Transportation Research and Education), NC State University (2018).** Economic impact study of greenways in Indiana.
-- Source for "15 jobs facilitated per trail mile" finding cited in secondary sources
+- "15 jobs facilitated per trail mile" was cited in secondary sources. **Unverified:** no copy of this study is in our files, and the tool does not use the figure. Do not quote it until checked against the original
 
 ---
 
