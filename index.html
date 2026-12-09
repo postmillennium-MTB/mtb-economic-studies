@@ -1129,7 +1129,7 @@ const INPUTS=[
   {key:'visitorgrowth',tab:'modeling',group:'modeling-growth',label:'Annual visitor growth rate',min:0,max:10,step:0.5,value:3,
     hint:'MTB market CAGR ~5.8–8.9% globally. Local trails typically 2–4%.'},
   {key:'rampup',tab:'modeling',group:'modeling-growth',label:'Ramp-up period',min:0,max:5,step:1,value:1,round:true,
-    hint:'0 = full use Day 1. Otherwise starts at 40%, grows linearly to 100%. A 1-year ramp is 40% in Year 1, then full use (plus the first year of growth) from Year 2.'},
+    hint:'0 = full use Day 1. Otherwise starts at 40%, grows linearly to 100%. A 1-year ramp is 40% in Year 1, then full use (plus the first year of growth) from Year 2. A 2-year ramp also reaches full use in Year 2; it only delays growth by a year.'},
   {key:'multiplier',tab:'modeling',group:'modeling-econ',label:'Economic multiplier (out-of-town)',min:1.0,max:2.5,step:0.1,value:1.5,
     hint:'Applied only to out-of-town spending. Local = 1.0×.'},
   {key:'years',tab:'modeling',group:'modeling-econ',label:'Projection horizon',min:5,max:30,step:1,value:20,round:true,
