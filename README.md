@@ -85,7 +85,7 @@ The **QR code** on page 3 opens this calculator with the same assumptions, so a 
 
 | Parameter | Default (Moderate) | Range | Notes |
 |---|---|---|---|
-| Annual visitors / mile | 2,000 | 100–5,000 | Target count at full capacity, after ramp-up |
+| Annual visitors / mile | 1,000 | 100–5,000 | Target count at full capacity, after ramp-up |
 | Avg spending / visit | $175 | $50–$600 | The average across **all** visitors, day and overnight, like the published figures. The model splits it into day and overnight amounts but never raises the total (see 6.3) |
 | Overnight visitors | 30% | 0–80% | Share of visitors who stay at least one night |
 | Out-of-town visitors | 40% | 0–100% | Share of visitors whose primary residence is outside the community. The Visitors tab shows a live "every 100 visitors" breakdown of local, out-of-town day-trip and out-of-town overnight visitors |
@@ -232,7 +232,7 @@ Intended to represent a smaller rural or suburban community building a modest tr
 | Miles | 10 | Judgment pick; modest first phase |
 | Construction cost/mi | $35,000 | Partially volunteer-built or low-complexity terrain |
 | Maintenance/mi/yr | $1,500 | Minimal corridor; volunteer-supplemented |
-| Visitors/mile/yr | 1,000 | Judgment pick; about 2× the one measured benchmark we have (7.11) |
+| Visitors/mile/yr | 550 | Judgment pick; about the same as the one measured benchmark we have, 516 (7.11) |
 | Avg spend/visit | $103 | Duluth, MN benchmark (TPL 2025) |
 | Overnight visitors | 15% | Primarily day-use |
 | Out-of-town visitors | 40% | Mostly local/regional |
@@ -256,7 +256,7 @@ Represents a mid-sized community investing in a professionally designed trail sy
 | Miles | 20 | Judgment pick; a substantial network |
 | Construction cost/mi | $45,000 | Judgment pick; above the $15,000–$40,000 San Luis Valley toolkit range (construction only) and below the $60,000–$80,000 professional survey (7.1) |
 | Maintenance/mi/yr | $2,500 | Mid-range professional maintenance |
-| Visitors/mile/yr | 2,000 | Judgment pick; about 4× the one measured benchmark we have (7.11) |
+| Visitors/mile/yr | 1,000 | Judgment pick; about 2× the one measured benchmark we have (7.11) |
 | Avg spend/visit | $175 | Judgment pick; close to the $176 per day the TPL/IMBA report cites for Kingdom Trails, VT (see 7.1) |
 | Overnight visitors | 30% | Mixed day-trip and overnight |
 | Out-of-town visitors | 40% | Judgment pick; the same as Conservative. Raise it if the trail has genuine destination appeal |
@@ -280,7 +280,7 @@ Represents a purpose-built destination trail system with strong marketing, signi
 | Miles | 30 | Judgment pick; destination-scale network |
 | Construction cost/mi | $55,000 | Judgment pick; professional build with features, just under the $60,000–$80,000 survey range |
 | Maintenance/mi/yr | $3,000 | Higher-quality maintenance standard |
-| Visitors/mile/yr | 2,500 | Judgment pick; about 5× the one measured benchmark we have (7.11) |
+| Visitors/mile/yr | 1,750 | Judgment pick; about 3.4× the one measured benchmark we have (7.11) |
 | Avg spend/visit | $416 | TPL/IMBA 2025 average across the studies it reviewed (see 7.1) |
 | Overnight visitors | 50% | Majority stay overnight |
 | Out-of-town visitors | 75% | Primarily destination visitors |
@@ -404,7 +404,7 @@ visitorsYr = baseVisitors × rampFactor × growthFactor
 - `rampFactor = 1.0` (ramp-up ended after Year 2)
 - `growthYrs = 5 - 2 = 3`
 - `growthFactor = 1.03^3 = 1.0927`
-- `visitorsYr = (20 mi × 2,000/mi) × 1.0 × 1.0927 = 43,709 visitors`
+- `visitorsYr = (20 mi × 1,000/mi) × 1.0 × 1.0927 = 21,854 visitors`
 
 ### 6.5 Annual Spending
 
@@ -443,15 +443,15 @@ econYr = (nonLocalSpend × multiplier) + (localSpend × 1.0)
        = nonLocalSpend × multiplier + localSpend
 ```
 
-*Example (Moderate, Year 5 as above: 43,709 visitors, nonlocal = 0.40, overnight = 0.30, multiplier = 1.5, so `daySpend = $134.62` and `overnightSpend = $269.23`):*
+*Example (Moderate, Year 5 as above: 21,854 visitors, nonlocal = 0.40, overnight = 0.30, multiplier = 1.5, so `daySpend = $134.62` and `overnightSpend = $269.23`):*
 ```
-totalSpendYr  = 43,709 × $175.00 = $7,649,075
-nonLocalSpend = 43,709 × (0.10 × $134.62 + 0.30 × $269.23) = $4,118,733
-localSpend    = 43,709 × 0.60 × $134.62                    = $3,530,342
+totalSpendYr  = 21,854 × $175.00 = $3,824,450
+nonLocalSpend = 21,854 × (0.10 × $134.62 + 0.30 × $269.23) = $2,059,319
+localSpend    = 21,854 × 0.60 × $134.62                    = $1,765,131
 
-econYr = ($4,118,733 × 1.5) + $3,530,342
-       = $6,178,100 + $3,530,342
-       = $9,708,441
+econYr = ($2,059,319 × 1.5) + $1,765,131
+       = $3,088,979 + $1,765,131
+       = $4,854,110
 ```
 
 This treatment is consistent with the methodology in the Duluth, MN study (Savolt, 2017), which explicitly separated local and non-local impacts, and with the methodological critique in Buning & Lamont (2021), which found that failure to separate local and out-of-town spending is the most common source of inflated economic impact figures in practitioner studies.
@@ -522,7 +522,7 @@ jobs = round(econYr[matureYear] / 87,500)
 
 Sites in the calculation: Grand Junction, Crested Butte, West Slope, Ouray, Duluth, Mt. Ascension/Mt. Helena, Bozeman/Big Sky, Livingston, Red Lodge, Sioux and Ashland ranger districts, West Yellowstone, Grandfather, Appalachian, Pisgah, Cheoah, Tusquitee, Nantahala (study region), Chattanooga, Manti-La Sal and Chequamegon. Several are small rural study areas supporting a handful of jobs, which is why the ratios vary.
 
-**Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (when the divisor changed, the Moderate scenario dropped from about 68 to about 35 jobs at maturity; at today's defaults, with 40,000 visitors a year at full capacity, the tool shows about 105 jobs; see 7.11 on how aggressive that visitor count is).
+**Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (when the divisor changed, the Moderate scenario dropped from about 68 to about 35 jobs at maturity; at today's defaults, with 20,000 visitors a year at full capacity, the tool shows about 52 jobs; see 7.11 for how the visitor count compares with a measured benchmark).
 
 **Limits.** The ratio mixes study years (2014 to 2022), regions and methods (IMPLAN and others), in nominal dollars. Rural sites with few jobs swing the range. Treat the job count as an estimate, not a forecast.
 ### 6.13 Mature Year (for Donut Chart)
@@ -720,13 +720,13 @@ The Moderate scenario and the slider start at **40%** out-of-town visitors. This
 
 ### 7.11 Visitors per Mile and Scenario Size
 
-The visitors-per-mile defaults (1,000, 2,000 and 2,500 for Conservative, Moderate and Optimistic) and the trail lengths (10, 20 and 30 miles) are **judgment picks**. The studies in our files give one measured visit count that can be turned into a per-mile figure:
+The visitors-per-mile defaults (550, 1,000 and 1,750 for Conservative, Moderate and Optimistic) and the trail lengths (10, 20 and 30 miles) are **judgment picks**. The studies in our files give one measured visit count that can be turned into a per-mile figure:
 
 | Place | Annual visits | Miles of trail | Visits per mile | Source |
 |---|---|---|---|---|
 | Chattanooga, TN (Hamilton County) | 44,089 | 85.5 | about **516** (our arithmetic) | TPL/IMBA 2025 report (2022 UT Chattanooga study) |
 
-At 516 visits per mile, the scenario defaults are about 2× (Conservative), 4× (Moderate) and 5× (Optimistic) the measured benchmark. One data point is not a standard: Chattanooga's trails include a mix of terrain and trail types, and a new, well-marketed system close to a large population could draw more. But a reader should know the defaults are above the one measured figure. **Visits** in the model are annual trips, not unique people. The Moderate scenario at full capacity is 20 miles × 2,000 = 40,000 visits per year before growth. A user with local counter data should enter it.
+At 516 visits per mile, the scenario defaults are about 1.1× (Conservative), 1.9× (Moderate) and 3.4× (Optimistic) the measured benchmark. One data point is not a standard: Chattanooga's trails include a mix of terrain and trail types, and a new, well-marketed system close to a large population could draw more. But a reader should know the Moderate and Optimistic defaults are above the one measured figure. **Visits** in the model are annual trips, not unique people. The Moderate scenario at full capacity is 20 miles × 1,000 = 20,000 visits per year before growth. A user with local counter data should enter it.
 
 The construction cost defaults ($35,000, $45,000 and $55,000 per mile) sit between the $15,000 to $40,000 San Luis Valley toolkit range (construction only) and the $60,000 to $80,000 Singletracks professional survey (7.1). They are judgment picks, not quotes.
 
@@ -772,7 +772,7 @@ Increased cycling as a transportation mode reduces vehicle miles traveled on mun
 
 These are choices a reviewer could reasonably question. Each is stated here so nothing is hidden in the arithmetic.
 
-1. **All revenue is counted as the town's.** The tool counts the full sales tax, lodging tax and property tax rates you enter as municipal revenue. A town usually keeps only part of a property tax bill, and some sales tax goes to the county or state. Enter only the town's own share of each rate. At the defaults, property tax is about $21,000 of roughly $403,000 in Year 5 municipal revenue (sales tax about $325,000, lodging tax about $57,000), so the town's own share of the sales tax matters most.
+1. **All revenue is counted as the town's.** The tool counts the full sales tax, lodging tax and property tax rates you enter as municipal revenue. A town usually keeps only part of a property tax bill, and some sales tax goes to the county or state. Enter only the town's own share of each rate. At the defaults, property tax is about $21,000 of roughly $212,000 in Year 5 municipal revenue (sales tax about $163,000, lodging tax about $29,000), so the town's own share of the sales tax matters most.
 2. **Local spending counts as new sales tax.** Sales tax is applied to all visitor spending, including spending by residents. That money may have been spent in town anyway. (The economic-impact figure does treat local spending as 1.0× with no multiplier, but the tax revenue line does not subtract it.) This overstates new sales tax revenue.
 3. **Sales tax is applied to all spending, including lodging and non-taxable items,** and lodging tax is added on top. Verify what your town actually taxes.
 4. **The property value premium is in place from Year 1** and is not phased in, then held flat.
@@ -796,7 +796,7 @@ These are choices a reviewer could reasonably question. Each is stated here so n
 | 40% out-of-town visitors (Moderate) | **Judgment pick, supported by Chattanooga** (38% of visits); published range is about 5% to 84%, none measured in Castle Rock (7.10) |
 | Visitor growth, ramp-up, inflation rates | **Judgment picks** |
 | Property premium 3–5% typical | Published (Crompton & Nicholls, 2019); the 8% optimistic value is a judgment pick |
-| Miles, construction cost per mile, visitors per mile (all scenarios) | **Judgment picks.** Visitors per mile are well above the one measured benchmark we have (7.11) |
+| Miles, construction cost per mile, visitors per mile (all scenarios) | **Judgment picks.** Visitors per mile run from about 1× to 3.4× the one measured benchmark we have (7.11) |
 | Homes, home values, property tax rates | **Illustrative picks** by scenario |
 | $87,500 per job | Our calculation from the TPL/IMBA report's site tables (6.12) |
 | Castle Rock lodging tax 6% | Town of Castle Rock; approved by voters November 2021, effective January 1, 2022 |
