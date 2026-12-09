@@ -15,7 +15,7 @@ Jon has no coding background and edits through GitHub's web UI. Deliver complete
 
 ## Print report budget
 
-The report is 3 pages (6 with Partnerships open) and each must fit one sheet on Letter and A4. Measured December 2026 with headless Chrome at the print width (698 px): page 1 content ends at about 790 px by default and about 910 px in the worst case (30 years, 50% grant, AUD, both units); the Letter limit is about 925 px before the footer spills to a new sheet. Page 3 ends at about 840 px. Before changing anything on page 1, re-test the worst case on both papers. The Active assumptions grid is the main lever: a long label or value that wraps adds about 17 px to a whole row of three.
+The report is 3 pages (6 with Partnerships open) and each must fit one sheet on Letter and A4. Measured December 2026 with headless Chrome at the print width (698 px): page 1 content ends at about 790 px by default and about 910 px in the worst case (30 years, 50% grant, AUD, both units); on Letter, content ending at about 930 px still fit and about 950 px spilled the footer onto a fourth sheet (A4 is taller), so keep page 1 under about 930 px. Page 3 ends at about 840 px. Before changing anything on page 1, re-test the worst case on both papers. The Active assumptions grid is the main lever: a long label or value that wraps adds about 17 px to a whole row of three.
 
 ## Sourcing
 
