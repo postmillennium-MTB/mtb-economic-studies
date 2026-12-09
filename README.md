@@ -531,6 +531,8 @@ Sites in the calculation: Grand Junction, Crested Butte, West Slope, Ouray, Dulu
 
 The donut chart shows the annual benefit breakdown for the "mature year" — the first year the trail reaches full capacity, before growth compounds further. This provides a representative annual snapshot.
 
+"Mature year" means the first year after the ramp-up ends, Year `rampup + 1`. It is not always the first year at exactly 100% capacity: with a ramp of 2 or more years the linear ramp reaches 100% in Year `rampup`, so the mature year already includes one year of visitor growth (Conservative: Year 3 is 1% above full capacity). With a 1-year ramp the mature year is Year 2, also with one year of growth. With no ramp it is Year 1 with no growth.
+
 The three slices are: (1) sales and lodging tax revenue (`stax + ltax`), (2) property tax revenue (`ptAnn`), and (3) other local economic output that is not tax, `econYr − stax − ltax` (floored at zero). Slice 3 is gross output (spending plus the multiplier), not income: wages, profit and the cost of goods all sit inside it, so it should not be read as business or labor income. Property tax comes from nearby homes, not from visitor spending, so it is added beside the visitor-spending output rather than subtracted from it. (Before 9 December 2026 slice 3 was labeled "Business & labor income" and was `econYr − muniYr`.)
 
 ```
