@@ -6,6 +6,13 @@ A single-file tool (`index.html`): markup, CSS, JavaScript and data in one file,
 
 Jon has no coding background and edits through GitHub's web UI. Deliver complete files, not diffs. Name what a choice costs, not only what it buys. Ask before restructuring.
 
+## Transparency rules (a park director should be able to audit every number)
+
+- **README Section 6 is the spec for the calculations.** If you change any formula, constant or default in `index.html`, change the README formula, the inputs table and the scenario tables in the same PR. Section 6.14 covers the Partnerships panel (`computeWhy()` and `WHY_INPUTS`). Never leave a calculation that the README does not spell out.
+- **Label every figure as published, derived or a judgment pick.** Do not write "calibrated", "consistent with" or "reflects the regional average" unless the cited source actually gives the number. Check the source text before citing it. Section 9 keeps the table of which figures are published and which are judgment picks: update it when a default changes.
+- **Breakeven and 10-year net return use cumulative cost (capital share plus maintenance), the same series the chart's Total Cost line draws.** The headline and the chart must never use different definitions. Dollars are nominal and not discounted; say so wherever a result is described.
+- **Known open items:** (1) spend benchmarks may be counted twice, because the tool treats the entered spend as the day-trip amount and adds an overnight uplift (README Section 9, item 8); (2) the tool counts the full property tax rate entered as municipal revenue, so users must enter the town's own share; (3) the lodging share (27%) is from non-Colorado studies.
+
 ## Sourcing
 
 Never invent a figure or a URL. A gap beats a guess. Every benchmark traces to a named source (README sections 7 and 12). Say plainly when a figure is an estimate or a judgment pick.
