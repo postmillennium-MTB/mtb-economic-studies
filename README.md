@@ -27,7 +27,7 @@ This tool exists to answer a question that comes up at nearly every city council
 
 > *"We know trails are nice. But do they pay back?"*
 
-The answer, supported by more than 50 peer-reviewed and practitioner studies, is that they do — often substantially. But the magnitude varies enormously by community size, trail quality, visitor mix, and local economic conditions. A one-size-fits-all talking point does not serve advocates or decision-makers well.
+The answer, supported by a TPL/IMBA review of more than 50 peer-reviewed and practitioner studies, is that they do — often substantially. But the magnitude varies enormously by community size, trail quality, visitor mix, and local economic conditions. A one-size-fits-all talking point does not serve advocates or decision-makers well.
 
 This calculator is designed to let users plug in their own local numbers — construction cost estimates, home values, property tax rates, estimated visitor counts — and see a projection grounded in real data rather than a generic national average.
 
@@ -238,7 +238,7 @@ Intended to represent a smaller rural or suburban community building a modest tr
 | Out-of-town visitors | 40% | Mostly local/regional |
 | Sales tax rate | 4.25% | Held constant across all scenarios |
 | Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
-| Property value premium | 3% | Lower end of NAR/Crompton research range |
+| Property value premium | 3% | Low end of the 3–5% range Crompton & Nicholls (2019) report as most common (7.4) |
 | Visitor growth/yr | 1% | Slow build |
 | Ramp-up period | 2 years | Judgment pick; slower adoption |
 | Maintenance inflation | 2% | Lower escalation |
@@ -262,7 +262,7 @@ Represents a mid-sized community investing in a professionally designed trail sy
 | Out-of-town visitors | 40% | Judgment pick; the same as Conservative. Raise it if the trail has genuine destination appeal |
 | Sales tax rate | 4.25% | Held constant across all scenarios |
 | Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
-| Property value premium | 5% | Midpoint of NAR/Crompton research range |
+| Property value premium | 5% | High end of the same 3–5% range (not its midpoint) |
 | Visitor growth/yr | 3% | Moderate growth; below global MTB CAGR |
 | Ramp-up period | 1 year | Judgment pick; 40% in Year 1, full use from Year 2 |
 | Maintenance inflation | 3% | Mid-range escalation |
@@ -286,7 +286,7 @@ Represents a purpose-built destination trail system with strong marketing, signi
 | Out-of-town visitors | 75% | Primarily destination visitors |
 | Sales tax rate | 4.25% | Held constant across all scenarios |
 | Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
-| Property value premium | 8% | Upper-mid range; consistent with active trail destination |
+| Property value premium | 8% | Judgment pick, above the 3–5% typical range; the highest premium among the studies listed in 7.4 is about 10% |
 | Visitor growth/yr | 6% | Strong growth; below global MTB CAGR of 8.9% |
 | Ramp-up period | 0 (none) | Judgment pick; full use from Day 1 |
 | Maintenance inflation | 4% | High escalation |
@@ -400,7 +400,7 @@ growthFactor = (1 + visitorgrowth) ^ growthYrs
 visitorsYr = baseVisitors × rampFactor × growthFactor
 ```
 
-**What a 1-year ramp-up does.** With `rampup = 1`, Year 1 runs at 40% and never reaches 100% inside the ramp year. Year 2 is the first year after the ramp, so it is at 100% and also carries one year of growth. With the Moderate scenario (20,000 visitors at full capacity, 3% growth) the first years are 8,000 / 20,600 / 21,218 for `rampup = 1`, 8,000 / 20,000 / 20,600 for `rampup = 2`, and 8,000 / 14,000 / 20,000 / 20,600 for `rampup = 3`. This is intentional: growth always starts the year after the ramp ends.
+**What a 1-year ramp-up does.** With `rampup = 1`, Year 1 runs at 40% and never reaches 100% inside the ramp year. Year 2 is the first year after the ramp, so it is at 100% and also carries one year of growth. With the Moderate scenario (20,000 visitors at full capacity, 3% growth) the first years are 8,000 / 20,600 / 21,218 for `rampup = 1`, 8,000 / 20,000 / 20,600 for `rampup = 2`, and 8,000 / 14,000 / 20,000 / 20,600 for `rampup = 3`. This is intentional: growth always starts the year after the ramp ends. Note the consequence: a 1-year and a 2-year ramp reach 100% capacity in the same year (Year 2), because a 1-year ramp is treated as one year at 40% and the linear ramp for 2 years runs from 40% in Year 1 to 100% in Year 2. They differ only in when growth starts (Year 2 vs. Year 3), so the "mature year" (6.13) is Year 2 with one year of growth in the first case and Year 3 with one year of growth in the second. This is a modeling choice, not a measured effect.
 
 *Example (Moderate scenario, Year 5 with 1-year ramp-up and 3% annual growth):*
 - `rampFactor = 1.0` (ramp-up ended after Year 1)
@@ -604,17 +604,19 @@ The Conifer High School figures ($71,000 with a non-profit vs. $239,000 with a f
 ### 7.1 Visitor Spending Benchmarks
 
 **Conservative: $103/trip**
+**Units.** The TPL/IMBA 2025 review reports $103 as a per-visit figure for Duluth and describes the range ($103 to $1,107) as per-visit spending on overnight mountain biking trips. The Duluth capstone itself reports spending **per person per year** ($431.77 for out-of-town day visitors, $803.80 for overnight visitors), and we could not reproduce $103 from its tables. So the tool treats $103 as the TPL/IMBA review's per-visit figure, and the two Duluth bases are not interchangeable. The lodging share (7.9) is a ratio of two per-year totals, so it does not depend on the unit. The 1.86× day-to-overnight ratio (7.2) does mix in how often each group visits, so it is only a rough guide to per-visit spending.
+
 Drawn from the University of Minnesota Duluth study (Savolt, 2017), the lowest per-visit spending recorded among all destinations in the TPL/IMBA 2025 meta-analysis. Appropriate for local trail systems with limited overnight accommodation and primarily day-use visitors.
 
 **Moderate: $175/trip**
 A judgment pick, not a published average. The TPL/IMBA 2025 report cites an average of **$176 per day** for Kingdom Trails, VT, so $175 is close to that figure. Note that $176 is per day while the other two benchmarks are per trip, so the comparison is not like-for-like. It is not the midpoint of $103 and $176 (that would be about $140). Appropriate for small-to-mid-size destination trails with some overnight accommodation.
 
 **Optimistic: $416/trip**
-The average expenditure per visit across the studies in the TPL/IMBA 2025 literature review of more than 50 studies (Horn et al., 2025). This reflects a broad mix of rural destination trails, bike parks, and events. The range across all studies was $103 to $1,107 per trip; the Chequamegon area (WI) recorded $1,107/trip as the highest in the dataset.
+The average expenditure per visit across the studies in the TPL/IMBA 2025 literature review of more than 50 studies (Clinton, 2025). This reflects a broad mix of rural destination trails, bike parks, and events. The range across all studies was $103 to $1,107 per trip; the Chequamegon area (WI) recorded $1,107/trip as the highest in the dataset.
 
 ### 7.2 Overnight Visitor Spending Multiplier
 
-The tool assumes an overnight visitor spends twice as much per trip as a day visitor (`OVERNIGHT_SPEND_MULTIPLIER = 2`). **The TPL/IMBA report does not state this ratio.** The one study in our files that separates the two groups is Duluth, MN (Savolt, 2017): out-of-town day visitors spent $431.77 per person per year and overnight visitors $803.80, a ratio of about 1.86. So 2× is a rounded, slightly generous reading of one study, not a general finding. The ratio only decides how the average spend you enter is split between day and overnight visitors (6.3); it does **not** raise the total. Because the published per-trip figures already blend day and overnight visitors, the tool takes your entered average as given and does not add an overnight uplift on top of it. The 2× itself can only be changed in the code.
+The tool assumes an overnight visitor spends twice as much per trip as a day visitor (`OVERNIGHT_SPEND_MULTIPLIER = 2`). **The TPL/IMBA report does not state this ratio.** The one study in our files that separates the two groups is Duluth, MN (Savolt, 2017): out-of-town day visitors spent $431.77 per person per year and overnight visitors $803.80, a ratio of about 1.86. These are yearly totals per person, not per-visit amounts, so the ratio also reflects how often each group rides. So 2× is a rounded, slightly generous reading of one study, not a general finding. The ratio only decides how the average spend you enter is split between day and overnight visitors (6.3); it does **not** raise the total. Because the published per-trip figures already blend day and overnight visitors, the tool takes your entered average as given and does not add an overnight uplift on top of it. The 2× itself can only be changed in the code.
 
 ### 7.3 Economic Multiplier
 
@@ -628,7 +630,7 @@ Critically, this tool applies the multiplier only to out-of-town visitor spendin
 
 ### 7.4 Property Value Premium
 
-**Range: 0–15%, default 3–8% by scenario**
+**Range: 0–15%, default 3–8% by scenario.** The 0–15% slider range is a tool choice, not a published range: the highest premium among the studies listed below is about 10%, so values above that have no source. The NAR Field Guide (2020) is not located online and is not relied on for any figure.
 
 The research on trail proximity and property values is remarkably consistent: trails increase, or at worst do not decrease, nearby home values. The typical finding is a 3–5% premium for homes within approximately ½ mile of a trail.
 
@@ -701,7 +703,7 @@ The lodging tax revenue line needs to know what share of an overnight visitor's 
 | West Virginia (2019 economic impacts report), Table 10 | $37.50 | $143.27 | **26.2%** | Non-local riders at events, per person |
 | Coldwater, MI trail study | $77.62 | $138.49 | 56.0% | Per person per day, only for visitors who rent a room. **Not used**: a different basis that overstates the share for a mixed group |
 
-**Why 27%:** Duluth is the closest match (overnight visitors only, the same group the tool applies the share to, and the same study that supplies the $103 conservative spend figure). The other two land within two points of it.
+**Why 27%:** Duluth is the closest match (overnight visitors only, the same group the tool applies the share to, and the same study the TPL/IMBA review credits for the $103 conservative spend figure). The other two land within two points of it.
 
 **Limits:** none of these studies is in Colorado. Hotel prices on the Front Range may be higher, which could raise the share. The Duluth figure rests on one town's survey of 81 overnight riders. If a town has local data on room rates and nights stayed, use it and change the constant. We did not find a verified lodging share in the Colorado and Pikes Peak studies in our files.
 
@@ -941,11 +943,11 @@ The following studies, reports, and data sources directly informed the assumptio
 
 ### Meta-Analyses and Literature Reviews
 
-**Horn, J.T., et al. (2025).** *Economic Benefits of Mountain Biking.* Trust for Public Land (TPL) in partnership with the International Mountain Bicycling Association (IMBA). Washington, D.C.: Trust for Public Land. Link: https://nemba.org/sites/default/files/2025-04/green-paper-mtb.pdf (full PDF, hosted by NEMBA; opened October 2026)
+**Clinton, J. (2025).** *Economic Benefits of Mountain Biking.* (Corrected December 2026: earlier versions of this README cited "Horn et al." The report's title page lists Jennifer Clinton as primary author and J.T. Horn as a reviewer. Its suggested citation reads "Clinton, J., San Francisco: Trust for Public Land, 2024" while the title page gives a March 2025 publication date; we cite 2025.) Trust for Public Land (TPL) in partnership with the International Mountain Bicycling Association (IMBA). Washington, D.C.: Trust for Public Land. Link: https://nemba.org/sites/default/files/2025-04/green-paper-mtb.pdf (full PDF, hosted by NEMBA; opened October 2026)
 - Primary source for visitor spending benchmarks ($103–$1,107/trip range; $416/trip national average)
 - Source for labor income estimates (1,626 jobs / $54.1M labor income across 13 locations)
 - Source for new resident attraction data (25% migration influence in Break O'Day Council, Tasmania)
-- Meta-analysis of 50 individual studies across 13 trail systems
+- A literature review of "more than 50 studies" (the Green Paper's own wording). The labor-income figures above cover 13 locations; we have not verified a count of "trail systems"
 
 **Buning, R.J. & Lamont, M. (2021).** "Mountain bike tourism economic impacts: A critical analysis of academic and practitioner studies." *Tourism Economics*, 27(3), 500–509. DOI: 10.1177/1354816620901955. Link: https://doi.org/10.1177/1354816620901955 (publisher blocks automated checks; resolves from the DOI)
 - Source for methodological critique of local vs. non-local spending conflation
@@ -962,7 +964,7 @@ The following studies, reports, and data sources directly informed the assumptio
 ### Regional and Destination-Specific Studies
 
 **Savolt, A. (2017).** *Economic Impact of Off Road Cycling in Duluth: An Expenditures Approach.* University of Minnesota Duluth, University Honors Capstone Project / Undergraduate Research Opportunities Program. Faculty Advisor: Christopher McIntosh. Link: https://conservancy.umn.edu/items/ae2b41c8-92a4-4bde-9124-6ce2403e92a5 (University of Minnesota Digital Conservancy; blocks automated checks, found via search)
-- Source for $103/day minimum spending benchmark (conservative scenario)
+- Source for the Duluth local vs. non-local expenditure figures used in 7.2 and 7.9 (per person per year). The $103 benchmark comes from the TPL/IMBA review, which reports it as a per-visit figure for Duluth; we could not reproduce $103 from this capstone's own tables
 - Source for local vs. non-local separation methodology ($10.9–14.5M local; $25.8–34.4M non-local)
 - Found total annual economic impact of $36.6–48.9M on a 70-mile network costing $6.1–7M to build
 
@@ -980,10 +982,10 @@ The following studies, reports, and data sources directly informed the assumptio
 
 **Bert, S. / Institute for Transportation Research and Education (ITRE), NC State University (2022).** *Economic Impact Assessment: Carolina Thread Trail.*
 - Source for $1 invested = $1.72 additional annual impact (4 greenways, $26.7M investment)
-- Documented 190 jobs per trail mile; $19.4M in local business sales; $684,000 in tax revenue
+- Listed here earlier as "190 jobs per trail mile; $19.4M in local business sales; $684,000 in tax revenue". **Unverified:** we have no copy of this report in our files, and 190 jobs per mile looks implausibly high. The tool does not use these figures. Do not quote them until checked against the original
 - Documented stormwater savings, carbon sequestration, and air quality benefits as monetizable trail values
 
-**Vermont Business Magazine / TPL-IMBA (2025).** Kingdom Trails data cited in *Economic Benefits of Mountain Biking* (Horn et al., 2025).
+**Vermont Business Magazine / TPL-IMBA (2025).** Kingdom Trails data cited in *Economic Benefits of Mountain Biking* (Clinton, 2025).
 - $10.3M annual economic impact from 94,000 visitors; $176/day average spending
 - Documented use of trails as employee recruitment tool by Vermont businesses
 
@@ -1078,7 +1080,7 @@ The following studies, reports, and data sources directly informed the assumptio
 - Trail sports account for 3 of the 5 most popular outdoor recreation activities in the United States
 
 **ITRE (Institute for Transportation Research and Education), NC State University (2018).** Economic impact study of greenways in Indiana.
-- Source for "15 jobs facilitated per trail mile" finding cited in secondary sources
+- "15 jobs facilitated per trail mile" was cited in secondary sources. **Unverified:** no copy of this study is in our files, and the tool does not use the figure. Do not quote it until checked against the original
 
 ---
 
