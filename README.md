@@ -86,7 +86,7 @@ The **QR code** on page 3 opens this calculator with the same assumptions, so a 
 | Parameter | Default (Moderate) | Range | Notes |
 |---|---|---|---|
 | Annual visitors / mile | 1,000 | 100–5,000 | Target count at full capacity, after ramp-up |
-| Avg spending / visit | $175 | $50–$600 | Blended day-trip and overnight average |
+| Avg spending / visit | $175 | $50–$600 | Treated as the **day-trip** amount; the model adds an overnight uplift on top (see 6.3) |
 | Overnight visitors | 30% | 0–80% | Share of visitors who stay at least one night |
 | Out-of-town visitors | 60% | 0–100% | Share of visitors whose primary residence is outside the community |
 | City sales tax rate | 4.25% | 0.25–8.0% | The city's share of the combined sales tax; not the full combined rate |
@@ -114,7 +114,7 @@ The **QR code** on page 3 opens this calculator with the same assumptions, so a 
 |---|---|---|---|
 | Economic multiplier | 1.5× | 1.0–2.5× | Applied only to out-of-town visitor spending |
 | Projection horizon | 20 years | 5–30 years | Length of the financial projection |
-| Maintenance inflation | 2% | Off / 1–5% | Annual CPI escalation applied to maintenance costs |
+| Maintenance inflation | 3% | Off / 1–5% | Annual escalation applied to maintenance costs only. Revenue is not inflated |
 
 ---
 
@@ -237,14 +237,19 @@ Intended to represent a smaller rural or suburban community building a modest tr
 | Overnight visitors | 15% | Primarily day-use |
 | Out-of-town visitors | 40% | Mostly local/regional |
 | Sales tax rate | 4.25% | Held constant across all scenarios |
+| Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
 | Property value premium | 3% | Lower end of NAR/Crompton research range |
 | Visitor growth/yr | 1% | Slow build |
 | Ramp-up period | 3 years | Conservative adoption |
-| Maintenance inflation | 3% | Full CPI escalation |
+| Maintenance inflation | 2% | Lower escalation |
+| Homes within ½ mile | 50 | Judgment pick; small footprint |
+| Average home value | $280,000 | Judgment pick; modest market |
+| Property tax rate | 1.0% | Judgment pick; see Section 9 on what share the town keeps |
+| Economic multiplier | 1.2× | Low end of the range used here; see 7.3 |
 
 ### Moderate
 
-Represents a mid-sized community investing in a professionally designed trail system with genuine destination appeal. Visitor spending benchmarks reflect a regional average across the TPL/IMBA case studies.
+Represents a mid-sized community investing in a professionally designed trail system with genuine destination appeal. Visitor spending is a judgment pick informed by the TPL/IMBA case studies.
 
 | Parameter | Value | Rationale |
 |---|---|---|
@@ -252,14 +257,19 @@ Represents a mid-sized community investing in a professionally designed trail sy
 | Construction cost/mi | $50,000 | Professional design; mixed terrain |
 | Maintenance/mi/yr | $2,500 | Mid-range professional maintenance |
 | Visitors/mile/yr | 1,000 | Mid-range destination |
-| Avg spend/visit | $175 | Regional mid-range average |
+| Avg spend/visit | $175 | Judgment pick; close to the $176 per day the TPL/IMBA report cites for Kingdom Trails, VT (see 7.1) |
 | Overnight visitors | 30% | Mixed day-trip and overnight |
 | Out-of-town visitors | 60% | Genuine destination appeal |
 | Sales tax rate | 4.25% | Held constant across all scenarios |
+| Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
 | Property value premium | 5% | Midpoint of NAR/Crompton research range |
 | Visitor growth/yr | 3% | Moderate growth; below global MTB CAGR |
 | Ramp-up period | 2 years | Standard adoption curve |
-| Maintenance inflation | 2% | Moderate CPI |
+| Maintenance inflation | 3% | Mid-range escalation |
+| Homes within ½ mile | 100 | Judgment pick |
+| Average home value | $350,000 | Judgment pick |
+| Property tax rate | 1.2% | Judgment pick; see Section 9 on what share the town keeps |
+| Economic multiplier | 1.5× | Judgment pick; see 7.3 |
 
 ### Optimistic
 
@@ -271,14 +281,19 @@ Represents a purpose-built destination trail system with strong marketing, signi
 | Construction cost/mi | $60,000 | Professional build with features |
 | Maintenance/mi/yr | $3,000 | Higher-quality maintenance standard |
 | Visitors/mile/yr | 2,000 | Strong destination draw |
-| Avg spend/visit | $416 | TPL/IMBA 2025 national average across 50 studies |
+| Avg spend/visit | $416 | TPL/IMBA 2025 average across the studies it reviewed (see 7.1) |
 | Overnight visitors | 50% | Majority stay overnight |
 | Out-of-town visitors | 75% | Primarily destination visitors |
 | Sales tax rate | 4.25% | Held constant across all scenarios |
+| Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
 | Property value premium | 8% | Upper-mid range; consistent with active trail destination |
 | Visitor growth/yr | 6% | Strong growth; below global MTB CAGR of 8.9% |
 | Ramp-up period | 1 year | Fast adoption with marketing |
-| Maintenance inflation | 0% | Off; real-dollar comparison |
+| Maintenance inflation | 4% | High escalation |
+| Homes within ½ mile | 200 | Judgment pick; larger footprint |
+| Average home value | $420,000 | Judgment pick; stronger market |
+| Property tax rate | 1.4% | Judgment pick; see Section 9 on what share the town keeps |
+| Economic multiplier | 1.8× | High end of the range used here; see 7.3 |
 
 ---
 
@@ -286,7 +301,7 @@ Represents a purpose-built destination trail system with strong marketing, signi
 
 The model computes all values year-by-year from Year 1 through the projection horizon (and up to Year 65 to find the breakeven point if it falls outside the displayed range). Nothing is computed as a flat annuity. Every year's values depend on ramp-up, growth, and inflation compounding from the prior year.
 
-### 5.1 Input Variables
+### 6.1 Input Variables
 
 ```
 miles           = total trail miles
@@ -297,6 +312,7 @@ spend           = average spending per visit ($)
 overnight       = fraction of visitors who stay overnight (0–1)
 nonlocal        = fraction of visitors who are out-of-town (0–1)
 salestax        = city's sales tax rate (0–1)
+lodgingtax      = city's lodging tax rate (0–0.11)
 homes           = number of homes within ½ mile of trail
 homeval         = average home value ($)
 propprem        = property value premium from trail proximity (0–1)
@@ -306,9 +322,10 @@ visitorgrowth   = annual visitor growth rate (0–1)
 rampup          = number of years to reach full visitor capacity (integer)
 inflation       = annual maintenance cost escalation rate (0–1)
 years           = projection horizon (integer)
+grant           = share of construction cost paid by grants (0–0.8)
 ```
 
-### 5.2 Derived Constants (computed once)
+### 6.2 Derived Constants (computed once)
 
 ```
 capitalCost     = miles × buildcost
@@ -319,9 +336,9 @@ propTaxAnn      = homes × homeval × propprem × proptax
 propValueAdded  = homes × homeval × propprem
 ```
 
-**`propTaxAnn`** is treated as constant across all years. The property value premium is assumed to be realized in Year 1 and held flat in real terms. This is a conservative treatment; in practice, trail-adjacent property values may continue to appreciate.
+**`propTaxAnn`** is treated as constant across all years. The property value premium is assumed to be fully in place from Year 1 (it does not ramp up) and is never inflated afterward. That is generous in the early years and conservative in the later ones. The tool counts the **whole** property tax rate you enter as revenue to the town. In practice a town usually receives only part of a property tax bill (county, school and special districts take the rest), so enter the town's own share of the rate, not the total bill. See Section 9.
 
-### 5.3 Effective Spending Per Visit
+### 6.3 Effective Spending Per Visit
 
 Overnight visitors spend approximately twice as much as day visitors because they pay for lodging and additional meals. Rather than modeling two separate visitor populations, the tool blends them into a single effective spend figure:
 
@@ -339,7 +356,7 @@ effectiveSpend = spend × (1 - overnight) + (2 × spend) × overnight
 
 *Example:* With `spend = $175` and `overnight = 0.30`, `effectiveSpend = $175 × 1.30 = $227.50`.
 
-### 5.4 Year-by-Year Visitor Count
+### 6.4 Year-by-Year Visitor Count
 
 For each year `yr` from 1 to `maxYears`:
 
@@ -356,7 +373,7 @@ else:
     rampFactor = 0.40 + 0.60 × (yr - 1) / (rampup - 1)
 ```
 
-This produces a linear interpolation from 40% capacity in the first ramp-up year to 100% in the final ramp-up year. The 40% starting point is calibrated from observed ramp-up curves at Duluth (MN), Blue Derby (Tasmania), and Kingdom Trails (VT).
+This produces a linear interpolation from 40% capacity in the first ramp-up year to 100% in the final ramp-up year. The 40% starting point (`RAMP_START_FRACTION`) is a judgment pick. We have not located a published figure for it, and the case studies named in 7.5 describe growth in words, not as a 40% starting share. Change the ramp-up slider if you have local evidence.
 
 **Growth factor** (compounds from end of ramp-up):
 
@@ -379,7 +396,7 @@ visitorsYr = baseVisitors × rampFactor × growthFactor
 - `growthFactor = 1.03^3 = 1.0927`
 - `visitorsYr = (10 mi × 1,000/mi) × 1.0 × 1.0927 = 10,927 visitors`
 
-### 5.5 Annual Spending
+### 6.5 Annual Spending
 
 ```
 totalSpendYr  = visitorsYr × effectiveSpend
@@ -387,21 +404,27 @@ nonLocalSpend = totalSpendYr × nonlocal
 localSpend    = totalSpendYr × (1 - nonlocal)
 ```
 
-### 5.6 Annual Municipal Revenue
+### 6.6 Annual Municipal Revenue
 
 Sales tax is collected regardless of whether the visitor is local or out-of-town, because both groups transact within the municipality:
 
 ```
 salesTaxYr = totalSpendYr × salestax
-lodgingYr  = visits × min(overnight, nonlocal) × spend × 2 × LODGING_SHARE × lodgingtax
+lodgingYr  = visitorsYr × min(overnight, nonlocal) × spend × 2 × 0.27 × lodgingtax
 muniYr     = salesTaxYr + lodgingYr + propTaxAnn
 ```
 
-Lodging tax applies only to out-of-town overnight stays, so the overnight share is capped at the out-of-town share. `LODGING_SHARE` (30% of an overnight visitor's spending) is a **placeholder, not drawn from a cited study**; replace it with a sourced figure or local data. Sales tax is still applied to all spending including lodging, so enter only the rate the town actually keeps.
+Lodging tax is counted only for out-of-town overnight stays. Reading the formula left to right:
+- `visitorsYr × min(overnight, nonlocal)` is the number of overnight visitors who live outside town. The overnight share is capped at the out-of-town share, because the model assumes local residents do not rent rooms. If you set Overnight above Out-of-town, the extra overnight visitors are ignored. Out-of-town day-trippers (for example, someone who drives 45 minutes and goes home) pay sales tax but no lodging tax.
+- `spend × 2` is the spending of one overnight visitor (the 2× overnight assumption in 6.3 and 7.2).
+- `0.27` is the share of that spending that goes to lodging. It is based on the Duluth, MN study and corroborated by two others; none is in Colorado. See 7.9.
+- `lodgingtax` is the rate the town keeps (Castle Rock, CO is 6%).
+
+Sales tax (`salesTaxYr`) is still applied to all spending, including the lodging part. Enter only the town's own share of each rate.
 
 Note that `propTaxAnn` does not vary by year in this model. It is the incremental property tax revenue generated by the trail-proximity premium on nearby homes.
 
-### 5.7 Annual Economic Impact
+### 6.7 Annual Economic Impact
 
 The economic impact to the local economy treats local and out-of-town visitors differently. Out-of-town visitors bring money that would not otherwise enter the local economy, so their spending is amplified by the economic multiplier. Local visitors are largely spending money they already have; their dollars recirculate rather than grow the economy, so the multiplier is 1.0.
 
@@ -423,7 +446,7 @@ econYr = ($1,491,536 × 1.5) + $994,357
 
 This treatment is consistent with the methodology in the Duluth, MN study (Savolt, 2017), which explicitly separated local and non-local impacts, and with the methodological critique in Buning & Lamont (2021), which found that failure to separate local and out-of-town spending is the most common source of inflated economic impact figures in practitioner studies.
 
-### 5.8 Annual Maintenance Cost with Inflation
+### 6.8 Annual Maintenance Cost with Inflation
 
 Trail maintenance is heavily labor-driven. Labor costs compound with general CPI inflation, which historically runs 2–4% in the United States. The nominal maintenance cost in year `yr` is:
 
@@ -435,17 +458,17 @@ Year 1 maintenance = `maintBase` (the base-year value entered by the user). Year
 
 When inflation is set to "Off" (0%), all years use `maintBase` unchanged. This is appropriate for analyses conducted in constant (real) dollars, but it understates nominal future costs.
 
-### 5.9 Cumulative Values
+### 6.9 Cumulative Values
 
 Each year `yr` accumulates from all prior years:
 
 ```
-cumCost[yr] = capitalCost + Σ(maintYr) for yr' = 1 to yr
+cumCost[yr] = municipalCap + Σ(maintYr) for yr' = 1 to yr
 cumMuni[yr] = Σ(muniYr)  for yr' = 1 to yr
 cumEcon[yr] = Σ(econYr)  for yr' = 1 to yr
 ```
 
-### 5.10 Breakeven Year
+### 6.10 Breakeven Year
 
 The breakeven year is the first year in which cumulative municipal revenue equals or exceeds cumulative municipal cost, meaning the municipal capital share plus maintenance to date:
 
@@ -461,7 +484,7 @@ If no grant funding is applied (`grant = 0`), `municipalCap` equals the full con
 
 The model searches up to Year 65. If no breakeven is found within 65 years, the result is displayed as "> 65 years."
 
-### 5.11 10-Year Net Return
+### 6.11 10-Year Net Return
 
 ```
 roi10 = (cumMuni[10] - cumCost[10]) / municipalCap × 100%
@@ -469,7 +492,7 @@ roi10 = (cumMuni[10] - cumCost[10]) / municipalCap × 100%
 
 This is cumulative municipal revenue minus the capital share and 10 years of maintenance, as a percentage of the municipal capital share. A value of +50% means that after paying back the capital and upkeep, the municipality is ahead by half the capital share. Negative means revenue has not yet covered cost. Only direct municipal tax receipts count.
 
-### 5.12 Jobs Estimate
+### 6.12 Jobs Estimate
 
 ```
 jobs = round(econYr[matureYear] / 87,500)
@@ -492,7 +515,7 @@ Sites in the calculation: Grand Junction, Crested Butte, West Slope, Ouray, Dulu
 **Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (the default Moderate scenario drops from about 68 to about 35 jobs at maturity).
 
 **Limits.** The ratio mixes study years (2014 to 2022), regions and methods (IMPLAN and others), in nominal dollars. Rural sites with few jobs swing the range. Treat the job count as an estimate, not a forecast.
-### 5.13 Mature Year (for Donut Chart)
+### 6.13 Mature Year (for Donut Chart)
 
 The donut chart shows the annual benefit breakdown for the "mature year" — the first year the trail reaches full capacity, before growth compounds further. This provides a representative annual snapshot.
 
@@ -502,36 +525,92 @@ matureIndex = rampup       (0-indexed; corresponds to year rampup + 1)
 
 If `rampup = 0`, mature year = Year 1. If `rampup = 2`, mature year = Year 3.
 
+### 6.14 Partnerships Panel (Cost Comparison Model)
+
+The **Partnerships** button opens a separate comparison of two ways to build and maintain the same trail: **Option 1** (the town alone) and **Option 2** (the town working with a non-profit). It has its own sliders and does not use the ROI model above. The code is `computeWhy()`. Every dollar result is an illustrative estimate under the inputs shown, not a forecast or a bid. **The defaults below are judgment picks to make the comparison runnable; apart from the sourced benchmarks noted, they are not published figures. Replace them with local numbers.**
+
+```
+construction   = miles × cost
+planningFull   = construction × plan
+planning2      = planningFull × (1 − planoffset)
+
+handworkCost   = construction × handshare
+volValueRaw    = volhours × volrate × prod
+volCredit      = min(volValueRaw, handworkCost)     (volunteer value cannot exceed the hand-finishing budget)
+
+Option 1:  capex1 = construction + planningFull
+           grant1 = capex1 × grant
+           mun1   = capex1 − grant1                 (town's capital cost)
+
+Option 2:  capex2 = (construction − volCredit) + planning2
+           grant2 = capex2 × grant
+           privateUsed = min(private, capex2 − grant2)
+           mun2   = max(0, capex2 − grant2 − privateUsed)
+
+maintenance, year y (y = 1 … years):
+           infl   = (1 + inflation)^(y − 1)
+           Option 1: maint × miles × infl
+           Option 2: maint × miles × infl × (1 − adopt) + coord     (coord is flat, not inflated)
+
+total  = town's capital cost + sum of yearly maintenance
+```
+
+How to read the rules built into it:
+- **Both options get the same grant rate.** A town can apply for public grants without a non-profit. Because Option 2 has a smaller capital cost, its grant dollars are also smaller (`grantForgone` in the code), and the panel shows that.
+- **The partnership is allowed to lose.** Volunteer value is discounted by `prod` and capped at the hand-finishing share. Volunteer maintenance is capped below 100% (`adopt` stops at 95%). Coordination carries a yearly cost. Lower the volunteer inputs or raise coordination and Option 2 can cost more.
+- **Private money** (`private`) is spent only on capital costs, only up to what is left after grants, and any unspent private money is tracked separately (`privateSpare`), not counted as a saving.
+- Non-profit fees, insurance and liability costs beyond `coord` are not modeled.
+
+| Input | Default | Range | Basis |
+|---|---|---|---|
+| Trail length | 10 mi | 5–50 | Illustrative |
+| Base construction cost / mile | $45,000 | $10,000–$95,000 | Judgment pick. Published benchmarks: $60,000–$80,000 per mile professional (Singletracks.com, Apr 2026); $15,000–$40,000 typical natural-surface singletrack, construction only (San Luis Valley Great Outdoors toolkit) |
+| Planning, design and permitting | 12% of construction | 0–25% | Judgment pick; no source located |
+| Maintenance / mile / year | $1,500 | $500–$8,000 | Judgment pick. Published: $1,200–$2,525 paved/mixed (American Trails, citing a 2007 Milwaukee County plan); about $3,000–$4,000 singletrack (Singletracks 5%-of-build-cost rule). The default is **below** the singletrack figure |
+| Public grant funding | 25% | 0–80% | Judgment pick; RTP covers up to 80% |
+| Comparison horizon | 20 yrs | 0–30 | Illustrative |
+| Volunteer construction hours | 2,500 | 0–15,000 | Judgment pick; local data should replace it |
+| Value of one volunteer hour | $35 | $15–$60 | Independent Sector national figure, $34.79/hr (2024) |
+| Volunteer productivity vs. pros | 60% | 20–100% | Judgment pick |
+| Hand-finishing share of build | 35% | 0–60% | Judgment pick |
+| Non-profit private capital | $75,000 | $0–$500,000 | Judgment pick |
+| Planning absorbed by non-profit | 50% | 0–100% | Judgment pick |
+| Maintenance done by volunteers | 70% | 0–95% | Judgment pick |
+| Partnership coordination / year | $6,000 | $0–$40,000 | Judgment pick; no source located |
+| Maintenance inflation (panel's own setting) | 0% | pills | Independent of the main ROI model's setting |
+
+The Conifer High School figures ($71,000 with a non-profit vs. $239,000 with a for-profit contractor) come from a student newspaper article, not an audited bid, and are **not** inputs to this model.
+
 ---
 
 ## 7. Assumptions, Justifications, and Sources
 
-### 6.1 Visitor Spending Benchmarks
+### 7.1 Visitor Spending Benchmarks
 
 **Conservative: $103/trip**
 Drawn from the University of Minnesota Duluth study (Savolt, 2017), the lowest per-visit spending recorded among all destinations in the TPL/IMBA 2025 meta-analysis. Appropriate for local trail systems with limited overnight accommodation and primarily day-use visitors.
 
 **Moderate: $175/trip**
-A regional middle estimate between the Duluth low ($103/day) and the Vermont Kingdom Trails figure ($176/day). Consistent with typical small-to-mid-size destination trails with some overnight accommodation.
+A judgment pick, not a published average. The TPL/IMBA 2025 report cites an average of **$176 per day** for Kingdom Trails, VT, so $175 is close to that figure. Note that $176 is per day while the other two benchmarks are per trip, so the comparison is not like-for-like. It is not the midpoint of $103 and $176 (that would be about $140). Appropriate for small-to-mid-size destination trails with some overnight accommodation.
 
 **Optimistic: $416/trip**
-The national average across all 50 studies in the TPL/IMBA 2025 meta-analysis (Horn et al., 2025). This reflects a broad mix of rural destination trails, bike parks, and events. The range across all studies was $103 to $1,107 per trip; the Chequamegon area (WI) recorded $1,107/trip as the highest in the dataset.
+The average expenditure per visit across the studies in the TPL/IMBA 2025 literature review of more than 50 studies (Horn et al., 2025). This reflects a broad mix of rural destination trails, bike parks, and events. The range across all studies was $103 to $1,107 per trip; the Chequamegon area (WI) recorded $1,107/trip as the highest in the dataset.
 
-### 6.2 Overnight Visitor Spending Multiplier
+### 7.2 Overnight Visitor Spending Multiplier
 
-The assumption that overnight visitors spend approximately twice as much as day visitors is consistent with general tourism research and specifically cited in the TPL/IMBA 2025 report, which notes that overnight visitors pay for lodging, additional meals, and extended retail purchases that day visitors do not. The $416/trip average in the meta-analysis blends day-trip and overnight visits; the 2× multiplier for overnight is applied by the model before that blend is taken into account, so users can adjust the overnight fraction independently.
+The tool assumes an overnight visitor spends twice as much per trip as a day visitor (`OVERNIGHT_SPEND_MULTIPLIER = 2`). **The TPL/IMBA report does not state this ratio.** The one study in our files that separates the two groups is Duluth, MN (Savolt, 2017): out-of-town day visitors spent $431.77 per person per year and overnight visitors $803.80, a ratio of about 1.86. So 2× is a rounded, slightly generous reading of one study, not a general finding. Spend is entered as the day-trip figure and the model blends in the overnight share, so changing the Overnight slider changes the blended spend. Users with local data can adjust the Overnight slider, but the 2× itself can only be changed in the code.
 
-### 6.3 Economic Multiplier
+### 7.3 Economic Multiplier
 
 **Range: 1.2–1.8×**
 
 The economic multiplier (also called the IMPLAN or input-output multiplier) captures the ripple effect of visitor spending. When a mountain biker spends $175 at a local restaurant, the restaurant owner uses some of that revenue to pay local staff, who spend some of their wages locally, and so on. Each round is smaller than the last. The total economic activity generated per dollar of initial visitor spending is the multiplier.
 
-The 1.5× default reflects the regional average for rural/small-city tourism multipliers in IMPLAN-based studies. Smaller, more isolated communities tend to have lower multipliers (1.2–1.3×) because more money leaks out of the local economy to regional suppliers. Larger, more diversified economies may have multipliers of 1.7–2.0×.
+The 1.5× default is a judgment pick near the middle of the 1.2× to 1.8× range the three scenarios use. We have not located a published source for it, and the TPL/IMBA 2025 report text does not state a multiplier. The slider itself runs 1.0× to 2.5×. Smaller, more isolated communities tend to have lower multipliers (1.2–1.3×) because more money leaks out of the local economy to regional suppliers. Larger, more diversified economies may have multipliers of 1.7–2.0×.
 
 Critically, this tool applies the multiplier only to out-of-town visitor spending. Local visitor spending is assigned a multiplier of 1.0 because local residents are largely substituting trail-related spending for other spending they would have made in the same local economy. Applying the full multiplier to local spending inflates the economic impact figure and has been identified as a common methodological error in practitioner studies (Buning & Lamont, 2021).
 
-### 6.4 Property Value Premium
+### 7.4 Property Value Premium
 
 **Range: 0–15%, default 3–8% by scenario**
 
@@ -548,7 +627,7 @@ Key findings from the literature:
 
 The ½-mile radius used in this tool is consistent with the typical study boundary in the peer-reviewed literature.
 
-### 6.5 Visitor Ramp-up
+### 7.5 Visitor Ramp-up
 
 **Default: 2 years (Moderate); starts at 40% capacity in Year 1**
 
@@ -558,9 +637,9 @@ New trail systems rarely achieve their long-run visitor counts immediately. Word
 - Kingdom Trails, Vermont: grew from a regional trail to an international destination over several years following systematic investment and marketing.
 - Duluth, MN: visitation grew substantially as the trail network expanded and regional awareness increased.
 
-The 40% starting capacity figure is a calibrated approximation consistent with these trajectories. Users who have evidence that their planned trail will be immediately well-used (e.g., a trail that connects to an existing popular network) should set ramp-up to 0 or 1 year. Users expecting a slow build in a new destination should use 3–5 years.
+The 40% starting capacity figure is a judgment pick. The case studies above describe growth in words only; none of them, as we read them, gives a 40% first-year share. Users who have evidence that their planned trail will be immediately well-used (e.g., a trail that connects to an existing popular network) should set ramp-up to 0 or 1 year. Users expecting a slow build in a new destination should use 3–5 years.
 
-### 6.6 Annual Visitor Growth Rate
+### 7.6 Annual Visitor Growth Rate
 
 **Range: 0–10%; defaults: 1% conservative, 3% moderate, 6% optimistic**
 
@@ -573,19 +652,17 @@ The global mountain bike market is growing at a compound annual growth rate of a
 
 Growth compounds from the first year after the ramp-up period ends. It is applied to the full-capacity baseline visitor count, not the ramp-up-reduced count.
 
-### 6.7 Maintenance Inflation
+### 7.7 Maintenance Inflation
 
-**Default inflation rates: 3% conservative, 2% moderate, Off for optimistic**
+**Default inflation rates: 2% conservative, 3% moderate, 4% optimistic.** These are judgment picks, not sourced figures.
 
 Trail maintenance costs are dominated by labor: trail crew wages, equipment operator costs, and contractor fees for drainage work, erosion repair, and surface grading. These costs compound with general wage inflation and CPI.
 
-At 3% annual inflation, the nominal maintenance cost in Year 20 is approximately 81% higher than in Year 1. A trail system that costs $2,500/mile/year to maintain today would nominally cost $4,516/mile/year in Year 20 at 3% CPI.
+The model compounds maintenance as `(1 + inflation)^(yr − 1)`, so Year 1 is the entered cost and Year 20 is `(1 + inflation)^19` times higher. At 3%, Year 20 maintenance is about 75% higher than Year 1 (1.03^19 = 1.754). A trail system that costs $2,500/mile/year to maintain today would cost about $4,385/mile/year in Year 20 at 3%. Revenue (sales, lodging and property tax) is **not** inflated, which is conservative for the long-run return.
 
 When analyzing in constant (real) dollars — as is common in academic economic impact studies — setting inflation to "Off" is correct, but only if you also interpret all projected revenues in constant dollars. When presenting to a city council considering a budget appropriation, nominal (inflating) costs are more relevant because budget line items are nominal.
 
-The default for the Moderate scenario (2% inflation) represents a conservative real-terms escalation that acknowledges labor cost growth without assuming the highest plausible CPI scenario.
-
-### 6.8 Local vs. Out-of-Town Visitor Split
+### 7.8 Local vs. Out-of-Town Visitor Split
 
 **Default: 40% out-of-town (conservative), 60% (moderate), 75% (optimistic)**
 
@@ -597,43 +674,89 @@ Real-world destination trail systems typically report 50–80% out-of-town visit
 
 The model does not reduce local visitor economic impact to zero — local visitors still generate sales tax revenue and spend at local businesses. The difference is that their spending does not grow the economy through the multiplier effect, because it substitutes for other local spending.
 
+### 7.9 Lodging Share of Overnight Spending
+
+The lodging tax revenue line needs to know what share of an overnight visitor's spending goes to lodging. The tool uses **27%** (`LODGING_SHARE_OF_OVERNIGHT_SPEND`). The figures below come from the studies named; the percentages are our arithmetic.
+
+| Study | Lodging | Total | Lodging share | Basis |
+|---|---|---|---|---|
+| Duluth, MN (Savolt, 2017), Figures 8 and 9 | $215.72 | $803.80 | **26.8%** | Out-of-town overnight riders, per person per year. Riders staying with friends or family count as $0 lodging |
+| Chattanooga, TN (SORBA impact report), Table 2 | $85.49 | $342.33 | **25.0%** | Average visitor spending per trip, all visitors in the study |
+| West Virginia (2019 economic impacts report), Table 10 | $37.50 | $143.27 | **26.2%** | Non-local riders at events, per person |
+| Coldwater, MI trail study | $77.62 | $138.49 | 56.0% | Per person per day, only for visitors who rent a room. **Not used**: a different basis that overstates the share for a mixed group |
+
+**Why 27%:** Duluth is the closest match (overnight visitors only, the same group the tool applies the share to, and the same study that supplies the $103 conservative spend figure). The other two land within two points of it.
+
+**Limits:** none of these studies is in Colorado. Hotel prices on the Front Range may be higher, which could raise the share. The Duluth figure rests on one town's survey of 81 overnight riders. If a town has local data on room rates and nights stayed, use it and change the constant. We did not find a verified lodging share in the Colorado and Pikes Peak studies in our files.
+
 ---
 
 ## 8. What the Tool Does Not Model
 
 The following economic benefits are documented in the research literature but are not included in this tool. They are excluded not because they are unreal, but because they are harder to quantify reliably at a community level, and including speculative figures in a tool intended for advocacy and municipal planning would undermine credibility.
 
-### 7.1 Healthcare Cost Savings
+### 8.1 Healthcare Cost Savings
 
 The American Heart Association (2011) found that for every $1 invested in trails, approximately $3 is saved in direct healthcare costs through increased physical activity and improved cardiovascular health. In Northwest Arkansas, mountain biking trails were specifically associated with $8.7 million per year in avoided healthcare costs (TPL/IMBA, 2025). For municipalities with self-funded employee health insurance or significant Medicaid exposure, this is a real budget consideration but is difficult to localize without health outcome data.
 
-### 7.2 New Resident Attraction and Workforce Effects
+### 8.2 New Resident Attraction and Workforce Effects
 
 A survey in Tasmania's Break O'Day Council found that approximately 25% of people moving to the area were influenced by the MTB trail network (Break O'Day Council, 2025). The Carolina Thread Trail study (ITRE/NC State, 2022) documented trails as a draw for young professionals choosing where to live. West Virginia's Ascend WV program explicitly uses outdoor recreation access as a workforce attraction strategy. These effects are real and increasingly well-documented, but translating them into a per-mile dollar figure for a specific community requires local migration and demographic data that is not generally available.
 
-### 7.3 Event Revenue
+### 8.3 Event Revenue
 
 Major mountain bike events — races, festivals, competitions — generate economic impacts that dwarf regular trail use in a single weekend. The Crankworx Whistler Festival (2023) generated approximately $38.5 million USD from a single event with 300,000 attendees. Smaller local events can generate $200,000–$500,000 in a rural community over a weekend. This is excluded because it is highly variable and depends on event programming decisions that are separate from trail infrastructure.
 
-### 7.4 New Business Formation
+### 8.4 New Business Formation
 
 Historic examples include Milford, Delaware (where a greenway trail investment correlated with a net gain in new downtown businesses and 250+ new downtown jobs) and Oakridge, Oregon (a former logging town that revitalized its economy around mountain biking). These long-run economic restructuring effects are plausible but too slow-moving and speculative to model with precision.
 
-### 7.5 Stormwater and Environmental Value
+### 8.5 Stormwater and Environmental Value
 
 Trail and greenway corridors reduce impervious surface runoff, reducing municipal stormwater management costs. The Carolina Thread Trail study (ITRE, 2022) calculated dollar values for carbon storage, sequestration, and emissions reductions attributable to the trail greenway. These are real but small relative to the visitor economic impact figures and require ecological data.
 
-### 7.6 Consumer Surplus and Recreational Value
+### 8.6 Consumer Surplus and Recreational Value
 
 Academic studies (Moran, Tresidder & McVittie, 2006; Bickel, 2020) use travel cost methods to estimate the total welfare value visitors receive, including the portion they would have paid if charged a fee. Glentress, Scotland estimated £80 per visit in consumer surplus against approximately 120,000 annual visits. This represents real welfare, but is not a municipal revenue figure and is less useful for budget-oriented advocacy.
 
-### 7.7 Reduced Road Infrastructure Costs
+### 8.7 Reduced Road Infrastructure Costs
 
 Increased cycling as a transportation mode reduces vehicle miles traveled on municipal roads, extending road life and reducing road maintenance costs. The National Bicycle and Pedestrian Clearinghouse estimated that 50% of car trips are less than 3 miles — many of which could be made by bicycle on connected trail systems. This is more relevant to urban trail and greenway planning than to backcountry singletrack.
 
 ---
 
 ## 9. A Note on Methodology and Limitations
+
+### What the tool simplifies (read this first)
+
+These are choices a reviewer could reasonably question. Each is stated here so nothing is hidden in the arithmetic.
+
+1. **All revenue is counted as the town's.** The tool counts the full sales tax, lodging tax and property tax rates you enter as municipal revenue. A town usually keeps only part of a property tax bill, and some sales tax goes to the county or state. Enter only the town's own share of each rate. At the defaults, property tax is about $21,000 of roughly $145,000 in Year 5 municipal revenue (sales tax about $106,000, lodging tax about $19,000), so this matters.
+2. **Local spending counts as new sales tax.** Sales tax is applied to all visitor spending, including spending by residents. That money may have been spent in town anyway. (The economic-impact figure does treat local spending as 1.0× with no multiplier, but the tax revenue line does not subtract it.) This overstates new sales tax revenue.
+3. **Sales tax is applied to all spending, including lodging and non-taxable items,** and lodging tax is added on top. Verify what your town actually taxes.
+4. **The property value premium is in place from Year 1** and is not phased in, then held flat.
+5. **Nothing is discounted.** Dollars are nominal. Maintenance inflates at the chosen rate; revenue does not. There is no present-value or net-present-value figure.
+6. **Visitors are modeled as a single count per mile.** The tool does not model capacity limits, crowding, or visitors who would have visited another local trail anyway (displacement).
+7. **Breakeven and 10-year net return count only direct municipal tax revenue.** They exclude staff time, administration, liability and any costs other than construction and maintenance.
+8. **Spending benchmarks may be counted twice.** The published per-trip figures ($103, $416) are averages that already mix day and overnight visitors (see 7.2). The model treats the spend you enter as the day-trip amount and then raises it for the overnight share, so effective spend is higher than the benchmark you entered (default: $227.50 per visit against the $175 entered, 30% higher). Enter a lower spend, or set Overnight to 0%, to reproduce a published per-trip average exactly.
+9. **Default inputs are illustrative.** The three scenarios mix published benchmarks with judgment picks.
+
+### Which figures are published and which are judgment picks
+
+| Figure | Status |
+|---|---|
+| $103 per trip (Conservative spend) | Published: lowest figure in the TPL/IMBA 2025 review (Duluth, MN) |
+| $175 per trip (Moderate spend) | **Judgment pick**, near the $176 per day the report cites for Kingdom Trails |
+| $416 per trip (Optimistic spend) | Published: the TPL/IMBA 2025 review's average |
+| Overnight visitors spend 2× day visitors | **Judgment pick**; the one study that separates them (Duluth) shows about 1.86× |
+| Lodging is 27% of overnight spending | Derived from three studies, none in Colorado (7.9) |
+| 40% first-year visitors | **Judgment pick**; no published source located |
+| Economic multiplier 1.2× / 1.5× / 1.8× | **Judgment pick**; no published source located |
+| Visitor growth, ramp-up, inflation rates | **Judgment picks** |
+| Property premium 3–5% typical | Published (Crompton & Nicholls, 2019); the 8% optimistic value is a judgment pick |
+| Homes, home values, property tax rates, miles, visitors per mile | **Illustrative picks** by scenario |
+| $87,500 per job | Our calculation from the TPL/IMBA report's site tables (6.12) |
+| Castle Rock lodging tax 6% | Town of Castle Rock; approved by voters November 2021, effective January 1, 2022 |
 
 ### On the academic literature
 
