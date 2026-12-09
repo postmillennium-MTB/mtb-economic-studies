@@ -47,7 +47,7 @@ This calculator is designed to let users plug in their own local numbers — con
 
 The tool is a single self-contained HTML file. Open it in any modern web browser — no server, no installation, and no internet connection required. As of the June 2026 rebuild, every chart is drawn with hand-written JavaScript directly onto the page (no external charting library), so the tool has zero runtime dependencies: it works fully offline, including all four charts, animations, and the printed report. The only thing that touches the network is Google Fonts (for the display typeface) and the optional daily exchange-rate refresh (Section 4) — both degrade gracefully to system fonts and fixed fallback rates if you're offline.
 
-**Step 1 — Choose a scenario.** The three buttons at the top right (Conservative / Moderate / Optimistic) pre-load a set of assumptions calibrated to different levels of trail development, visitor volume, and economic context. This is the fastest way to get a meaningful baseline.
+**Step 1 — Choose a scenario.** The three buttons at the top right (Conservative / Moderate / Optimistic) pre-load a set of assumptions for different levels of trail development, visitor volume, and economic context. This is the fastest way to get a meaningful baseline.
 
 **Step 2 — Adjust inputs for your community.** Every slider represents a variable you should try to localize. The most important ones to get right are:
 - Miles of trail (your actual project scope)
@@ -97,7 +97,7 @@ The **QR code** on page 3 opens this calculator with the same assumptions, so a 
 | Parameter | Default (Moderate) | Range | Notes |
 |---|---|---|---|
 | Annual visitor growth rate | 3% | 0–10% | Compounding annual increase applied after ramp-up ends |
-| Visitor ramp-up period | 2 years | 0–5 years | Years to reach full visitor capacity from trail opening |
+| Visitor ramp-up period | 1 year | 0–5 years | Years to reach full visitor capacity from trail opening |
 
 ### Real Estate Impact
 
@@ -221,7 +221,7 @@ The Copy Link button encodes the selected unit mode and currency in the shared U
 
 ## 5. The Three Pre-Set Scenarios
 
-Each scenario represents a realistic but distinct context. They are calibrated to actual case study data from the research literature, not invented symmetrically around a midpoint.
+Each scenario represents a realistic but distinct context. Some inputs come from published studies and others are judgment picks (Section 9 lists which). None is a forecast for a specific town.
 
 ### Conservative
 
@@ -240,7 +240,7 @@ Intended to represent a smaller rural or suburban community building a modest tr
 | Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
 | Property value premium | 3% | Lower end of NAR/Crompton research range |
 | Visitor growth/yr | 1% | Slow build |
-| Ramp-up period | 3 years | Conservative adoption |
+| Ramp-up period | 2 years | Judgment pick; slower adoption |
 | Maintenance inflation | 2% | Lower escalation |
 | Homes within ½ mile | 50 | Judgment pick; small footprint |
 | Average home value | $280,000 | Judgment pick; modest market |
@@ -264,7 +264,7 @@ Represents a mid-sized community investing in a professionally designed trail sy
 | Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
 | Property value premium | 5% | Midpoint of NAR/Crompton research range |
 | Visitor growth/yr | 3% | Moderate growth; below global MTB CAGR |
-| Ramp-up period | 2 years | Standard adoption curve |
+| Ramp-up period | 1 year | Judgment pick; 40% in Year 1, full use from Year 2 |
 | Maintenance inflation | 3% | Mid-range escalation |
 | Homes within ½ mile | 100 | Judgment pick |
 | Average home value | $350,000 | Judgment pick |
@@ -288,7 +288,7 @@ Represents a purpose-built destination trail system with strong marketing, signi
 | Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
 | Property value premium | 8% | Upper-mid range; consistent with active trail destination |
 | Visitor growth/yr | 6% | Strong growth; below global MTB CAGR of 8.9% |
-| Ramp-up period | 1 year | Fast adoption with marketing |
+| Ramp-up period | 0 (none) | Judgment pick; full use from Day 1 |
 | Maintenance inflation | 4% | High escalation |
 | Homes within ½ mile | 200 | Judgment pick; larger footprint |
 | Average home value | $420,000 | Judgment pick; stronger market |
@@ -402,11 +402,11 @@ visitorsYr = baseVisitors × rampFactor × growthFactor
 
 **What a 1-year ramp-up does.** With `rampup = 1`, Year 1 runs at 40% and never reaches 100% inside the ramp year. Year 2 is the first year after the ramp, so it is at 100% and also carries one year of growth. With the Moderate scenario (20,000 visitors at full capacity, 3% growth) the first years are 8,000 / 20,600 / 21,218 for `rampup = 1`, 8,000 / 20,000 / 20,600 for `rampup = 2`, and 8,000 / 14,000 / 20,000 / 20,600 for `rampup = 3`. This is intentional: growth always starts the year after the ramp ends.
 
-*Example (Moderate scenario, Year 5 with 2-year ramp-up and 3% annual growth):*
-- `rampFactor = 1.0` (ramp-up ended after Year 2)
-- `growthYrs = 5 - 2 = 3`
-- `growthFactor = 1.03^3 = 1.0927`
-- `visitorsYr = (20 mi × 1,000/mi) × 1.0 × 1.0927 = 21,854 visitors`
+*Example (Moderate scenario, Year 5 with 1-year ramp-up and 3% annual growth):*
+- `rampFactor = 1.0` (ramp-up ended after Year 1)
+- `growthYrs = 5 - 1 = 4`
+- `growthFactor = 1.03^4 = 1.1255`
+- `visitorsYr = (20 mi × 1,000/mi) × 1.0 × 1.1255 = 22,510 visitors`
 
 ### 6.5 Annual Spending
 
@@ -445,15 +445,15 @@ econYr = (nonLocalSpend × multiplier) + (localSpend × 1.0)
        = nonLocalSpend × multiplier + localSpend
 ```
 
-*Example (Moderate, Year 5 as above: 21,854 visitors, nonlocal = 0.40, overnight = 0.30, multiplier = 1.5, so `daySpend = $134.62` and `overnightSpend = $269.23`):*
+*Example (Moderate, Year 5 as above: 22,510 visitors, nonlocal = 0.40, overnight = 0.30, multiplier = 1.5, so `daySpend = $134.62` and `overnightSpend = $269.23`):*
 ```
-totalSpendYr  = 21,854 × $175.00 = $3,824,450
-nonLocalSpend = 21,854 × (0.10 × $134.62 + 0.30 × $269.23) = $2,059,319
-localSpend    = 21,854 × 0.60 × $134.62                    = $1,765,131
+totalSpendYr  = 22,510 × $175.00 = $3,939,281
+nonLocalSpend = 22,510 × (0.10 × $134.62 + 0.30 × $269.23) = $2,121,151
+localSpend    = 22,510 × 0.60 × $134.62                    = $1,818,130
 
-econYr = ($2,059,319 × 1.5) + $1,765,131
-       = $3,088,979 + $1,765,131
-       = $4,854,110
+econYr = ($2,121,151 × 1.5) + $1,818,130
+       = $3,181,727 + $1,818,130
+       = $4,999,857
 ```
 
 This treatment is consistent with the methodology in the Duluth, MN study (Savolt, 2017), which explicitly separated local and non-local impacts, and with the methodological critique in Buning & Lamont (2021), which found that failure to separate local and out-of-town spending is the most common source of inflated economic impact figures in practitioner studies.
@@ -524,7 +524,7 @@ jobs = round(econYr[matureYear] / 87,500)
 
 Sites in the calculation: Grand Junction, Crested Butte, West Slope, Ouray, Duluth, Mt. Ascension/Mt. Helena, Bozeman/Big Sky, Livingston, Red Lodge, Sioux and Ashland ranger districts, West Yellowstone, Grandfather, Appalachian, Pisgah, Cheoah, Tusquitee, Nantahala (study region), Chattanooga, Manti-La Sal and Chequamegon. Several are small rural study areas supporting a handful of jobs, which is why the ratios vary.
 
-**Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (when the divisor changed, the Moderate scenario dropped from about 68 to about 35 jobs at maturity; at today's defaults, the tool shows about 52 jobs. That figure is for the first full-capacity year, Year 3 in the Moderate scenario: 20,600 visitors (20,000 at full capacity plus one year of 3% growth), economic impact of $4,575,577, and $4,575,577 ÷ $87,500 = 52.29, rounded to 52. See 7.11 for how the visitor count compares with a measured benchmark).
+**Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (when the divisor changed, the Moderate scenario dropped from about 68 to about 35 jobs at maturity; at today's defaults, the tool shows about 52 jobs. That figure is for the first full-capacity year, Year 2 in the Moderate scenario: 20,600 visitors (20,000 at full capacity plus one year of 3% growth), economic impact of $4,575,577, and $4,575,577 ÷ $87,500 = 52.29, rounded to 52. See 7.11 for how the visitor count compares with a measured benchmark).
 
 **Limits.** The ratio mixes study years (2014 to 2022), regions and methods (IMPLAN and others), in nominal dollars. Rural sites with few jobs swing the range. Treat the job count as an estimate, not a forecast.
 ### 6.13 Mature Year (for Donut Chart)
@@ -535,7 +535,7 @@ The donut chart shows the annual benefit breakdown for the "mature year" — the
 matureIndex = rampup       (0-indexed; corresponds to year rampup + 1)
 ```
 
-If `rampup = 0`, mature year = Year 1. If `rampup = 2`, mature year = Year 3.
+If `rampup = 0`, mature year = Year 1. If `rampup = 1`, mature year = Year 2. If `rampup = 2`, mature year = Year 3.
 
 ### 6.14 Partnerships Panel (Cost Comparison Model)
 
@@ -641,7 +641,7 @@ The ½-mile radius used in this tool is consistent with the typical study bounda
 
 ### 7.5 Visitor Ramp-up
 
-**Default: 2 years (Moderate); starts at 40% capacity in Year 1**
+**Defaults: 2 years (Conservative), 1 year (Moderate), none (Optimistic); starts at 40% capacity in Year 1 when a ramp applies.** All three are judgment picks.
 
 New trail systems rarely achieve their long-run visitor counts immediately. Word-of-mouth, destination reputation, trail review platforms (Trailforks, MTB Project), and event programming all take time to develop. Evidence from case studies:
 
@@ -774,7 +774,7 @@ Increased cycling as a transportation mode reduces vehicle miles traveled on mun
 
 These are choices a reviewer could reasonably question. Each is stated here so nothing is hidden in the arithmetic.
 
-1. **All revenue is counted as the town's.** The tool counts the full sales tax, lodging tax and property tax rates you enter as municipal revenue. A town usually keeps only part of a property tax bill, and some sales tax goes to the county or state. Enter only the town's own share of each rate. At the defaults, property tax is about $21,000 of roughly $212,000 in Year 5 municipal revenue (sales tax about $163,000, lodging tax about $29,000), so the town's own share of the sales tax matters most.
+1. **All revenue is counted as the town's.** The tool counts the full sales tax, lodging tax and property tax rates you enter as municipal revenue. A town usually keeps only part of a property tax bill, and some sales tax goes to the county or state. Enter only the town's own share of each rate. At the defaults, property tax is about $21,000 of roughly $218,000 in Year 5 municipal revenue (sales tax about $167,000, lodging tax about $29,000), so the town's own share of the sales tax matters most.
 2. **Local spending counts as new sales tax.** Sales tax is applied to all visitor spending, including spending by residents. That money may have been spent in town anyway. (The economic-impact figure does treat local spending as 1.0× with no multiplier, but the tax revenue line does not subtract it.) This overstates new sales tax revenue.
 3. **Sales tax is applied to all spending, including lodging and non-taxable items,** and lodging tax is added on top. Verify what your town actually taxes.
 4. **The property value premium is in place from Year 1** and is not phased in, then held flat.
