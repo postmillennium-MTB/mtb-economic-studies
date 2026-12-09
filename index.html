@@ -2459,10 +2459,15 @@ function buildYearRows(v,m,{print=false}={}){
     return `<tr style="${bg}"><td${tdFirst}><span style="white-space:nowrap">${r.yr}${flag}</span></td><td${td}>${fn(r.vis)}</td><td${td}>${fcd(r.maintYr)}</td><td${td}>${fcd(r.cCost)}</td><td${td}>${fcd(r.cMuni)}</td><td${td}>${fcd(r.cEcon)}</td><td style="text-align:right;${nc}">${netStr}</td></tr>`;
   };
   for(let i=0;i<show;i++)html+=rowHTML(i);
-  // Print only: when the horizon is longer than the row limit, show a gap marker and the final
-  // year, so the table's last row ties to the end of the charts (README 2, Step 6).
+  // Print only: when the horizon is longer than the row limit, show a gap marker (only if any
+  // years were actually skipped) and the final year, so the table's last row ties to the end of
+  // the charts (README 2, Step 6). Print text must stay at 8pt or larger.
   if(print&&v.years>show&&m.rows.length>=v.years){
-    html+=`<tr><td colspan="7" style="text-align:center;color:var(--tm);font-size:7.5pt;padding:2px 5px;border-bottom:1px solid var(--bdl)">⋯ Years ${show+1} to ${v.years-1} not shown ⋯</td></tr>`;
+    const skipped=v.years-1-show;
+    if(skipped>0){
+      const gapLabel=skipped===1?`Year ${show+1}`:`Years ${show+1} to ${v.years-1}`;
+      html+=`<tr><td colspan="7" style="text-align:center;color:var(--tm);font-size:8pt;padding:2px 5px;border-bottom:1px solid var(--bdl)">⋯ ${gapLabel} not shown ⋯</td></tr>`;
+    }
     html+=rowHTML(v.years-1);
   }
   return html;
@@ -3110,7 +3115,7 @@ function buildReport(){
       <div class="rpt-kpi"><div class="rpt-kpi-lbl">Option 2 &middot; With a non-profit</div><div class="rpt-kpi-val">${whyCashShort(wm.total2)}</div><div class="rpt-kpi-sub">Estimated town ${whyYrsLabel} cost: ${whyCash(wm.mun2)} capital + ${whyCash(wm.opex2)} upkeep</div></div>
       <div class="rpt-kpi"><div class="rpt-kpi-lbl">${negligible?'Estimated difference':cheaper?'Option 2 estimated lower by':'Option 2 estimated higher by'}</div><div class="rpt-kpi-val" style="${negligible?'':cheaper?'color:var(--pos)':'color:var(--neg)'}">${whyCashShort(Math.abs(wm.delta))}${negligible?'':` <span style="font-size:11pt">${Math.abs(wm.deltaPct).toFixed(0)}%</span>`}</div><div class="rpt-kpi-sub">${negligible?'Within 1%: under these inputs the two estimates are about the same.':`${cheaper?'Lower':'Higher'} estimated town cost${wv.years===0?' to build':` over ${wv.years} years`}, under these inputs`}</div></div>
     </div>
-    <p class="rpt-note" style="margin:-4px 0 10px"><strong>${WHY_NOTICE}</strong></p>
+    <p class="rpt-note" style="margin:-4px 0 10px"><strong>${WHY_NOTICE}</strong>${unitNote?' All Partnerships figures below are in USD and miles.':''}</p>
     <div class="rpt-text" style="margin-bottom:4px">
       <div style="margin-bottom:6px"><strong>Option 1 · Municipal only:</strong> Town contracts with a for-profit builder, owns the finished asset and all ongoing maintenance.</div>
       <div><strong>Option 2 · Partnership model:</strong> Non-profit brings volunteer labor, private donations, and an adopt-a-trail maintenance agreement, reshaping the municipal outlay and long-term liability.</div>
