@@ -88,7 +88,7 @@ The **QR code** on page 3 opens this calculator with the same assumptions, so a 
 | Annual visitors / mile | 1,000 | 100–5,000 | Target count at full capacity, after ramp-up |
 | Avg spending / visit | $175 | $50–$600 | Treated as the **day-trip** amount; the model adds an overnight uplift on top (see 6.3) |
 | Overnight visitors | 30% | 0–80% | Share of visitors who stay at least one night |
-| Out-of-town visitors | 60% | 0–100% | Share of visitors whose primary residence is outside the community |
+| Out-of-town visitors | 40% | 0–100% | Share of visitors whose primary residence is outside the community. The Visitors tab shows a live "every 100 visitors" breakdown of local, out-of-town day-trip and out-of-town overnight visitors |
 | City sales tax rate | 4.25% | 0.25–8.0% | The city's share of the combined sales tax; not the full combined rate |
 | Lodging tax rate | 6% | 0–11% (0.25% steps) | The city's lodging tax on overnight stays. Castle Rock, CO is 6% (voter-approved Nov 2021, effective Jan 1, 2022); Denver is 10.75% plus a 1% district surcharge at hotels with 50+ rooms |
 
@@ -259,7 +259,7 @@ Represents a mid-sized community investing in a professionally designed trail sy
 | Visitors/mile/yr | 1,000 | Mid-range destination |
 | Avg spend/visit | $175 | Judgment pick; close to the $176 per day the TPL/IMBA report cites for Kingdom Trails, VT (see 7.1) |
 | Overnight visitors | 30% | Mixed day-trip and overnight |
-| Out-of-town visitors | 60% | Genuine destination appeal |
+| Out-of-town visitors | 40% | Judgment pick; the same as Conservative. Raise it if the trail has genuine destination appeal |
 | Sales tax rate | 4.25% | Held constant across all scenarios |
 | Lodging tax rate | 6% | Castle Rock, CO rate; held constant across all scenarios. Change it to your town's rate |
 | Property value premium | 5% | Midpoint of NAR/Crompton research range |
@@ -433,15 +433,15 @@ econYr = (nonLocalSpend × multiplier) + (localSpend × 1.0)
        = nonLocalSpend × multiplier + localSpend
 ```
 
-*Example (Moderate, Year 5 as above with nonlocal = 0.60, multiplier = 1.5):*
+*Example (Moderate, Year 5 as above with nonlocal = 0.40, multiplier = 1.5):*
 ```
 totalSpendYr  = 10,927 × $227.50 = $2,485,893
-nonLocalSpend = $2,485,893 × 0.60 = $1,491,536
-localSpend    = $2,485,893 × 0.40 = $994,357
+nonLocalSpend = $2,485,893 × 0.40 = $994,357
+localSpend    = $2,485,893 × 0.60 = $1,491,536
 
-econYr = ($1,491,536 × 1.5) + $994,357
-       = $2,237,304 + $994,357
-       = $3,231,661
+econYr = ($994,357 × 1.5) + $1,491,536
+       = $1,491,536 + $1,491,536
+       = $2,983,072
 ```
 
 This treatment is consistent with the methodology in the Duluth, MN study (Savolt, 2017), which explicitly separated local and non-local impacts, and with the methodological critique in Buning & Lamont (2021), which found that failure to separate local and out-of-town spending is the most common source of inflated economic impact figures in practitioner studies.
@@ -512,7 +512,7 @@ jobs = round(econYr[matureYear] / 87,500)
 
 Sites in the calculation: Grand Junction, Crested Butte, West Slope, Ouray, Duluth, Mt. Ascension/Mt. Helena, Bozeman/Big Sky, Livingston, Red Lodge, Sioux and Ashland ranger districts, West Yellowstone, Grandfather, Appalachian, Pisgah, Cheoah, Tusquitee, Nantahala (study region), Chattanooga, Manti-La Sal and Chequamegon. Several are small rural study areas supporting a handful of jobs, which is why the ratios vary.
 
-**Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (the default Moderate scenario drops from about 68 to about 35 jobs at maturity).
+**Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (when the divisor changed, the Moderate scenario dropped from about 68 to about 35 jobs at maturity; at today's defaults, with out-of-town visitors at 40%, the tool shows about 32 jobs).
 
 **Limits.** The ratio mixes study years (2014 to 2022), regions and methods (IMPLAN and others), in nominal dollars. Rural sites with few jobs swing the range. Treat the job count as an estimate, not a forecast.
 ### 6.13 Mature Year (for Donut Chart)
@@ -664,7 +664,7 @@ When analyzing in constant (real) dollars — as is common in academic economic 
 
 ### 7.8 Local vs. Out-of-Town Visitor Split
 
-**Default: 40% out-of-town (conservative), 60% (moderate), 75% (optimistic)**
+**Default: 40% out-of-town (conservative), 40% (moderate), 75% (optimistic).** These are judgment picks.
 
 This is arguably the single most important variable in the model. It directly determines how much of the visitor activity represents genuine new economic activity versus recirculation of existing local spending.
 
@@ -738,7 +738,7 @@ These are choices a reviewer could reasonably question. Each is stated here so n
 5. **Nothing is discounted.** Dollars are nominal. Maintenance inflates at the chosen rate; revenue does not. There is no present-value or net-present-value figure.
 6. **Visitors are modeled as a single count per mile.** The tool does not model capacity limits, crowding, or visitors who would have visited another local trail anyway (displacement).
 7. **Breakeven and 10-year net return count only direct municipal tax revenue.** They exclude staff time, administration, liability and any costs other than construction and maintenance.
-8. **Spending benchmarks may be counted twice.** The published per-trip figures ($103, $416) are averages that already mix day and overnight visitors (see 7.2). The model treats the spend you enter as the day-trip amount and then raises it for the overnight share, so effective spend is higher than the benchmark you entered (default: $227.50 per visit against the $175 entered, 30% higher). Enter a lower spend, or set Overnight to 0%, to reproduce a published per-trip average exactly.
+8. **Spending benchmarks may be counted twice.** The published per-trip figures ($103, $416) are averages that already mix day and overnight visitors (see 7.2). The model treats the spend you enter as the day-trip amount and then raises it for the overnight share, so effective spend is higher than the benchmark you entered (default: $227.50 per visit against the $175 entered, 30% higher). Enter a lower spend, or set Overnight to 0%, to reproduce a published per-trip average exactly. Related: the overnight uplift uses the Overnight slider across **all** visitors, including locals, while lodging tax counts only out-of-town overnight visitors (the Visitors tab shows both groups).
 9. **Default inputs are illustrative.** The three scenarios mix published benchmarks with judgment picks.
 
 ### Which figures are published and which are judgment picks
