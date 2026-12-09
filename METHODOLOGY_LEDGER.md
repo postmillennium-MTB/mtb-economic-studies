@@ -1,69 +1,130 @@
-# Trail Investment ROI Calculator — Public Methodology & Audit Ledger
+# Trail Investment ROI Calculator: Public Methodology & Audit Ledger
 
-**Model Version:** v2.3 (December 2026)  
-**Source Code & Documentation:** `github.com/postmillennium-MTB/mtb-economic-studies`  
-**Live Tool:** `postmillenniumrenaissance.com/roi/`  
-**Accounting Basis:** Nominal USD, imperial units (metric/FX are display-only conversions), undiscounted cash flows.
+**Model version:** v2.3 (December 2026)
+**Last checked against `index.html`:** 9 December 2026 (scenario outputs in Section 4 were re-run on that date)
+**Source code and full documentation:** `github.com/postmillennium-MTB/mtb-economic-studies` (the README is the spec; this ledger is a one-page summary)
+**Live tool:** `postmillenniumrenaissance.com/roi/`
+**Accounting basis:** Nominal USD, imperial units (metric and exchange rates are display-only), undiscounted cash flows.
+
+**If this ledger and the README ever disagree, the README and the code win.** This page does not repeat every number. Each row points to the README section that holds the evidence, so there is one place to update when a default changes.
 
 ---
 
-## 1. Parameter Provenance Ledger
+## 1. How every figure is classified
 
-Every benchmark and default in the model is classified into one of three tiers:
-* **Published Benchmark:** Directly reported in peer-reviewed or practitioner literature.
-* **Author Derivation:** Computed directly from published site tables or multi-study datasets.
-* **Judgment Pick:** Selected by the author to bound plausible scenarios where no single standard exists.
+| Tier | Meaning |
+|---|---|
+| **Published** | The number appears in a named source we have read. |
+| **Derived** | Our arithmetic on published numbers. The inputs and the calculation are shown in the README. |
+| **Judgment pick** | Chosen by the author to make the scenarios runnable. No source gives this number. Replace it with local data. |
 
-| Parameter / Constant | Value / Default | Classification | Primary Source & Audit Notes |
+Where a figure is Published or Derived, the source is not from Castle Rock or Colorado unless the row says so.
+
+---
+
+## 2. Parameter ledger
+
+### Spending and visitors
+
+| Parameter | Default (Cons. / Mod. / Opt.) | Tier | Basis and caveats | README |
+|---|---|---|---|---|
+| Spend per trip | $103 / $175 / $416 | $103 and $416 Published; $175 Judgment pick | $103 is the lowest figure in the TPL/IMBA 2025 review (Duluth, MN). $416 is that review's average across 50+ studies. $175 is near the $176 *per day* the report cites for Kingdom Trails, VT; per-day and per-trip are not like-for-like. These come from studies of out-of-town riders. | 7.1 |
+| Overnight visitors spend 2× day visitors | 2× | Judgment pick | The one study that separates them (Duluth) shows about 1.86×. Used only to split the entered average; it never raises total spend. | 7.2, 6.3 |
+| Lodging share of overnight spend | 27% | Derived | Duluth 26.8%, Chattanooga 25.0%, West Virginia 26.2%. None is in Colorado. | 7.9 |
+| Out-of-town visitor share | 40% / 40% / 75% | Judgment pick | 40% is supported by one study (Chattanooga, 38% of visits). Published range is about 5% to 84%. **None measured in Castle Rock.** Four of the six comparison rows are secondhand citations. The 75% Optimistic value has no direct support; it sits between the Virginia Creeper and Kingdom Trails figures. | 7.8, 7.10 |
+| Visitors per mile (full capacity) | 550 / 1,000 / 1,750 | Judgment pick | The one measured benchmark is Chattanooga at about 516 per mile (Derived). The defaults are about 1.1×, 1.9× and 3.4× that figure. | 7.11 |
+| Trail length | 10 / 20 / 30 mi | Judgment pick | Scenario size, not a forecast. | 7.11 |
+| Year-1 ramp fraction | 40% | Judgment pick | Case studies describe growth in words only. | 7.5 |
+| Ramp-up length | 3 / 2 / 1 yrs | Judgment pick | | 7.5 |
+| Annual visitor growth | 1% / 3% / 6% | Judgment pick | Market growth figures (Technavio, 2025) are an upper bound, not a local forecast. | 7.6 |
+
+### Revenue and economic impact
+
+| Parameter | Default | Tier | Basis and caveats | README |
+|---|---|---|---|---|
+| City sales tax rate | 4.25% | **Unverified for Castle Rock** | Entered as the city's own share of the combined rate. We have not checked this against a Town source. Verify before quoting it. | 3, 9 |
+| Lodging tax rate | 6% | Published (local) | Town of Castle Rock; voter-approved November 2021, effective January 1, 2022. | 3, 9 |
+| Economic multiplier (out-of-town spend) | 1.2× / 1.5× / 1.8× | Judgment pick | No published source located. Local resident spending uses 1.0× (Buning & Lamont, 2021). | 7.3 |
+| Homes affected / home value | 50, 100, 200 homes; $280K, $350K, $420K | Judgment pick | Illustrative by scenario. | 9 |
+| Property value premium | 3% / 5% / 8% | 3–5% Published; 8% Judgment pick | Crompton & Nicholls (2019): 3–5% is the most common finding within about ½ mile. | 7.4 |
+| Property tax rate | 1.0% / 1.2% / 1.4% | Judgment pick | Must be the Town's own share, not the full bill. | 6.6, 9 |
+| Output per job | $87,500 | Derived | Median ($87,548) of 20 site-level output-per-job ratios from the TPL/IMBA 2025 tables. The report does not state this ratio. | 6.12 |
+
+### Costs
+
+| Parameter | Default | Tier | Basis and caveats | README |
+|---|---|---|---|---|
+| Build cost per mile | $35K / $45K / $55K | Judgment pick | Sits between the SLV GO toolkit ($15K–$40K, construction only) and the Singletracks 2026 contractor survey ($60K–$80K). | 7.11, 7.1 |
+| Maintenance per mile per year | $1,500 / $2,500 / $3,000 | Judgment pick | Published: $1,200–$2,525 paved/mixed (American Trails, citing a 2007 Milwaukee County plan); about $3,000–$4,000 singletrack (Singletracks 5% rule). | 6.14 |
+| Maintenance inflation | 2% / 3% / 4% | Judgment pick | Revenue is not inflated. | 7.7 |
+| Grant share | 0% | Illustrative | User input. | 6.1 |
+
+### Partnerships panel (separate model, `computeWhy()`)
+
+| Parameter | Default | Tier | README |
 |---|---|---|---|
-| **Conservative Spend / Trip** | `$103` | Published Benchmark | Savolt (2017), Duluth, MN; lowest per-trip figure in TPL/IMBA (2025) meta-analysis. |
-| **Moderate Spend / Trip** | `$175` | Judgment Pick | Calibrated near Kingdom Trails, VT (`$176/day` in TPL/IMBA 2025; per-day vs. per-trip basis noted). |
-| **Optimistic Spend / Trip** | `$416` | Published Benchmark | Mean expenditure per visit across 50+ studies in TPL/IMBA (2025) (study range: `$103–$1,107`). |
-| **Overnight Spend Ratio** | `2.0×` day spend | Judgment Pick | Rounded from Savolt (2017) Duluth data (`$803.80` overnight vs. `$431.77` day = `1.86×`). Used only to partition the entered average spend; never increases total spend. |
-| **Lodging Share of Overnight Spend** | `27%` (`0.27`) | Author Derivation | Derived from Savolt (2017) Duluth (`$215.72 / $803.80 = 26.8%`), corroborated by SORBA Chattanooga (`25.0%`) and WV (`26.2%`). Non-Colorado data; replace with local hotel data where available. |
-| **Local Spending Multiplier** | `1.0×` (recirculated) | Methodological Standard | Savolt (2017); Buning & Lamont (2021). Local resident spending substitutes for existing local expenditure and receives no multiplier amplification. |
-| **Out-of-Town Multiplier** | `1.2× / 1.5× / 1.8×` | Judgment Pick | Slider range `1.0×–2.5×`. Represents regional input-output (IMPLAN-style) ripple effects on net-new visitor dollars. |
-| **Out-of-Town Visitor Share** | `40% / 40% / 75%` | Judgment Pick | Supported by UT Chattanooga (`38%` of visits) and SORBA Chattanooga (`35%` non-county). Published range spans `~5%` (IMBA local planning rule) to `84%` (Kingdom Trails). |
-| **Output per Job Supported** | `$87,500` | Author Derivation | Median (`$87,548`) of 20 site-level `Economic Output ÷ Jobs` ratios computed from TPL/IMBA (2025) site tables (IQR: `$81,154–$101,205`; range: `$75,389–$128,426`). |
-| **Property Value Premium** | `3% / 5% / 8%` | Published / Judgment | `3–5%` is the consensus empirical range for homes within `½ mile` (Crompton & Nicholls, 2019); `8%` (Optimistic) is a judgment pick within the `3–15%` literature span. |
-| **Pro Singletrack Build Cost** | `$60K–$80K / mi` | Published Benchmark | Singletracks.com contractor survey (April 2026). SLV GO Toolkit (c. 2021) reports `$15K–$40K/mi` typical natural-surface construction-only (`<$5K/mi` with skilled volunteers). Scenario defaults (`$35K / $45K / $55K`) are judgment picks. |
-| **Annual Maintenance / Mile** | `$1.5K / $2.5K / $3.0K` | Judgment Pick | Informed by American Trails / Milwaukee County (`$1,200–$2,525/mi/yr` paved/mixed) and Singletracks (`5%` of build cost/yr, or `~$3,000–$4,000/mi/yr` for singletrack). |
-| **Year-1 Ramp-Up Fraction** | `40%` (`0.40`) | Judgment Pick | Linear ramp from `40%` in Year 1 to `100%` at `rampup` end; qualitative case studies (Blue Derby, Kingdom Trails, Duluth) do not publish a specific Year-1 percentage. |
-| **Volunteer Labor Rate (Partnerships)** | `$35 / hr` | Published Benchmark | Rounded from Independent Sector (2025) national volunteer time valuation (`$34.79/hr` for 2024), discounted by productivity (`60%` default) and capped at hand-finishing share (`35%` default). |
-| **Municipal Tax Rates (Defaults)** | `4.25%` sales / `6.00%` lodging | Local Calibration | Calibrated to Town of Castle Rock, CO municipal shares (6% voter-approved lodging tax effective Jan 1, 2022). Users must enter municipality-retained shares only. |
+| Volunteer value per hour | $35 | Published ($34.79/hr, Independent Sector, 2024, rounded) | 6.14 |
+| Volunteer productivity, hand-finishing share, volunteer hours, private capital, planning offset, maintenance done by volunteers, coordination cost, planning share, grant share | See README table | Judgment picks; no source located | 6.14 |
+
+The Conifer High School cost figures ($71,000 vs. $239,000) come from a student newspaper article, not an audited bid. They are **not** inputs to any model.
 
 ---
 
-## 2. Core Governing Equations
+## 3. Governing equations
 
-### A. Visitor & Spending Partition (Year $t$)
-* **Effective Out-of-Town Overnight Share:**  
-  $$O = \min(\text{overnight},\ \text{nonlocal})$$  
-  *(Local residents are assumed not to rent commercial lodging.)*
-* **Day vs. Overnight Per-Visit Spend (preserving entered blended average $S$):**  
-  $$S_{\text{day}} = \frac{S}{1 + (2 - 1)O} = \frac{S}{1 + O}, \qquad S_{\text{overnight}} = 2\,S_{\text{day}}$$
-* **Annual Visitors ($V_t$):**  
-  $$V_t = (\text{miles} \times \text{visitors\_per\_mile}) \times R_t \times (1 + g)^{G_t}$$  
-  where $R_t = 1$ for $t > \text{rampup}$ (or $\text{rampup}=0$), $R_1 = 0.40$ for $\text{rampup}=1$, and $R_t = 0.40 + 0.60\frac{t-1}{\text{rampup}-1}$ otherwise; $G_t = \max(0, t - \text{rampup})$ for $\text{rampup} > 0$, or $t - 1$ for $\text{rampup} = 0$.
-* **Out-of-Town vs. Local Expenditure:**  
-  $$E_{\text{nonlocal},t} = V_t \Big[(\text{nonlocal} - O)S_{\text{day}} + O\,S_{\text{overnight}}\Big], \qquad E_{\text{local},t} = V_t (1 - \text{nonlocal})S_{\text{day}}$$
+Notation: `S` is the entered average spend per trip, `O` the out-of-town overnight share, `λ = 0.27` the lodging share, `k = 2` the overnight multiplier, `π` maintenance inflation, `g` visitor growth. Full derivations are in README Section 6.
 
-### B. Municipal Revenue, Economic Impact & Costs (Year $t$)
-* **Direct Municipal Tax Receipts:**  
-  $$\text{MuniRev}_t = \underbrace{(E_{\text{nonlocal},t} + E_{\text{local},t})\,\tau_{\text{sales}}}_{\text{Municipal Sales Tax}} + \underbrace{(V_t \cdot O \cdot S_{\text{overnight}} \cdot 0.27)\,\tau_{\text{lodging}}}_{\text{Municipal Lodging Tax}} + \underbrace{(\text{homes} \cdot \text{homeval} \cdot \text{prem} \cdot \tau_{\text{prop}})}_{\text{Incremental Property Tax}}$$
-* **Total Local Economic Impact:**  
-  $$\text{EconImpact}_t = (E_{\text{nonlocal},t} \times \text{multiplier}) + (E_{\text{local},t} \times 1.0)$$
-* **Cumulative Municipal Cost & Breakeven:**  
-  $$C_{\text{muni},0} = (\text{miles} \times \text{buildcost})(1 - \text{grant}), \qquad \text{Maint}_t = (\text{miles} \times \text{maint})(1 + \pi)^{t-1}$$  
-  $$\text{CumCost}_t = C_{\text{muni},0} + \sum_{k=1}^{t} \text{Maint}_k, \qquad \text{Breakeven} = \min\left\{t \le 65 : \sum_{k=1}^{t} \text{MuniRev}_k \ge \text{CumCost}_t\right\}$$
-* **10-Year Net Return & Mature-Year Jobs:**  
-  $$\text{ROI}_{10} = \frac{\sum_{k=1}^{10} \text{MuniRev}_k - \text{CumCost}_{10}}{C_{\text{muni},0}} \times 100\%, \qquad \text{Jobs} = \text{round}\left(\frac{\text{EconImpact}_{\text{mature}}}{\$87,500}\right)$$
+**A. Visitors and spending (year *t*)**
+
+- Out-of-town overnight share: `O = min(overnight, nonlocal)`. Locals are assumed not to rent lodging.
+- Day and overnight spend, chosen so the average stays exactly `S`: `S_day = S / (1 + (k − 1)·O)`, `S_night = k · S_day`. With `k = 2` this is `S / (1 + O)`.
+- Visitors: `V_t = miles × visitors_per_mile × R_t × (1 + g)^G_t`. `R_t` is the ramp fraction (40% in Year 1, linear to 100%); growth starts the year after ramp-up ends.
+- Total spending equals `V_t × S`. Out-of-town spending is `V_t × [(nonlocal − O)·S_day + O·S_night]`; local spending is `V_t × (1 − nonlocal) × S_day`.
+
+**B. Municipal revenue and cost**
+
+- Revenue = sales tax rate × **all** spending (locals and lodging included) + lodging tax rate × `V_t·O·S_night·λ` + property premium revenue (`homes × home value × premium × property tax rate`, counted at the full rate entered, flat from Year 1).
+- Economic impact = out-of-town spending × multiplier + local spending × 1.0.
+- Cost = municipal capital share (`miles × build cost × (1 − grant)`) + maintenance `miles × maint × (1 + π)^(t−1)`, cumulated.
+- **Breakeven** = first year cumulative revenue ≥ cumulative cost, searched out to year 65. This is the same cost series the chart draws.
+- **10-year net return** = (10-year cumulative revenue − 10-year cumulative cost) ÷ municipal capital share.
+- **Jobs** = economic impact in the first full-capacity year ÷ $87,500, rounded.
 
 ---
 
-## 3. Structural Simplifications & Exclusions
+## 4. Expected outputs at the defaults (20-year horizon, no grant, USD)
 
-1. **Sales Tax on Local Spending:** Municipal sales tax is collected on all trail-related spending, including local resident spending (which is not discounted for local expenditure substitution on the tax line, though it receives a `1.0×` multiplier on the economic-impact line).
-2. **Immediate Flat Property Tax Uplift:** Incremental property tax revenue is modeled at full value from Year 1 without phase-in or future appreciation, whereas maintenance costs compound with inflation.
-3. **Omitted Non-Tax Benefits:** Avoided healthcare costs, event spikes, workforce/resident attraction, stormwater/carbon value, consumer surplus, and reduced road wear are excluded from the financial model to keep municipal fiscal projections conservative.
-4. **Partnerships Cost Model Independence:** The Partnerships drawer evaluates delivery and lifecycle cost allocation (`computeWhy()`) independently of visitor revenue, applying identical public grant eligibility to both options and capping volunteer labor credits at the hand-finishing share of construction.
+Use these to confirm a copy of the tool matches this ledger. Re-run on 9 December 2026.
+
+| Scenario | Breakeven | 10-year net return | Jobs (full-capacity year) |
+|---|---|---|---|
+| Conservative | Year 27 | −64% | 7 |
+| Moderate (the default view) | Year 7 | +65% | 52 |
+| Optimistic | Year 2 | +779% | 441 |
+
+The Optimistic result stacks several judgment picks (3.4× the measured visitors per mile, 75% out-of-town, 1.8× multiplier). Treat it as an upper bound, not a projection.
+
+---
+
+## 5. Known limitations
+
+These are choices a reviewer could fairly question. README Section 9 has the full list.
+
+1. **Spend applied to locals.** The entered average comes from studies of out-of-town riders and is applied to every visitor, including residents whose spending per trip is probably lower. This is generous.
+2. **Full property tax rate.** The tool counts whatever rate is entered as Town revenue. A town usually keeps only part of a property tax bill, so enter the Town's own share.
+3. **Sales tax on all spending.** It is applied to lodging and to local residents' spending, which may have happened in town anyway. This overstates new sales tax revenue.
+4. **Lodging share from non-Colorado studies.** Front Range hotel prices may differ.
+5. **Local data is missing.** The out-of-town share and visitors per mile are not measured in Castle Rock. A trailhead zip-code survey, trail counters, or Strava Metro or Placer.ai data would replace both.
+6. **Property premium flat from Year 1,** with no phase-in or appreciation, while maintenance inflates.
+7. **Nothing is discounted,** and only direct municipal tax revenue is counted. Staff time, administration and liability are excluded.
+8. **Omitted benefits:** healthcare savings, events, workforce attraction, stormwater and carbon value, consumer surplus and reduced road wear are left out (README Section 8).
+9. **Partnerships model** compares delivery cost only. It does not use visitor revenue and does not model non-profit fees or liability beyond the coordination input.
+
+---
+
+## 6. Changelog
+
+| Date | Change |
+|---|---|
+| December 2026 (v2.3) | Ledger restructured: three-tier labels only, "Calibrated" wording removed, sales tax flagged as unverified, rows added for visitors per mile, miles, homes, property tax, growth, inflation and Partnerships, expected outputs and limitations added, README section references added. |
+| December 2026 (v2.3) | Breakeven and 10-year return use cumulative cost (capital plus maintenance). Overnight spend split no longer adds an uplift on top of the entered average. Defaults updated (README Section 9). |
