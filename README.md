@@ -86,7 +86,7 @@ The **QR code** on page 3 opens this calculator with the same assumptions, so a 
 | Parameter | Default (Moderate) | Range | Notes |
 |---|---|---|---|
 | Annual visitors / mile | 1,000 | 100–5,000 | Target count at full capacity, after ramp-up |
-| Avg spending / visit | $175 | $50–$600 | Treated as the **day-trip** amount; the model adds an overnight uplift on top (see 6.3) |
+| Avg spending / visit | $175 | $50–$600 | The average across **all** visitors, day and overnight, like the published figures. The model splits it into day and overnight amounts but never raises the total (see 6.3) |
 | Overnight visitors | 30% | 0–80% | Share of visitors who stay at least one night |
 | Out-of-town visitors | 40% | 0–100% | Share of visitors whose primary residence is outside the community. The Visitors tab shows a live "every 100 visitors" breakdown of local, out-of-town day-trip and out-of-town overnight visitors |
 | City sales tax rate | 4.25% | 0.25–8.0% | The city's share of the combined sales tax; not the full combined rate |
@@ -338,23 +338,33 @@ propValueAdded  = homes × homeval × propprem
 
 **`propTaxAnn`** is treated as constant across all years. The property value premium is assumed to be fully in place from Year 1 (it does not ramp up) and is never inflated afterward. That is generous in the early years and conservative in the later ones. The tool counts the **whole** property tax rate you enter as revenue to the town. In practice a town usually receives only part of a property tax bill (county, school and special districts take the rest), so enter the town's own share of the rate, not the total bill. See Section 9.
 
-### 6.3 Effective Spending Per Visit
+### 6.3 Spending Per Visit: Day, Overnight and Average
 
-Overnight visitors spend approximately twice as much as day visitors because they pay for lodging and additional meals. Rather than modeling two separate visitor populations, the tool blends them into a single effective spend figure:
+The **Avg spending / visit** input is treated as the **average across all visitors, day and overnight**, which is how the published per-trip figures ($103, $416) are reported. The model does not add anything on top of it. It only splits the average into a day amount and an overnight amount so lodging can be taxed, and so the total always equals visitors × the average you entered.
 
-```
-effectiveSpend = spend × (1 + overnight)
-```
-
-**Derivation:** Let `d` = day-trip spend = `spend`, and overnight spend = `2 × spend`. The blend of a population that is `overnight` fraction overnight and `(1 - overnight)` fraction day-trippers gives:
+Three groups of visitors (shares of **all** visitors):
 
 ```
-effectiveSpend = spend × (1 - overnight) + (2 × spend) × overnight
-              = spend × (1 - overnight + 2 × overnight)
-              = spend × (1 + overnight)
+local               = 1 − nonlocal
+out-of-town overnight  O = min(overnight, nonlocal)     (locals are assumed not to rent rooms)
+out-of-town day-trip    = nonlocal − O
 ```
 
-*Example:* With `spend = $175` and `overnight = 0.30`, `effectiveSpend = $175 × 1.30 = $227.50`.
+Overnight visitors are assumed to spend twice as much as day visitors (`OVERNIGHT_SPEND_MULTIPLIER = 2`; see 7.2). Local residents and day-trippers spend the day amount:
+
+```
+daySpend       = spend / (1 + O)          [general form: spend / (1 + (M − 1) × O), with M = 2]
+overnightSpend = 2 × daySpend
+```
+
+**Derivation.** The blended average over all visitors is `daySpend × (1 − O) + overnightSpend × O = daySpend × (1 + O)`. Setting that equal to the entered `spend` gives `daySpend = spend / (1 + O)`.
+
+*Example:* `spend = $175`, `nonlocal = 0.40`, `overnight = 0.30`, so `O = 0.30`:
+- `daySpend = $175 / 1.30 = $134.62`
+- `overnightSpend = $269.23`
+- Check: 0.70 × $134.62 + 0.30 × $269.23 = $175.00
+
+(Before December 2026 the tool multiplied the entered spend by `1 + overnight` and applied that to every visitor, including locals. That made the effective average $227.50 instead of $175, 30% above the benchmark, and counted the overnight boost for people who live in town. This section replaces that.)
 
 ### 6.4 Year-by-Year Visitor Count
 
@@ -399,9 +409,9 @@ visitorsYr = baseVisitors × rampFactor × growthFactor
 ### 6.5 Annual Spending
 
 ```
-totalSpendYr  = visitorsYr × effectiveSpend
-nonLocalSpend = totalSpendYr × nonlocal
-localSpend    = totalSpendYr × (1 - nonlocal)
+nonLocalSpend = visitorsYr × [ (nonlocal − O) × daySpend + O × overnightSpend ]
+localSpend    = visitorsYr × (1 − nonlocal) × daySpend
+totalSpendYr  = nonLocalSpend + localSpend            (= visitorsYr × spend)
 ```
 
 ### 6.6 Annual Municipal Revenue
@@ -410,13 +420,13 @@ Sales tax is collected regardless of whether the visitor is local or out-of-town
 
 ```
 salesTaxYr = totalSpendYr × salestax
-lodgingYr  = visitorsYr × min(overnight, nonlocal) × spend × 2 × 0.27 × lodgingtax
+lodgingYr  = visitorsYr × O × overnightSpend × 0.27 × lodgingtax
 muniYr     = salesTaxYr + lodgingYr + propTaxAnn
 ```
 
 Lodging tax is counted only for out-of-town overnight stays. Reading the formula left to right:
-- `visitorsYr × min(overnight, nonlocal)` is the number of overnight visitors who live outside town. The overnight share is capped at the out-of-town share, because the model assumes local residents do not rent rooms. If you set Overnight above Out-of-town, the extra overnight visitors are ignored. Out-of-town day-trippers (for example, someone who drives 45 minutes and goes home) pay sales tax but no lodging tax.
-- `spend × 2` is the spending of one overnight visitor (the 2× overnight assumption in 6.3 and 7.2).
+- `visitorsYr × O` is the number of overnight visitors who live outside town (`O` is defined in 6.3). The overnight share is capped at the out-of-town share, because the model assumes local residents do not rent rooms. If you set Overnight above Out-of-town, the extra overnight visitors are ignored. Out-of-town day-trippers (for example, someone who drives 45 minutes and goes home) pay sales tax but no lodging tax.
+- `overnightSpend` is the spending of one overnight visitor (6.3, 7.2).
 - `0.27` is the share of that spending that goes to lodging. It is based on the Duluth, MN study and corroborated by two others; none is in Colorado. See 7.9.
 - `lodgingtax` is the rate the town keeps (Castle Rock, CO is 6%).
 
@@ -433,15 +443,15 @@ econYr = (nonLocalSpend × multiplier) + (localSpend × 1.0)
        = nonLocalSpend × multiplier + localSpend
 ```
 
-*Example (Moderate, Year 5 as above with nonlocal = 0.40, multiplier = 1.5):*
+*Example (Moderate, Year 5 as above: 10,927 visitors, nonlocal = 0.40, overnight = 0.30, multiplier = 1.5, so `daySpend = $134.62` and `overnightSpend = $269.23`):*
 ```
-totalSpendYr  = 10,927 × $227.50 = $2,485,893
-nonLocalSpend = $2,485,893 × 0.40 = $994,357
-localSpend    = $2,485,893 × 0.60 = $1,491,536
+totalSpendYr  = 10,927 × $175.00 = $1,912,225
+nonLocalSpend = 10,927 × (0.10 × $134.62 + 0.30 × $269.23) = $1,029,660
+localSpend    = 10,927 × 0.60 × $134.62                    = $882,565
 
-econYr = ($994,357 × 1.5) + $1,491,536
-       = $1,491,536 + $1,491,536
-       = $2,983,072
+econYr = ($1,029,660 × 1.5) + $882,565
+       = $1,544,490 + $882,565
+       = $2,427,055
 ```
 
 This treatment is consistent with the methodology in the Duluth, MN study (Savolt, 2017), which explicitly separated local and non-local impacts, and with the methodological critique in Buning & Lamont (2021), which found that failure to separate local and out-of-town spending is the most common source of inflated economic impact figures in practitioner studies.
@@ -512,7 +522,7 @@ jobs = round(econYr[matureYear] / 87,500)
 
 Sites in the calculation: Grand Junction, Crested Butte, West Slope, Ouray, Duluth, Mt. Ascension/Mt. Helena, Bozeman/Big Sky, Livingston, Red Lodge, Sioux and Ashland ranger districts, West Yellowstone, Grandfather, Appalachian, Pisgah, Cheoah, Tusquitee, Nantahala (study region), Chattanooga, Manti-La Sal and Chequamegon. Several are small rural study areas supporting a handful of jobs, which is why the ratios vary.
 
-**Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (when the divisor changed, the Moderate scenario dropped from about 68 to about 35 jobs at maturity; at today's defaults, with out-of-town visitors at 40%, the tool shows about 32 jobs).
+**Why output, not labor income.** The tool's `econYr` is spending including the multiplier, which is the same kind of quantity as the Green Paper's economic output (direct, indirect and induced sales). The earlier divisor of $45,000 was neither labor income per job (about $24,000 to $40,000 in the Green Paper tables; $54.1 million over 1,626 jobs is $33,300) nor output per job, and no source for it was found in the TPL Green Paper or IMBA's 2025 Annual Report. Replacing it roughly halves the job count (when the divisor changed, the Moderate scenario dropped from about 68 to about 35 jobs at maturity; at today's defaults the tool shows about 26 jobs).
 
 **Limits.** The ratio mixes study years (2014 to 2022), regions and methods (IMPLAN and others), in nominal dollars. Rural sites with few jobs swing the range. Treat the job count as an estimate, not a forecast.
 ### 6.13 Mature Year (for Donut Chart)
@@ -598,7 +608,7 @@ The average expenditure per visit across the studies in the TPL/IMBA 2025 litera
 
 ### 7.2 Overnight Visitor Spending Multiplier
 
-The tool assumes an overnight visitor spends twice as much per trip as a day visitor (`OVERNIGHT_SPEND_MULTIPLIER = 2`). **The TPL/IMBA report does not state this ratio.** The one study in our files that separates the two groups is Duluth, MN (Savolt, 2017): out-of-town day visitors spent $431.77 per person per year and overnight visitors $803.80, a ratio of about 1.86. So 2× is a rounded, slightly generous reading of one study, not a general finding. Spend is entered as the day-trip figure and the model blends in the overnight share, so changing the Overnight slider changes the blended spend. Users with local data can adjust the Overnight slider, but the 2× itself can only be changed in the code.
+The tool assumes an overnight visitor spends twice as much per trip as a day visitor (`OVERNIGHT_SPEND_MULTIPLIER = 2`). **The TPL/IMBA report does not state this ratio.** The one study in our files that separates the two groups is Duluth, MN (Savolt, 2017): out-of-town day visitors spent $431.77 per person per year and overnight visitors $803.80, a ratio of about 1.86. So 2× is a rounded, slightly generous reading of one study, not a general finding. The ratio only decides how the average spend you enter is split between day and overnight visitors (6.3); it does **not** raise the total. Because the published per-trip figures already blend day and overnight visitors, the tool takes your entered average as given and does not add an overnight uplift on top of it. The 2× itself can only be changed in the code.
 
 ### 7.3 Economic Multiplier
 
@@ -731,14 +741,14 @@ Increased cycling as a transportation mode reduces vehicle miles traveled on mun
 
 These are choices a reviewer could reasonably question. Each is stated here so nothing is hidden in the arithmetic.
 
-1. **All revenue is counted as the town's.** The tool counts the full sales tax, lodging tax and property tax rates you enter as municipal revenue. A town usually keeps only part of a property tax bill, and some sales tax goes to the county or state. Enter only the town's own share of each rate. At the defaults, property tax is about $21,000 of roughly $145,000 in Year 5 municipal revenue (sales tax about $106,000, lodging tax about $19,000), so this matters.
+1. **All revenue is counted as the town's.** The tool counts the full sales tax, lodging tax and property tax rates you enter as municipal revenue. A town usually keeps only part of a property tax bill, and some sales tax goes to the county or state. Enter only the town's own share of each rate. At the defaults, property tax is about $21,000 of roughly $117,000 in Year 5 municipal revenue (sales tax about $81,000, lodging tax about $14,000), so this matters.
 2. **Local spending counts as new sales tax.** Sales tax is applied to all visitor spending, including spending by residents. That money may have been spent in town anyway. (The economic-impact figure does treat local spending as 1.0× with no multiplier, but the tax revenue line does not subtract it.) This overstates new sales tax revenue.
 3. **Sales tax is applied to all spending, including lodging and non-taxable items,** and lodging tax is added on top. Verify what your town actually taxes.
 4. **The property value premium is in place from Year 1** and is not phased in, then held flat.
 5. **Nothing is discounted.** Dollars are nominal. Maintenance inflates at the chosen rate; revenue does not. There is no present-value or net-present-value figure.
 6. **Visitors are modeled as a single count per mile.** The tool does not model capacity limits, crowding, or visitors who would have visited another local trail anyway (displacement).
 7. **Breakeven and 10-year net return count only direct municipal tax revenue.** They exclude staff time, administration, liability and any costs other than construction and maintenance.
-8. **Spending benchmarks may be counted twice.** The published per-trip figures ($103, $416) are averages that already mix day and overnight visitors (see 7.2). The model treats the spend you enter as the day-trip amount and then raises it for the overnight share, so effective spend is higher than the benchmark you entered (default: $227.50 per visit against the $175 entered, 30% higher). Enter a lower spend, or set Overnight to 0%, to reproduce a published per-trip average exactly. Related: the overnight uplift uses the Overnight slider across **all** visitors, including locals, while lodging tax counts only out-of-town overnight visitors (the Visitors tab shows both groups).
+8. **Published spending figures describe visitors, and the tool applies the average to everyone.** The $103 and $416 benchmarks come from studies of out-of-town riders. The tool applies the entered average to all visitors, including local residents, whose spending per trip is probably lower. This is generous. It is not double-counted: the total is exactly visitors × the average you enter (6.3).
 9. **Default inputs are illustrative.** The three scenarios mix published benchmarks with judgment picks.
 
 ### Which figures are published and which are judgment picks
@@ -748,7 +758,7 @@ These are choices a reviewer could reasonably question. Each is stated here so n
 | $103 per trip (Conservative spend) | Published: lowest figure in the TPL/IMBA 2025 review (Duluth, MN) |
 | $175 per trip (Moderate spend) | **Judgment pick**, near the $176 per day the report cites for Kingdom Trails |
 | $416 per trip (Optimistic spend) | Published: the TPL/IMBA 2025 review's average |
-| Overnight visitors spend 2× day visitors | **Judgment pick**; the one study that separates them (Duluth) shows about 1.86× |
+| Overnight visitors spend 2× day visitors | **Judgment pick**; the one study that separates them (Duluth) shows about 1.86×. Used only to split the entered average, not to raise it |
 | Lodging is 27% of overnight spending | Derived from three studies, none in Colorado (7.9) |
 | 40% first-year visitors | **Judgment pick**; no published source located |
 | Economic multiplier 1.2× / 1.5× / 1.8× | **Judgment pick**; no published source located |

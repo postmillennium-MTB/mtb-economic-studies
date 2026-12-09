@@ -1111,9 +1111,9 @@ const INPUTS=[
     hint:'RTP grants cover up to 80% · RAISE, CMAQ &amp; state programs also available'},
   {key:'visitors',tab:'visitors',label:'Annual visitors / mile (at full capacity)',min:100,max:5000,step:50,value:1000},
   {key:'spend',tab:'visitors',label:'Avg spending / visit',min:50,max:600,step:1,value:175,
-    hint:'Research range: $103–$416/trip (TPL/IMBA 2025)'},
+    hint:'Average across ALL visitors (day and overnight), like the published figures. Research range: $103–$416/trip (TPL/IMBA 2025)'},
   {key:'overnight',tab:'visitors',label:'Overnight visitors',min:0,max:80,step:5,value:30,
-    hint:'Overnight visitors spend ~2× more than day-trippers'},
+    hint:'Share of all visitors who stay the night. Overnight visitors are assumed to spend 2× a day visitor. Only out-of-town overnight visitors pay lodging tax.'},
   {key:'nonlocal',tab:'visitors',label:'Out-of-town visitors',min:0,max:100,step:5,value:40,extra:'nl-note'},
   {key:'salestax',tab:'visitors',label:'City sales tax rate (city share)',min:0.25,max:8.0,step:0.25,value:4.25},
   {key:'lodgingtax',tab:'visitors',label:'Lodging tax rate (city share)',min:0,max:11,step:0.25,value:6,
@@ -1342,12 +1342,23 @@ function recalcD(){clearTimeout(dTimer);dTimer=setTimeout(recalc,RECALC_DEBOUNCE
    plus the summary figures (breakeven, ROI, jobs) the rest of the page reads.
    Money in USD/imperial always — currency/unit conversion happens only at
    display time (see fcd/dst/cpd), never here. */
+/* Splits the entered average spend per visit into a day amount and an overnight amount.
+   O = share of ALL visitors who are out-of-town AND overnight = min(overnight, out-of-town),
+   because locals are assumed not to rent rooms. Overnight visitors spend
+   OVERNIGHT_SPEND_MULTIPLIER x a day visitor, and the blend is forced to equal the entered average:
+     daySpend * (1 + (M-1) * O) = spend  ->  daySpend = spend / (1 + (M-1) * O)  */
+function spendSplit(v){
+  const O=Math.min(v.overnight,v.nonlocal)/100;
+  const daySpend=v.spend/(1+(OVERNIGHT_SPEND_MULTIPLIER-1)*O);
+  return{O,daySpend,overnightSpend:daySpend*OVERNIGHT_SPEND_MULTIPLIER};
+}
 function buildData(v){
   const ir=v.inflation/100, gr=v.visitorgrowth/100, nf=v.nonlocal/100;
 
-  // Blended spend-per-visit: overnight visitors spend OVERNIGHT_SPEND_MULTIPLIER×
-  // as much as day-trippers, so the more of them there are, the higher the average.
-  const effSpend=v.spend*(1+(v.overnight/100)*(OVERNIGHT_SPEND_MULTIPLIER-1));
+  // The entered "Avg spending / visit" is the AVERAGE across all visitors, as the published
+  // benchmarks are. It is split into a day amount and an overnight amount (see spendSplit),
+  // so the total always equals visitors x entered average. Nothing is added on top.
+  const {O, daySpend, overnightSpend}=spendSplit(v);
 
   const cap=v.miles*v.buildcost;              // full construction cost
   const municipalCap=cap*(1-v.grant/100);      // municipal share after grant offset
@@ -1376,12 +1387,14 @@ function buildData(v){
     const gYrs=v.rampup>0?Math.max(0,yr-v.rampup):yr-1;
     const vis=bVis*ramp*Math.pow(1+gr,gYrs);
 
-    const tSpend=vis*effSpend, nlSpend=tSpend*nf, lSpend=tSpend*(1-nf);
+    // Segments (shares of all visitors): local = 1-nf; out-of-town overnight = O;
+    // out-of-town day-trippers = nf-O. Only out-of-town overnight visitors spend the overnight amount.
+    const nlSpend=vis*((nf-O)*daySpend+O*overnightSpend);
+    const lSpend=vis*(1-nf)*daySpend;
+    const tSpend=nlSpend+lSpend;               // = vis x entered average spend
     const stax=tSpend*(v.salestax/100);
-    // Lodging tax applies only to overnight stays by out-of-town visitors. The
-    // overnight share is capped at the out-of-town share, since locals do not rent rooms.
-    const overnightShare=Math.min(v.overnight/100,nf);
-    const lodgingSpend=vis*overnightShare*v.spend*OVERNIGHT_SPEND_MULTIPLIER*LODGING_SHARE_OF_OVERNIGHT_SPEND;
+    // Lodging tax applies only to overnight stays by out-of-town visitors.
+    const lodgingSpend=vis*O*overnightSpend*LODGING_SHARE_OF_OVERNIGHT_SPEND;
     const ltax=lodgingSpend*(v.lodgingtax/100);
     const muniYr=stax+ltax+ptAnn;
     // Multiplier applies only to out-of-town spending (new money to the local
@@ -1907,6 +1920,7 @@ function drawVisitorMix(v){
   const overnightOut=Math.min(v.overnight,v.nonlocal);
   const dayOut=v.nonlocal-overnightOut;
   const capped=v.overnight>v.nonlocal;
+  const sp=spendSplit(v);
   const li=(n,txt)=>`<li><strong>${n}</strong>${txt}</li>`;
   el.innerHTML=`<div class="vm-t">What your settings mean for every 100 visitors</div><ul>`
     +li(local,'are local residents (sales tax only, no lodging tax)')
@@ -1914,7 +1928,7 @@ function drawVisitorMix(v){
     +li(overnightOut,'are out-of-town overnight visitors (sales tax and lodging tax)')
     +`</ul>`
     +(capped?`<div class="vm-n">Overnight (${v.overnight}%) is set higher than out-of-town (${v.nonlocal}%). The model assumes locals do not rent rooms, so only ${overnightOut} of every 100 count toward lodging tax.</div>`:'')
-    +`<div class="vm-n">Lodging tax is figured on the overnight group only. The overnight spending boost uses the Overnight slider across all visitors (README 6.3).</div>`;
+    +`<div class="vm-n">Spending: your ${fcd(v.spend)} average is split so the total matches it. Each local resident and day-tripper spends about ${fcd(sp.daySpend)}; each out-of-town overnight visitor about ${fcd(sp.overnightSpend)} (2× a day visitor). About ${fcd(sp.overnightSpend*LODGING_SHARE_OF_OVERNIGHT_SPEND)} of that is lodging, which is what lodging tax applies to (README 6.3, 6.6).</div>`;
 }
 
 /* ══ MAIN RECALC ══ */
