@@ -438,7 +438,7 @@ Note that `propTaxAnn` does not vary by year in this model. It is the incrementa
 
 ### 6.7 Annual Economic Impact
 
-The economic impact to the local economy treats local and out-of-town visitors differently. Out-of-town visitors bring money that would not otherwise enter the local economy, so their spending is amplified by the economic multiplier. Local visitors are largely spending money they already have; their dollars recirculate rather than grow the economy, so the multiplier is 1.0.
+The economic impact to the local economy treats local and out-of-town visitors differently. Out-of-town visitors bring money that would not otherwise enter the local economy, so their spending is amplified by the economic multiplier. Local visitors are largely spending money they already have; their dollars recirculate rather than grow the economy, so the multiplier is 1.0. Local spending is still **counted in full** in the economic impact and jobs figures; it is just not amplified (see 7.8 for when that is fair and when it overstates).
 
 ```
 econYr = (nonLocalSpend × multiplier) + (localSpend × 1.0)
@@ -686,11 +686,11 @@ When analyzing in constant (real) dollars — as is common in academic economic 
 
 This is arguably the single most important variable in the model. It directly determines how much of the visitor activity represents genuine new economic activity versus recirculation of existing local spending.
 
-**Why it matters so much:** Suppose a trail attracts 10,000 annual visitors. If all 10,000 are local residents who now bike at the trail instead of going to the gym or shopping at a mall in the same town, the economic impact of visitor spending is zero (or even slightly negative, if the trail shifted spending from higher-tax-generating businesses). If all 10,000 are visitors from other cities who are spending money they would otherwise have spent somewhere else, the impact of their spending is substantial new economic activity.
+**Why it matters so much:** Suppose a trail attracts 10,000 annual visitors. If all 10,000 are local residents who now bike at the trail instead of going to the gym or shopping at a mall in the same town, little of that spending is new to the town: it moved from one local business to another. But if those residents would otherwise have driven to Colorado Springs or Golden to ride and spend, keeping that spending in town is a real gain. Which case applies is a local fact the tool does not know. If all 10,000 are visitors from other cities who are spending money they would otherwise have spent somewhere else, the impact of their spending is substantial new economic activity.
 
 Real-world destination trail systems typically report 50–80% out-of-town visitors among those surveyed. However, local trail systems with no destination profile may have 80–90% local users. Community advocates should survey local trail users if possible, or use comparable trail data from their region.
 
-The model does not reduce local visitor economic impact to zero — local visitors still generate sales tax revenue and spend at local businesses. The difference is that their spending does not grow the economy through the multiplier effect, because it substitutes for other local spending.
+The model does not set local visitor impact to zero. Local spending counts in full (multiplier 1.0) in the economic impact and jobs figures, and it generates sales tax. The only difference is that it is not amplified by the multiplier. That is a middle position: it is fair when residents would otherwise have spent the money outside town, and it overstates impact when they would have spent it in town anyway. For scale, with local spending excluded entirely, the Moderate jobs figure would be about 33 instead of 52 (our calculation, December 2026); the Conservative figure would be about 4 instead of 7 and the Optimistic about 374 instead of 416. Breakeven and the 10-year net return use tax revenue only, so they do not change.
 
 ### 7.9 Lodging Share of Overnight Spending
 
@@ -781,7 +781,7 @@ Increased cycling as a transportation mode reduces vehicle miles traveled on mun
 These are choices a reviewer could reasonably question. Each is stated here so nothing is hidden in the arithmetic.
 
 1. **All revenue is counted as the town's.** The tool counts the full sales tax, lodging tax and property tax rates you enter as municipal revenue. A town usually keeps only part of a property tax bill, and some sales tax goes to the county or state. Enter only the town's own share of each rate. At the defaults, property tax is about $21,000 of roughly $218,000 in Year 5 municipal revenue (sales tax about $167,000, lodging tax about $29,000), so the town's own share of the sales tax matters most.
-2. **Local spending counts as new sales tax.** Sales tax is applied to all visitor spending, including spending by residents. That money may have been spent in town anyway. (The economic-impact figure does treat local spending as 1.0× with no multiplier, but the tax revenue line does not subtract it.) This overstates new sales tax revenue.
+2. **Local spending counts as new sales tax.** Sales tax is applied to all visitor spending, including spending by residents. That money may have been spent in town anyway. (The economic-impact and jobs figures count local spending at 1.0× with no multiplier, so they include it too; see 7.8.) This overstates new sales tax revenue to the extent residents would have spent the money in town anyway.
 3. **Sales tax is applied to all spending, including lodging and non-taxable items,** and lodging tax is added on top. Verify what your town actually taxes.
 4. **The property value premium is in place from Year 1** and is not phased in, then held flat.
 5. **Nothing is discounted.** Dollars are nominal. Maintenance inflates at the chosen rate; revenue does not. There is no present-value or net-present-value figure.

@@ -111,14 +111,15 @@ The Optimistic result stacks several judgment picks (3.4× the measured visitors
 These are choices a reviewer could fairly question. README Section 9 has the full list.
 
 1. **Spend applied to locals.** The entered average comes from studies of out-of-town riders and is applied to every visitor, including residents whose spending per trip is probably lower. This is generous.
-2. **Full property tax rate.** The tool counts whatever rate is entered as Town revenue. A town usually keeps only part of a property tax bill, so enter the Town's own share.
-3. **Sales tax on all spending.** It is applied to lodging and to local residents' spending, which may have happened in town anyway. This overstates new sales tax revenue.
-4. **Lodging share from non-Colorado studies.** Front Range hotel prices may differ.
-5. **Local data is missing.** The out-of-town share and visitors per mile are not measured in Castle Rock. A trailhead zip-code survey, trail counters, or Strava Metro or Placer.ai data would replace both.
-6. **Property premium flat from Year 1,** with no phase-in or appreciation, while maintenance inflates.
-7. **Nothing is discounted,** and only direct municipal tax revenue is counted. Staff time, administration and liability are excluded.
-8. **Omitted benefits:** healthcare savings, events, workforce attraction, stormwater and carbon value, consumer surplus and reduced road wear are left out (README Section 8).
-9. **Partnerships model** compares delivery cost only. It does not use visitor revenue and does not model non-profit fees or liability beyond the coordination input.
+2. **Local spending in impact and jobs.** Local residents' spending is counted at 1.0× (no multiplier) in economic impact and jobs. That is fair if they would otherwise have spent it outside town, and overstates impact if they would have spent it in town anyway. Excluding it would cut Moderate jobs from 52 to about 33 (README 7.8).
+3. **Full property tax rate.** The tool counts whatever rate is entered as Town revenue. A town usually keeps only part of a property tax bill, so enter the Town's own share.
+4. **Sales tax on all spending.** It is applied to lodging and to local residents' spending, which may have happened in town anyway. This overstates new sales tax revenue.
+5. **Lodging share from non-Colorado studies.** Front Range hotel prices may differ.
+6. **Local data is missing.** The out-of-town share and visitors per mile are not measured in Castle Rock. A trailhead zip-code survey, trail counters, or Strava Metro or Placer.ai data would replace both.
+7. **Property premium flat from Year 1,** with no phase-in or appreciation, while maintenance inflates.
+8. **Nothing is discounted,** and only direct municipal tax revenue is counted. Staff time, administration and liability are excluded.
+9. **Omitted benefits:** healthcare savings, events, workforce attraction, stormwater and carbon value, consumer surplus and reduced road wear are left out (README Section 8).
+10. **Partnerships model** compares delivery cost only. It does not use visitor revenue and does not model non-profit fees or liability beyond the coordination input.
 
 ---
 
@@ -126,6 +127,7 @@ These are choices a reviewer could fairly question. README Section 9 has the ful
 
 | Date | Change |
 |---|---|
+| 9 Dec 2026 (v2.3) | Wording: local spending is counted at 1.0× in impact and jobs (not zero); added to limitations. No numbers changed. |
 | 9 Dec 2026 (v2.3) | Ramp-up defaults changed to 2 / 1 / 0 years (was 3 / 2 / 1). Expected outputs re-run. |
 | December 2026 (v2.3) | Ledger restructured: three-tier labels only, "Calibrated" wording removed, sales tax flagged as unverified, rows added for visitors per mile, miles, homes, property tax, growth, inflation and Partnerships, expected outputs and limitations added, README section references added. |
 | December 2026 (v2.3) | Breakeven and 10-year return use cumulative cost (capital plus maintenance). Overnight spend split no longer adds an uplift on top of the entered average. Defaults updated (README Section 9). |
