@@ -64,7 +64,7 @@ Where a figure is Published or Derived, the source is not from Castle Rock or Co
 
 | Parameter | Default | Tier | README |
 |---|---|---|---|
-| Volunteer value per hour | $35 | Published ($34.79/hr, Independent Sector, 2024, rounded) | 6.14 |
+| Volunteer value per hour | $36 | Published ($36.14/hr, Independent Sector, 2025, preliminary, rounded) | 6.14 |
 | Volunteer productivity, hand-finishing share, volunteer hours, private capital, planning offset, maintenance done by volunteers, coordination cost, planning share, grant share | See README table | Judgment picks; no source located | 6.14 |
 
 The Conifer High School cost figures ($71,000 vs. $239,000) come from a student newspaper article, not an audited bid. They are **not** inputs to any model.
@@ -128,6 +128,7 @@ These are choices a reviewer could fairly question. README Section 9 has the ful
 
 | Date | Change |
 |---|---|
+| 12 Dec 2026 (v2.3) | Partnerships: volunteer value updated to Independent Sector's 2025 figure ($36.14/hr, preliminary, April 2026); slider default $35 to $36. At the other defaults Option 2's 20-year municipal cost falls from $453,375 to $452,250. Every Partnerships slider now shows its basis (Published, Judgment pick or Illustrative) on screen. Main ROI model unchanged. |
 | 9 Dec 2026 (v2.3) | Added local capture rate input (default 70%, from American Trails 2024). Economic impact and jobs fall (Moderate jobs 52 to 37, Conservative 7 to 5, Optimistic 416 to 291); breakeven and returns unchanged. Expected outputs re-run. |
 | 9 Dec 2026 (v2.3) | Wording: local spending is counted at 1.0× in impact and jobs (not zero); added to limitations. No numbers changed. |
 | 9 Dec 2026 (v2.3) | Ramp-up defaults changed to 2 / 1 / 0 years (was 3 / 2 / 1). Expected outputs re-run. |
