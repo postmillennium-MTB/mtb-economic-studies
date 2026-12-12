@@ -131,6 +131,11 @@ input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:3px;
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--fern);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.18);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--fern);border:2px solid #fff;cursor:pointer}
 .sh{font-size:10px;color:var(--tm);margin-top:2px;line-height:1.4}
+/* Partnerships slider basis label (WHY_BASIS). The word carries the meaning; the dashed outline marks
+   judgment picks, the numbers to replace with local figures first. */
+.sh.sb{font-size:11px}
+.sb-tag{display:inline-block;margin-right:3px;padding:0 5px;border:1px solid var(--tm);border-radius:3px;font-weight:600;white-space:nowrap}
+.sb-tag.sb-judgment{border-style:dashed}
 .sec-ttl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:5px}
 .dot{width:5px;height:5px;border-radius:50%;display:inline-block;flex-shrink:0}
 .divider{border:none;border-top:1px solid var(--bdl);margin:10px 0}
@@ -1192,39 +1197,62 @@ function whyNum(v){return Number(v).toLocaleString()}
 /* TO ADD A WHY SLIDER: add one line here. Markup, value readout, reset button,
    and computeWhy()'s inputs all derive from this array — same pattern as the
    main INPUTS registry above, just namespaced separately (see block comment). */
+/* WHY_BASIS: the label under every Partnerships slider saying where its STARTING value comes from
+   (each input's basis / basisNote). Same tiers and wording as README section 6.14 and the Trail
+   Advocacy Atlas's Why tab; keep them in step, and never mark a default "published" without a named source. */
+const WHY_BASIS={
+  published:   {label:'Published'},
+  judgment:    {label:'Judgment pick'},
+  illustrative:{label:'Illustrative'}
+};
 const WHY_INPUTS=[
-  {key:'miles',     group:'project', label:'Trail length',                    min:5,     max:50,     step:1,    value:10,    fmt:v=>v+' mi'},
+  {key:'miles',     group:'project', label:'Trail length',                    min:5,     max:50,     step:1,    value:10,    fmt:v=>v+' mi',
+   basis:"illustrative", basisNote:"Set it to the trail being proposed."},
   {key:'cost',      group:'project', label:'Base construction cost / mile',   min:10000, max:95000,  step:1000, value:45000, fmt:whyCash,
-   hint:'Turnkey professional singletrack, machine cut and hand finished. The Singletracks 2026 contractor survey puts it at $60K–$80K/mi; rock, bridging, and steep or wet ground push past that.'},
+   hint:'Turnkey professional singletrack, machine cut and hand finished. The Singletracks 2026 contractor survey puts it at $60K–$80K/mi; rock, bridging, and steep or wet ground push past that.',
+   basis:"judgment", basisNote:"$45,000 sits between the two published benchmarks: $15,000–$40,000 for typical singletrack construction (San Luis Valley Great Outdoors toolkit) and $60,000–$80,000 for professional builds (Singletracks, April 2026). Replace it with a local quote."},
   {key:'plan',      group:'project', label:'Planning, design &amp; permitting',   min:0,     max:25,     step:1,    value:12,    fmt:whyPct,
-   hint:'As a share of construction cost. Covers alignment flagging, environmental review, and municipal staff hours pulled off other duties.'},
+   hint:'As a share of construction cost. Covers alignment flagging, environmental review, and municipal staff hours pulled off other duties.',
+   basis:"judgment", basisNote:"No published source was found for this share. Replace it with your planning staff's estimate."},
   {key:'maint',     group:'project', label:'Maintenance / mile / year',       min:500,   max:8000,   step:250,  value:1500,  fmt:whyCash,
    hint:'Published figures run from about $1,200–$2,525 per mile per year for paved and mixed-surface trails (American Trails, citing a 2007 Milwaukee County plan) to about $3,000–$4,000 for singletrack (Singletracks: budget 5% of build cost per year).',
-   tip:'Rocky, high-elevation-change, or jump-line trails generally require higher annual maintenance. Smooth, flowing singletrack often costs less to maintain.'},
+   tip:'Rocky, high-elevation-change, or jump-line trails generally require higher annual maintenance. Smooth, flowing singletrack often costs less to maintain.',
+   basis:"judgment", basisNote:"The $1,500 default sits in the paved and mixed-surface range, below the about $3,000–$4,000 published for singletrack."},
   {key:'grant',     group:'project', label:'Public grant funding',            min:0,     max:80,     step:5,    value:25,    fmt:whyPct,
-   hint:'RTP, RAISE, CMAQ and state programs. Applied to BOTH options — a town does not need a non-profit to apply for public money.'},
+   hint:'RTP, RAISE, CMAQ and state programs. Applied to BOTH options — a town does not need a non-profit to apply for public money.',
+   basis:"judgment", basisNote:"25% is a placeholder. The federal Recreational Trails Program can cover up to 80%; use the share your town expects to win."},
   {key:'years',     group:'project', label:'Comparison horizon',              min:0,     max:30,     step:1,    value:20,    fmt:v=>v===0?'Build only':v+' yrs',
-   hint:'Drag to 0 to compare construction cost alone, with no ongoing maintenance included on either side.'},
+   hint:'Drag to 0 to compare construction cost alone, with no ongoing maintenance included on either side.',
+   basis:"illustrative", basisNote:"Pick the planning horizon your council uses."},
   {key:'volhours',  group:'partner', label:'Volunteer construction hours',    min:0,     max:15000,  step:100,  value:2500,  fmt:whyNum,
-   hint:'Total hours the non-profit mobilizes for hand finishing across the whole build, not per year.'},
-  {key:'volrate',   group:'partner', label:'Value of one volunteer hour',     min:15,    max:60,     step:1,    value:35,    fmt:whyCash,
-   hint:"Independent Sector's national estimate is $34.79/hr (2024). State-level values run roughly $25–$50."},
+   hint:'Total hours the non-profit mobilizes for hand finishing across the whole build, not per year.',
+   basis:"judgment", basisNote:"No published source gives this number. Replace it with the partner group's own volunteer-hour records."},
+  {key:'volrate',   group:'partner', label:'Value of one volunteer hour',     min:15,    max:60,     step:1,    value:36,    fmt:whyCash,
+   hint:"Independent Sector's national estimate is $36.14/hr (2025, preliminary). State values run from $28.39 (Mississippi) to $42.98 (Washington), and $54.77 in Washington DC; Colorado's is $39.99.",
+   basis:"published", basisNote:"Independent Sector's 2025 national figure ($36.14, preliminary), rounded."},
   {key:'prod',      group:'partner', label:'Volunteer productivity vs. pros', min:20,    max:100,    step:5,    value:60,    fmt:whyPct,
-   hint:'A volunteer hour does not displace a contractor hour one-for-one. This discount is the difference between an honest estimate and an advocacy number.'},
+   hint:'A volunteer hour does not displace a contractor hour one-for-one. This discount is the difference between an honest estimate and an advocacy number.',
+   basis:"judgment", basisNote:"No published source gives this number."},
   {key:'handshare', group:'partner', label:'Hand-finishing share of build',   min:0,     max:60,     step:5,    value:35,    fmt:whyPct,
-   hint:'The ceiling on what volunteer labor can offset — excavator time and operator wages cannot be volunteered away.'},
+   hint:'The ceiling on what volunteer labor can offset — excavator time and operator wages cannot be volunteered away.',
+   basis:"judgment", basisNote:"No published source gives this number. A contractor's quote that splits machine and hand work would replace it."},
   {key:'private',   group:'partner', label:'Non-profit private capital',      min:0,     max:500000, step:5000, value:75000, fmt:whyCash,
-   hint:'Donations, sponsorship, and outdoor-industry or foundation grants that municipalities are ineligible to apply for directly.'},
+   hint:'Donations, sponsorship, and outdoor-industry or foundation grants that municipalities are ineligible to apply for directly.',
+   basis:"judgment", basisNote:"No published source gives this number. Replace it with what the partner group can commit."},
   {key:'planoffset',group:'partner', label:'Planning absorbed by non-profit', min:0,     max:100,    step:5,    value:50,    fmt:whyPct,
-   hint:'Pro-bono trail planners, volunteer-led public comment, or a planning grant the non-profit secures.'},
+   hint:'Pro-bono trail planners, volunteer-led public comment, or a planning grant the non-profit secures.',
+   basis:"judgment", basisNote:"No published source gives this number."},
   {key:'adopt',     group:'partner', label:'Maintenance done by volunteers',  min:0,     max:95,     step:5,    value:70,    fmt:whyPct,
-   hint:'Capped below 100% on purpose — storm damage, drainage failures, and machine work stay municipal even under a signed adoption agreement.'},
+   hint:'Capped below 100% on purpose — storm damage, drainage failures, and machine work stay municipal even under a signed adoption agreement.',
+   basis:"judgment", basisNote:"No published source gives this number. Replace it with the terms of an actual adoption agreement."},
   {key:'coord',     group:'partner', label:'Partnership coordination / year', min:0,     max:40000,  step:1000, value:6000,  fmt:whyCash,
-   hint:'Staff time to schedule crews, train and supervise volunteers, carry insurance and waivers, and maintain tools.'},
+   hint:'Staff time to schedule crews, train and supervise volunteers, carry insurance and waivers, and maintain tools.',
+   basis:"judgment", basisNote:"No published source was found for this cost."},
 ];
 
 function whySliderHTML(inp){
-  const hint=inp.hint?`<p class="sh">${inp.hint}</p>`:'';
+  const hint=(inp.hint?`<p class="sh">${inp.hint}</p>`:'')
+    +(inp.basis?`<p class="sh sb"><span class="sb-tag sb-${inp.basis}">${WHY_BASIS[inp.basis].label}</span> ${inp.basisNote||''}</p>`:'');
   const icon=`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>`;
   const label=inp.tip
     ?`<span class="sl-label"><label for="why-${inp.key}">${inp.label}</label><span class="info-ico" tabindex="0" role="img" aria-label="${inp.tip.replace(/"/g,'&quot;')}">${icon}<span class="info-tip">${inp.tip}</span></span></span>`
@@ -2557,7 +2585,7 @@ const WHY_NOTICE_SHORT='Illustrative only, from the inputs shown. Not a forecast
 const WHY_CAVEATS_TITLE='Data sources &amp; methodology notes';
 const WHY_CAVEATS_HTML=`<strong>What this comparison is:</strong> an illustrative cost comparison for planning conversations. Every figure on this tab is an estimate computed from the inputs shown, all of which you can change. ${WHY_NOTICE}<br><br>
       <strong>Cost benchmarks:</strong> professional contractor-built singletrack runs roughly $60,000–$80,000/mi; technical rock work, bridging, boardwalk and steep or wet ground push above that. Published maintenance figures run from $1,200–$2,525/mi/yr for paved and mixed-surface trails to about $3,000–$4,000/mi/yr for singletrack (5% of build cost per year). Sources: <a href="https://www.singletracks.com/mtb-trails/how-much-does-it-cost-to-build-a-mountain-bike-trail/" target="_blank" rel="noopener noreferrer">Singletracks contractor survey (April 2026)</a>; <a href="https://www.americantrails.org/resources/construction-and-maintenance-costs-for-trails" target="_blank" rel="noopener noreferrer">American Trails</a>, quoting a 2007 Milwaukee County plan. Other published singletrack construction figures run lower: <a href="https://material-civet.files.svdcdn.com/production/images/documents/Developing-Trail-Systems.pdf?dm=1620062839" target="_blank" rel="noopener noreferrer">San Luis Valley Great Outdoors toolkit, "Developing Trail Systems" (pp. 61–68)</a> gives $15,000–$40,000 per mile typical.<br><br>
-      <strong>Valuing volunteer labor:</strong> priced at Independent Sector's national value of volunteer time (<a href="https://independentsector.org/volunteer_time" target="_blank" rel="noopener noreferrer">Independent Sector</a>: $34.79/hr for 2024), then discounted by a productivity factor, then capped at the hand-finishing share of the build. Pricing volunteer hours at the headline rate with no discount and no cap is the single most common way these comparisons get inflated.<br><br>
+      <strong>Valuing volunteer labor:</strong> priced at Independent Sector's national value of volunteer time (<a href="https://independentsector.org/volunteer_time" target="_blank" rel="noopener noreferrer">Independent Sector</a>: $36.14/hr for 2025, a preliminary figure published April 2026; Colorado's state value is $39.99), then discounted by a productivity factor, then capped at the hand-finishing share of the build. Pricing volunteer hours at the headline rate with no discount and no cap is the single most common way these comparisons get inflated.<br><br>
       <strong>Maintenance inflation:</strong> when enabled, compounds only the per-mile trail maintenance line, for both options, at the rate selected above — construction, planning, private capital, and partnership coordination costs are all treated as fixed today's-dollar figures for the length of the comparison horizon. Off by default; the six-way switch (Off/1/2/3/4/5%) sits right below the maintenance slider.<br><br>
       <strong>Three things this model does not assume:</strong> that grants are partnership-only (the grant rate here applies to both options — what the non-profit unlocks is the private pool); that adoption eliminates maintenance (the slider caps at 95% — storm damage, drainage failures, and machine work stay municipal); that partnership is free (set coordination cost high and volunteer hours low and Option 2 costs more).<br><br>
       <strong>Not modeled:</strong> volunteer hours often qualify as in-kind local match on public grants — a real second-order benefit, excluded here because match rules vary too much by program to model responsibly. Also excluded: schedule risk, build-quality variance, and every downstream economic effect covered by the rest of this tool (visitor spending, property values). This tab compares what a trail <em>costs</em>, not what it returns.<br><br>

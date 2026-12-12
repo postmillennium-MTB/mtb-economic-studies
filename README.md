@@ -593,7 +593,7 @@ How to read the rules built into it:
 | Public grant funding | 25% | 0–80% | Judgment pick; RTP covers up to 80% |
 | Comparison horizon | 20 yrs | 0–30 | Illustrative |
 | Volunteer construction hours | 2,500 | 0–15,000 | Judgment pick; local data should replace it |
-| Value of one volunteer hour | $35 | $15–$60 | Independent Sector national figure, $34.79/hr (2024) |
+| Value of one volunteer hour | $36 | $15–$60 | Independent Sector national figure, $36.14/hr (2025, preliminary, published April 2026). Colorado's state value is $39.99 |
 | Volunteer productivity vs. pros | 60% | 20–100% | Judgment pick |
 | Hand-finishing share of build | 35% | 0–60% | Judgment pick |
 | Non-profit private capital | $75,000 | $0–$500,000 | Judgment pick |
@@ -601,6 +601,8 @@ How to read the rules built into it:
 | Maintenance done by volunteers | 70% | 0–95% | Judgment pick |
 | Partnership coordination / year | $6,000 | $0–$40,000 | Judgment pick; no source located |
 | Maintenance inflation (panel's own setting) | 0% | pills | Independent of the main ROI model's setting |
+
+Since December 2026 each slider shows its Basis tier (Published, Judgment pick or Illustrative) and a one-line note under it, from the `basis` and `basisNote` fields on each `WHY_INPUTS` entry. The Trail Advocacy Atlas's Why tab shows the same tags; keep the two in step.
 
 The Conifer High School figures ($71,000 with a non-profit vs. $239,000 with a for-profit contractor) come from a student newspaper article, not an audited bid, and are **not** inputs to this model.
 
@@ -1119,7 +1121,7 @@ The following studies, reports, and data sources directly informed the assumptio
 
 **Next Level Trails Real Estate Guidelines & Procedures Handbook (Indiana DNR, April 2020).** Supplied by Jon while looking for the NAR Field Guide. It is a land-acquisition handbook for a grant program and contains no property-value findings, so it does **not** support the 3-5% property premium and is not cited for it. The NAR *Field Guide to the Effects of Trails and Greenways on Property Values* (2020) is still not located; the 3-5% range rests on Crompton & Nicholls (2019).
 
-**Independent Sector (2025).** *Value of Volunteer Time* (2024 national figure: $34.79 per hour, released April 2025 with the University of Maryland Do Good Institute). https://independentsector.org/volunteer_time (publisher blocks automated checks; found via search)
+**Independent Sector (2026).** *Value of Volunteer Time 2026 Report* (2025 national figure: $36.14 per hour, preliminary, released April 21, 2026 with the University of Maryland Do Good Institute; state values include Colorado $39.99, Mississippi $28.39, Washington $42.98, Washington DC $54.77). https://independentsector.org/research/value-of-volunteer-time/ (earlier edition: 2024 figure $34.79, released April 2025) (publisher blocks automated checks; found via search)
 - Source for the volunteer-labor rate in the Partnerships panel
 
 **National Association of Homebuilders (2016), cited in Trail Impact Series: Economies, University of Connecticut CLEAR.**
