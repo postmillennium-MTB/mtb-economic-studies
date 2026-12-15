@@ -1768,6 +1768,10 @@ function togglePartnerships(){
   // The Partnerships comparison has its own sliders and does not read the projection scenario, so the scenario buttons are hidden while it is open.
   ['sc-lbl','sc-btns'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=show?'none':'';});
   if(show)updateWhy();
+  // Tell the embedding page (postmillenniumrenaissance.com/roi/) to put #partnerships in ITS address bar.
+  // A cross-origin iframe cannot change the outer URL itself; the outer page needs the small
+  // listener described in README. Carries only the hash text, nothing about the user's inputs.
+  try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:'pmr-hash-set',hash:show?'#partnerships':''},'*');}catch(e){}
 }
 
 /* ══ COLLAPSIBLE CARDS ══
