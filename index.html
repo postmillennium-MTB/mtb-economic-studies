@@ -985,7 +985,7 @@ function setTheme(name,redraw=true){
   const lm=document.getElementById('ld-muni');if(lm)lm.style.background=t.muni;
   const le=document.getElementById('ld-econ');if(le)le.style.background=t.econSolid;
   try{localStorage.setItem('pmr-roi-theme',name)}catch(e){}
-  if(redraw)recalc();
+  if(redraw){recalc();if(document.getElementById('why-panel').classList.contains('show'))updateWhy();}
 }
 
 /* ══ BREAKEVEN SERIES VISIBILITY ══ */
@@ -1046,7 +1046,9 @@ function fcd(usdVal){
   const s=CUR_SYM[curCurrency]||'$';
   if(n>=1e9) return s+(n/1e9).toFixed(2)+'B';
   if(n>=1e6) return s+(n/1e6).toFixed(2)+'M';
-  if(n>=1e3) return s+Math.round(n/1000)+'K';
+  if(n>=1e4) return s+Math.round(n/1000)+'K';
+  // Under 10,000 the full figure is shown: "3K" for 2,500 would be a 20% rounding error.
+  if(n>=1e3) return s+Math.round(n).toLocaleString();
   return s+Math.round(n);
 }
 
@@ -1184,7 +1186,7 @@ function renderSliders(){
    sliders live at DOM ids "why-<key>" (not "s-<key>"), its own value object
    is built by whyValues(), and it is USD/imperial only for now — it does not
    participate in the unit/currency switcher above. ══════════════════════════ */
-function whyCash(n){return '$'+Math.round(n).toLocaleString()}
+function whyCash(n){const r=Math.round(n);return (r<0?'-':'')+'$'+Math.abs(r).toLocaleString()}
 function whyCashShort(n){
   const v=Math.round(n), s=v<0?'-':'', a=Math.abs(v);
   if(a>=1e6) return s+'$'+(a/1e6).toFixed(a>=1e7?1:2)+'M';
@@ -1768,6 +1770,7 @@ function togglePartnerships(){
   // The Partnerships comparison has its own sliders and does not read the projection scenario, so the scenario buttons are hidden while it is open.
   ['sc-lbl','sc-btns'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=show?'none':'';});
   if(show)updateWhy();
+  encodeState();   // keeps #partnerships in this page's own link in step with what is on screen
   // Tell the embedding page (postmillenniumrenaissance.com/roi/) to put #partnerships in ITS address bar.
   // A cross-origin iframe cannot change the outer URL itself; the outer page needs the small
   // listener described in README. Carries only the hash text, nothing about the user's inputs.
@@ -1854,7 +1857,7 @@ function updateIntlDisclaimer(){
 }
 
 function openMethods(){
-  try{const d=document.querySelector('details');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),50);}}catch(e){}
+  try{const why=document.getElementById('why-panel').classList.contains('show');const d=document.querySelector((why?'#why-results':'.grid')+' details.src-fold');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),50);}}catch(e){}
 }
 
 /* ══ EXCHANGE RATES (daily snapshots from the jsdelivr CDN) ══
@@ -1937,6 +1940,8 @@ function decodeState(){
   if(p.has('inflation')&&[0,1,2,3,4,5].includes(+p.get('inflation'))){curInfl=+p.get('inflation');setActiveIn('#inflation-pills .pill',b=>+b.dataset.rate===curInfl);}
   if(p.has('unit')&&UNIT_KEYS.includes(p.get('unit'))){curUnit=p.get('unit');setActiveIn('.u-btn',el=>el.id==='u-'+curUnit);}
   if(p.has('currency')&&CURRENCY_KEYS.includes(p.get('currency'))){curCurrency=p.get('currency');setActiveIn('.c-btn',el=>el.id==='c-'+curCurrency);}
+  // The slider labels above were written before the unit and currency were known: write them again.
+  keys.forEach(k=>{const el=document.getElementById('s-'+k);if(el)sv(k,el.value);});
   return true;
 }
 
@@ -2435,7 +2440,7 @@ function drawHwy(v,m){
   const t=T();
   const items=[
     {label:'Volunteer-built singletrack',pm:INFRASTRUCTURE_COSTS[0].pm,lo:INFRASTRUCTURE_COSTS[0].lo,hi:INFRASTRUCTURE_COSTS[0].hi,color:t.hwy[0]},
-    {label:`Current project (${cpd(v.buildcost)} · ${v.miles} mi total)`,pm:v.buildcost,color:t.hwy[1],bold:true},
+    {label:`Current project (${cpd(v.buildcost)} · ${dst(v.miles)} total)`,pm:v.buildcost,color:t.hwy[1],bold:true},
     {label:'Pro-built singletrack (2026)',pm:INFRASTRUCTURE_COSTS[1].pm,lo:INFRASTRUCTURE_COSTS[1].lo,hi:INFRASTRUCTURE_COSTS[1].hi,color:t.hwy[2]},
     ...INFRASTRUCTURE_COSTS.slice(2).map(it=>({label:it.label,pm:it.pm,lo:it.lo,hi:it.hi,color:it.color}))
   ];
@@ -2559,7 +2564,7 @@ function whyFlags(v,m){
 }
 
 const whyTimeNote=(v,m)=>`Cumulative municipal outlay. Year 0 is the capital cheque; the slope after that is annual maintenance the town still carries. ${m.crossover===null
-  ? 'On these inputs the gap widens every year the non-profit keeps its crews out there: the maintenance liability, not the construction discount, drives most of the difference.'
+  ? (v.years===0?'Build only: no upkeep is counted on either side.':m.opex1>m.opex2?'On these inputs the gap widens every year the non-profit keeps its crews out there: the maintenance liability, not the construction discount, drives most of the difference.':'On these inputs the partnership stays cheaper, but the gap does not grow: coordination costs as much as or more than the maintenance the volunteers take on.')
   : `On these assumptions the partnership costs the town more from year ${m.crossover} onward: coordination overhead has outgrown the maintenance it offsets.`} ${v.inflation>0?`Maintenance inflates at ${v.inflation}%/yr; all other costs are held flat.`:'Constant dollars — maintenance inflation is off.'}`;
 
 /* The line-by-line ledger. cls: 'sum' = subtotal row, 'total' = final row. Numbers
